@@ -1,0 +1,12 @@
+# Virtual environment (rebuild it with: pip install -r requirements.txt)
+env/
+
+# Python cache files (Python recreates these automatically)
+__pycache__/
+*.pyc
+
+# Local database (each computer makes its own; demo data comes from seed_demo)
+db.sqlite3
+
+# Secrets: never commit these. Copy .env.example to .env instead.
+.env
