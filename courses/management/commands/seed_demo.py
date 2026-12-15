@@ -302,7 +302,7 @@ class Command(BaseCommand):
 
     @transaction.atomic  # all or nothing: a crash halfway leaves no half-built course
     def handle(self, *args, **options):
-        call_command('setup_roles')
+        call_command('setup_roles', stdout=self.stdout)
 
         instructor = make_user('demo_instructor', 'Demo', 'Instructor', 'Instructor', is_staff=True)
         make_user('demo_student', 'Demo', 'Student', 'Student', is_staff=False)
