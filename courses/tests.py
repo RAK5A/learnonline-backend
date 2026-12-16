@@ -1,6 +1,7 @@
 from io import StringIO
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.core.management import call_command
 from rest_framework.test import APITestCase
 
@@ -148,3 +149,89 @@ class ApiTests(APITestCase):
         self.login('demo_student')
         url = f'/api/courses/{self.course.pk}/lessons/{self.lesson.pk}/quiz/'
         self.assertEqual(self.client.get(url).status_code, 403)
+
+
+class InstructorApiTests(APITestCase):
+    """The instructor endpoints: each instructor reaches only their own courses."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_demo', stdout=StringIO())
+        cls.course = Course.objects.get(title='Python Basics')
+        cls.lesson = Lesson.objects.filter(course=cls.course).order_by('unit__order', 'order').first()
+        cls.other = User.objects.create_user('other_instructor', password='demo12345')
+        cls.other.groups.add(Group.objects.get(name='Instructor'))
+
+    def login(self, username):
+        response = self.client.post('/api/auth/login/', {'username': username, 'password': 'demo12345'})
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
+
+    def url(self, rest=''):
+        return f'/api/instructor/courses/{self.course.pk}/{rest}'
+
+    def test_students_are_kept_out(self):
+        self.login('demo_student')
+        self.assertEqual(self.client.get('/api/instructor/courses/').status_code, 403)
+
+    def test_instructor_sees_only_own_courses(self):
+        self.login('other_instructor')
+        self.assertEqual(self.client.get('/api/instructor/courses/').data, [])
+        self.assertEqual(self.client.get(self.url()).status_code, 404)
+        self.assertEqual(self.client.get(self.url('students/')).status_code, 404)
+
+    def test_create_course_starts_as_draft_owned_by_creator(self):
+        self.login('other_instructor')
+        response = self.client.post('/api/instructor/courses/', {
+            'title': 'Khmer Typing', 'description': 'Type fast.', 'category': self.course.category_id,
+        })
+        self.assertEqual(response.status_code, 201)
+        self.assertFalse(response.data['is_published'])
+        self.assertEqual(response.data['instructor_name'], 'other_instructor')
+
+    def test_publish_switch_and_no_delete(self):
+        self.login('demo_instructor')
+        response = self.client.patch(self.url(), {'is_published': False})
+        self.assertFalse(response.data['is_published'])
+        self.assertEqual(self.client.delete(self.url()).status_code, 405)
+
+    def test_new_unit_and_lesson_go_at_the_end(self):
+        self.login('demo_instructor')
+        unit = self.client.post(self.url('units/'), {'title': 'Files'}).data
+        self.assertEqual(unit['order'], 3)
+        lesson = self.client.post(self.url('lessons/'), {'title': 'Reading files', 'unit': unit['id']}).data
+        self.assertEqual(lesson['order'], 1)
+
+    def test_lesson_cannot_use_another_courses_unit(self):
+        self.login('demo_instructor')
+        foreign_unit = Unit.objects.exclude(course=self.course).first()
+        response = self.client.post(self.url('lessons/'), {'title': 'X', 'unit': foreign_unit.pk})
+        self.assertEqual(response.status_code, 400)
+
+    def test_quiz_builder_save_read_and_validate(self):
+        self.login('demo_instructor')
+        quiz_url = self.url(f'lessons/{self.lesson.pk}/quiz/')
+        quiz = {'title': 'New quiz', 'questions': [{'text': '2 + 2?', 'choices': [
+            {'text': '4', 'is_correct': True}, {'text': '5', 'is_correct': False},
+        ]}]}
+        self.assertEqual(self.client.put(quiz_url, quiz, format='json').status_code, 200)
+        data = self.client.get(quiz_url).data
+        self.assertEqual(len(data['questions']), 1)
+        self.assertTrue(data['questions'][0]['choices'][0]['is_correct'])
+
+        quiz['questions'][0]['choices'][1]['is_correct'] = True  # two correct answers
+        self.assertEqual(self.client.put(quiz_url, quiz, format='json').status_code, 400)
+
+        self.assertEqual(self.client.delete(quiz_url).status_code, 204)
+        self.assertEqual(self.client.get(quiz_url).status_code, 404)
+
+    def test_students_list_shows_progress_and_best_score(self):
+        student = User.objects.get(username='demo_student')
+        Enrollment.objects.create(student=student, course=self.course)
+        LessonProgress.objects.create(student=student, lesson=self.lesson)
+        self.lesson.quiz.attempts.create(student=student, score=1, total=2)
+        self.lesson.quiz.attempts.create(student=student, score=2, total=2)
+
+        self.login('demo_instructor')
+        row = self.client.get(self.url('students/')).data['students'][0]
+        self.assertEqual((row['completed_count'], row['progress']), (1, 20))
+        self.assertEqual((row['quizzes'][0]['best_score'], row['quizzes'][0]['attempts']), (2, 2))

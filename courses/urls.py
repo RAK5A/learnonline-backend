@@ -24,4 +24,14 @@ urlpatterns = [
     path('courses/<int:pk>/lessons/<int:lesson_id>/quiz/', views.LessonQuizView.as_view(), name='lesson-quiz'),
     path('courses/<int:pk>/lessons/<int:lesson_id>/quiz/submit/', views.LessonQuizSubmitView.as_view(), name='lesson-quiz-submit'),
     path('my-attempts/', views.MyAttemptsView.as_view(), name='my-attempts'),
+
+    # Instructors (their own courses only; the Admin sees all)
+    path('instructor/courses/', views.InstructorCourseListView.as_view(), name='instructor-courses'),
+    path('instructor/courses/<int:pk>/', views.InstructorCourseDetailView.as_view(), name='instructor-course-detail'),
+    path('instructor/courses/<int:pk>/units/', views.InstructorUnitListView.as_view(), name='instructor-units'),
+    path('instructor/courses/<int:pk>/units/<int:unit_id>/', views.InstructorUnitDetailView.as_view(), name='instructor-unit-detail'),
+    path('instructor/courses/<int:pk>/lessons/', views.InstructorLessonListView.as_view(), name='instructor-lessons'),
+    path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/', views.InstructorLessonDetailView.as_view(), name='instructor-lesson-detail'),
+    path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/quiz/', views.InstructorQuizView.as_view(), name='instructor-quiz'),
+    path('instructor/courses/<int:pk>/students/', views.InstructorStudentsView.as_view(), name='instructor-students'),
 ]

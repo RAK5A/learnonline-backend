@@ -1,15 +1,19 @@
-from django.db.models import Count, Q
+from django.db import transaction
+from django.db.models import Count, Max, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, permissions, status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Attempt, Category, Course, Enrollment, Lesson, LessonProgress, Quiz
-from .permissions import IsStudent
+from .models import (
+    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonProgress, Question, Quiz,
+)
+from .permissions import IsInstructor, IsStudent
 from .serializers import (
-    AttemptSerializer, CategorySerializer, CourseListSerializer, MeSerializer,
-    MyCourseSerializer, QuizStudentSerializer, RegisterSerializer,
+    AttemptSerializer, BuilderQuizSerializer, CategorySerializer, CourseListSerializer,
+    InstructorCourseSerializer, InstructorLessonSerializer, InstructorUnitSerializer,
+    MeSerializer, MyCourseSerializer, QuizStudentSerializer, RegisterSerializer, display_name,
 )
 
 
@@ -268,3 +272,205 @@ class MyAttemptsView(generics.ListAPIView):
 
     def get_queryset(self):
         return Attempt.objects.filter(student=self.request.user).select_related('quiz__lesson__course')
+
+
+# ---------- Instructors ----------
+# Every view finds courses through instructor_courses(), so an instructor can
+# only ever reach their own courses (anything else is "404 not found").
+
+def instructor_courses(user):
+    """The Admin manages every course; an instructor only their own."""
+    courses = Course.objects.select_related('category', 'instructor').annotate(
+        unit_count=Count('units', distinct=True),
+        lesson_count=Count('lessons', distinct=True),
+        student_count=Count('enrollments', distinct=True),
+    )
+    return courses if user.is_superuser else courses.filter(instructor=user)
+
+
+def next_order(items):
+    """The order number that puts a new item at the end."""
+    return (items.aggregate(Max('order'))['order__max'] or 0) + 1
+
+
+class InstructorCourseMixin:
+    """For addresses like instructor/courses/<pk>/...: loads that course, if it's yours."""
+
+    permission_classes = [IsInstructor]
+    pagination_class = None
+
+    def get_course(self):
+        if not hasattr(self, '_course'):
+            self._course = get_object_or_404(instructor_courses(self.request.user), pk=self.kwargs['pk'])
+        return self._course
+
+    def get_serializer_context(self):
+        return {**super().get_serializer_context(), 'course': self.get_course()}
+
+
+class InstructorCourseListView(generics.ListCreateAPIView):
+    serializer_class = InstructorCourseSerializer
+    permission_classes = [IsInstructor]
+    pagination_class = None
+
+    def get_queryset(self):
+        return instructor_courses(self.request.user)
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        course = serializer.save(instructor=request.user)  # always owned by whoever creates it
+        fresh = instructor_courses(request.user).get(pk=course.pk)  # reload to include the counts
+        return Response(self.get_serializer(fresh).data, status=status.HTTP_201_CREATED)
+
+
+class InstructorCourseDetailView(generics.RetrieveUpdateAPIView):
+    """GET and PATCH only: courses are never deleted, they are unpublished."""
+
+    serializer_class = InstructorCourseSerializer
+    permission_classes = [IsInstructor]
+    http_method_names = ['get', 'patch', 'head', 'options']
+
+    def get_queryset(self):
+        return instructor_courses(self.request.user)
+
+
+class InstructorUnitListView(InstructorCourseMixin, generics.ListCreateAPIView):
+    serializer_class = InstructorUnitSerializer
+
+    def get_queryset(self):
+        return self.get_course().units.all()
+
+    def perform_create(self, serializer):
+        course = self.get_course()
+        order = serializer.validated_data.get('order') or next_order(course.units)
+        serializer.save(course=course, order=order)
+
+
+class InstructorUnitDetailView(InstructorCourseMixin, generics.RetrieveUpdateDestroyAPIView):
+    """Deleting a unit keeps its lessons; they move to "Other lessons"."""
+
+    serializer_class = InstructorUnitSerializer
+    lookup_url_kwarg = 'unit_id'
+    http_method_names = ['get', 'patch', 'delete', 'head', 'options']
+
+    def get_queryset(self):
+        return self.get_course().units.all()
+
+
+class InstructorLessonListView(InstructorCourseMixin, generics.ListCreateAPIView):
+    serializer_class = InstructorLessonSerializer
+
+    def get_queryset(self):
+        return self.get_course().lessons.select_related('quiz').order_by('unit__order', 'order', 'id')
+
+    def perform_create(self, serializer):
+        course = self.get_course()
+        unit = serializer.validated_data.get('unit')
+        # A new lesson goes at the end of its own unit
+        order = serializer.validated_data.get('order') or next_order(course.lessons.filter(unit=unit))
+        serializer.save(course=course, order=order)
+
+
+class InstructorLessonDetailView(InstructorCourseMixin, generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = InstructorLessonSerializer
+    lookup_url_kwarg = 'lesson_id'
+    http_method_names = ['get', 'patch', 'delete', 'head', 'options']
+
+    def get_queryset(self):
+        return self.get_course().lessons.select_related('quiz')
+
+
+class InstructorQuizView(InstructorCourseMixin, APIView):
+    """
+    The quiz builder for one lesson, with the correct answers.
+    GET reads it (404 if there's none yet), PUT saves the whole quiz, DELETE removes it.
+    PUT replaces all questions, but students' past attempts and scores are kept.
+    """
+
+    def get_lesson(self):
+        return get_object_or_404(Lesson, pk=self.kwargs['lesson_id'], course=self.get_course())
+
+    def get(self, request, pk, lesson_id):
+        quiz = get_object_or_404(Quiz.objects.prefetch_related('questions__choices'), lesson=self.get_lesson())
+        return Response(BuilderQuizSerializer(quiz).data)
+
+    @transaction.atomic  # all or nothing: never leave a half-saved quiz
+    def put(self, request, pk, lesson_id):
+        lesson = self.get_lesson()
+        serializer = BuilderQuizSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+
+        quiz, created = Quiz.objects.update_or_create(lesson=lesson, defaults={'title': data['title']})
+        quiz.questions.all().delete()
+        for question_data in data['questions']:
+            question = Question.objects.create(quiz=quiz, text=question_data['text'])
+            Choice.objects.bulk_create(
+                Choice(question=question, text=c['text'], is_correct=c.get('is_correct', False))
+                for c in question_data['choices']
+            )
+
+        quiz = Quiz.objects.prefetch_related('questions__choices').get(pk=quiz.pk)
+        return Response(
+            BuilderQuizSerializer(quiz).data,
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
+
+    def delete(self, request, pk, lesson_id):
+        quiz = get_object_or_404(Quiz, lesson=self.get_lesson())
+        quiz.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class InstructorStudentsView(InstructorCourseMixin, APIView):
+    """Everyone enrolled in the course, with their progress and best quiz scores."""
+
+    def get(self, request, pk):
+        course = self.get_course()
+        lesson_count = course.lessons.count()
+        enrollments = course.enrollments.select_related('student').order_by('enrolled_at')
+
+        completed = dict(
+            LessonProgress.objects.filter(lesson__course=course)
+            .values_list('student_id').annotate(n=Count('id'))
+        )
+        # Best score and number of tries, per student per quiz
+        quiz_rows = (
+            Attempt.objects.filter(quiz__lesson__course=course)
+            .values('student_id', 'quiz_id', 'quiz__title', 'quiz__lesson__title')
+            .annotate(best_score=Max('score'), total=Max('total'), attempts=Count('id'))
+            .order_by('quiz__lesson__unit__order', 'quiz__lesson__order')
+        )
+        quizzes_by_student = {}
+        for row in quiz_rows:
+            quizzes_by_student.setdefault(row['student_id'], []).append({
+                'quiz_id': row['quiz_id'],
+                'quiz_title': row['quiz__title'],
+                'lesson_title': row['quiz__lesson__title'],
+                'best_score': row['best_score'],
+                'total': row['total'],
+                'attempts': row['attempts'],
+            })
+
+        students = []
+        for enrollment in enrollments:
+            student = enrollment.student
+            done = completed.get(student.id, 0)
+            students.append({
+                'id': student.id,
+                'username': student.username,
+                'name': display_name(student),
+                'email': student.email,
+                'enrolled_at': enrollment.enrolled_at,
+                'completed_count': done,
+                'progress': round(100 * done / lesson_count) if lesson_count else 0,
+                'quizzes': quizzes_by_student.get(student.id, []),
+            })
+
+        return Response({
+            'course_id': course.id,
+            'course_title': course.title,
+            'lesson_count': lesson_count,
+            'students': students,
+        })

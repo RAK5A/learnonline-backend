@@ -4,7 +4,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from .models import Attempt, Category, Choice, Course, Question, Quiz
+from .models import Attempt, Category, Choice, Course, Lesson, Question, Quiz, Unit
 from .permissions import get_role
 
 User = get_user_model()
@@ -142,3 +142,91 @@ class AttemptSerializer(serializers.ModelSerializer):
             'id', 'quiz_title', 'lesson_id', 'lesson_title',
             'course_id', 'course_title', 'score', 'total', 'taken_at',
         ]
+
+
+# ---------- Instructors ----------
+
+class InstructorCourseSerializer(serializers.ModelSerializer):
+    """Counts come from the view's annotate(). category is written as an id."""
+
+    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    instructor_name = serializers.SerializerMethodField()
+    unit_count = serializers.IntegerField(read_only=True)
+    lesson_count = serializers.IntegerField(read_only=True)
+    student_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Course
+        fields = [
+            'id', 'title', 'description', 'category', 'category_name', 'instructor_name',
+            'is_published', 'unit_count', 'lesson_count', 'student_count', 'created_at',
+        ]
+
+    def get_instructor_name(self, course):
+        return display_name(course.instructor)
+
+
+class InstructorUnitSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Unit
+        fields = ['id', 'title', 'order']
+        extra_kwargs = {'order': {'required': False}}  # left out = put it at the end
+
+
+class InstructorLessonSerializer(serializers.ModelSerializer):
+    has_quiz = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Lesson
+        fields = ['id', 'unit', 'title', 'content', 'order', 'has_quiz']
+        extra_kwargs = {'order': {'required': False}, 'content': {'required': False, 'allow_blank': True}}
+
+    def get_has_quiz(self, lesson):
+        return hasattr(lesson, 'quiz')
+
+    def validate_unit(self, unit):
+        course = self.context['course']
+        if unit is not None and unit.course_id != course.id:
+            raise serializers.ValidationError('That unit belongs to a different course.')
+        return unit
+
+
+# Quiz builder: the whole quiz (questions and choices, with the correct answers)
+# is read and saved in one go.
+
+class BuilderChoiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Choice
+        fields = ['id', 'text', 'is_correct']
+        read_only_fields = ['id']
+
+
+class BuilderQuestionSerializer(serializers.ModelSerializer):
+    choices = BuilderChoiceSerializer(many=True)
+
+    class Meta:
+        model = Question
+        fields = ['id', 'text', 'choices']
+        read_only_fields = ['id']
+
+    def validate_choices(self, choices):
+        if len(choices) < 2:
+            raise serializers.ValidationError('Give each question at least 2 choices.')
+        if sum(1 for choice in choices if choice.get('is_correct')) != 1:
+            raise serializers.ValidationError('Mark exactly one choice as correct.')
+        return choices
+
+
+class BuilderQuizSerializer(serializers.ModelSerializer):
+    questions = BuilderQuestionSerializer(many=True)
+
+    class Meta:
+        model = Quiz
+        fields = ['id', 'title', 'questions']
+        read_only_fields = ['id']
+
+    def validate_questions(self, questions):
+        if not questions:
+            raise serializers.ValidationError('Add at least one question.')
+        return questions
