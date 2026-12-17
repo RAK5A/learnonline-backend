@@ -11,7 +11,7 @@ def validate_image_size(image):
         raise ValidationError(f'The picture is too big. The limit is {MAX_IMAGE_MB} MB.')
 
 
-# Every picture field uses these: JPG, PNG or WebP only, at most 2 MB.
+# Every picture field uses these: JPG, PNG or WebP only, at most MAX_IMAGE_MB.
 # (ImageField also checks with Pillow that the file really is a picture.)
 IMAGE_VALIDATORS = [
     FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp']),

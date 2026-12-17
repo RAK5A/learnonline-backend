@@ -21,7 +21,7 @@ def display_name(user):
 
 class ImageUrlField(serializers.ImageField):
     """
-    Accepts an uploaded picture (JPG, PNG or WebP, at most 2 MB) and always sends
+    Accepts an uploaded picture (JPG, PNG or WebP, at most MAX_IMAGE_MB) and always sends
     back a short address like /media/covers/cpu.jpg, or null when there's none.
     The frontend puts the server address in front (mediaUrl() in api.js), the same
     way it does for pictures pasted into lesson Markdown.
