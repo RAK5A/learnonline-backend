@@ -32,6 +32,9 @@ urlpatterns = [
     path('instructor/courses/<int:pk>/units/<int:unit_id>/', views.InstructorUnitDetailView.as_view(), name='instructor-unit-detail'),
     path('instructor/courses/<int:pk>/lessons/', views.InstructorLessonListView.as_view(), name='instructor-lessons'),
     path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/', views.InstructorLessonDetailView.as_view(), name='instructor-lesson-detail'),
+    path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/images/', views.InstructorLessonImageListView.as_view(), name='instructor-lesson-images'),
+    path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/images/<int:image_id>/', views.InstructorLessonImageDetailView.as_view(), name='instructor-lesson-image-detail'),
     path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/quiz/', views.InstructorQuizView.as_view(), name='instructor-quiz'),
+    path('instructor/courses/<int:pk>/lessons/<int:lesson_id>/quiz/questions/<int:question_id>/image/', views.InstructorQuestionImageView.as_view(), name='instructor-question-image'),
     path('instructor/courses/<int:pk>/students/', views.InstructorStudentsView.as_view(), name='instructor-students'),
 ]

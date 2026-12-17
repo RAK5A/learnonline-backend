@@ -7,13 +7,14 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import (
-    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonProgress, Question, Quiz,
+    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage, LessonProgress, Question, Quiz,
 )
 from .permissions import IsInstructor, IsStudent
 from .serializers import (
     AttemptSerializer, BuilderQuizSerializer, CategorySerializer, CourseListSerializer,
     InstructorCourseSerializer, InstructorLessonSerializer, InstructorUnitSerializer,
-    MeSerializer, MyCourseSerializer, QuizStudentSerializer, RegisterSerializer, display_name,
+    LessonImageSerializer, MeSerializer, MyCourseSerializer, QuestionImageSerializer,
+    QuizStudentSerializer, RegisterSerializer, display_name,
 )
 
 
@@ -334,6 +335,12 @@ class InstructorCourseDetailView(generics.RetrieveUpdateAPIView):
     def get_queryset(self):
         return instructor_courses(self.request.user)
 
+    def perform_update(self, serializer):
+        old_cover = serializer.instance.cover_image.name
+        course = serializer.save()
+        if old_cover and course.cover_image.name != old_cover:
+            course.cover_image.storage.delete(old_cover)  # cover replaced or removed: delete the old file
+
 
 class InstructorUnitListView(InstructorCourseMixin, generics.ListCreateAPIView):
     serializer_class = InstructorUnitSerializer
@@ -386,6 +393,7 @@ class InstructorQuizView(InstructorCourseMixin, APIView):
     The quiz builder for one lesson, with the correct answers.
     GET reads it (404 if there's none yet), PUT saves the whole quiz, DELETE removes it.
     PUT replaces all questions, but students' past attempts and scores are kept.
+    A question sent with its old id keeps its picture.
     """
 
     def get_lesson(self):
@@ -403,9 +411,15 @@ class InstructorQuizView(InstructorCourseMixin, APIView):
         data = serializer.validated_data
 
         quiz, created = Quiz.objects.update_or_create(lesson=lesson, defaults={'title': data['title']})
+        # Remember the pictures before the old questions are replaced
+        old_images = {q.id: q.image.name for q in quiz.questions.all() if q.image}
         quiz.questions.all().delete()
         for question_data in data['questions']:
-            question = Question.objects.create(quiz=quiz, text=question_data['text'])
+            question = Question.objects.create(
+                quiz=quiz,
+                text=question_data['text'],
+                image=old_images.get(question_data.get('id'), ''),
+            )
             Choice.objects.bulk_create(
                 Choice(question=question, text=c['text'], is_correct=c.get('is_correct', False))
                 for c in question_data['choices']
@@ -421,6 +435,62 @@ class InstructorQuizView(InstructorCourseMixin, APIView):
         quiz = get_object_or_404(Quiz, lesson=self.get_lesson())
         quiz.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class InstructorQuestionImageView(InstructorCourseMixin, APIView):
+    """PUT uploads a question's picture (multipart, file field "image"); DELETE removes it."""
+
+    def get_question(self):
+        return get_object_or_404(
+            Question,
+            pk=self.kwargs['question_id'],
+            quiz__lesson_id=self.kwargs['lesson_id'],
+            quiz__lesson__course=self.get_course(),
+        )
+
+    def put(self, request, pk, lesson_id, question_id):
+        question = self.get_question()
+        serializer = QuestionImageSerializer(question, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        question.image.delete(save=False)  # replace: remove the old file, if any
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, pk, lesson_id, question_id):
+        question = self.get_question()
+        question.image.delete(save=False)  # also removes the file from media/
+        question.image = ''
+        question.save(update_fields=['image'])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class InstructorLessonImageListView(InstructorCourseMixin, generics.ListCreateAPIView):
+    """A lesson's pictures. POST uploads one and returns its Markdown snippet."""
+
+    serializer_class = LessonImageSerializer
+
+    def get_lesson(self):
+        return get_object_or_404(Lesson, pk=self.kwargs['lesson_id'], course=self.get_course())
+
+    def get_queryset(self):
+        return self.get_lesson().images.all()
+
+    def perform_create(self, serializer):
+        serializer.save(lesson=self.get_lesson())
+
+
+class InstructorLessonImageDetailView(InstructorCourseMixin, generics.DestroyAPIView):
+    def get_queryset(self):
+        return LessonImage.objects.filter(
+            lesson_id=self.kwargs['lesson_id'], lesson__course=self.get_course()
+        )
+
+    def get_object(self):
+        return get_object_or_404(self.get_queryset(), pk=self.kwargs['image_id'])
+
+    def perform_destroy(self, instance):
+        instance.image.delete(save=False)  # also removes the file from media/
+        instance.delete()
 
 
 class InstructorStudentsView(InstructorCourseMixin, APIView):

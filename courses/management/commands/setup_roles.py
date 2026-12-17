@@ -8,6 +8,7 @@ INSTRUCTOR_PERMISSIONS = {
     'course': ['add', 'change', 'view'],
     'unit': ['add', 'change', 'delete', 'view'],
     'lesson': ['add', 'change', 'delete', 'view'],
+    'lessonimage': ['add', 'change', 'delete', 'view'],
     'quiz': ['add', 'change', 'delete', 'view'],
     'question': ['add', 'change', 'delete', 'view'],
     'choice': ['add', 'change', 'delete', 'view'],

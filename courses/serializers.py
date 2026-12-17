@@ -4,7 +4,9 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from .models import Attempt, Category, Choice, Course, Lesson, Question, Quiz, Unit
+from .models import (
+    IMAGE_VALIDATORS, Attempt, Category, Choice, Course, Lesson, LessonImage, Question, Quiz, Unit,
+)
 from .permissions import get_role
 
 User = get_user_model()
@@ -15,6 +17,22 @@ def display_name(user):
     if user is None:
         return None
     return user.get_full_name() or user.username
+
+
+class ImageUrlField(serializers.ImageField):
+    """
+    Accepts an uploaded picture (JPG, PNG or WebP, at most 2 MB) and always sends
+    back a short address like /media/covers/cpu.jpg, or null when there's none.
+    The frontend puts the server address in front (mediaUrl() in api.js), the same
+    way it does for pictures pasted into lesson Markdown.
+    """
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault('validators', list(IMAGE_VALIDATORS))
+        super().__init__(**kwargs)
+
+    def to_representation(self, value):
+        return value.url if value else None
 
 
 # ---------- Accounts ----------
@@ -78,10 +96,14 @@ class CourseListSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     instructor_name = serializers.SerializerMethodField()
     lesson_count = serializers.IntegerField(read_only=True)
+    cover_image = ImageUrlField(read_only=True)
 
     class Meta:
         model = Course
-        fields = ['id', 'title', 'description', 'category', 'instructor_name', 'lesson_count', 'created_at']
+        fields = [
+            'id', 'title', 'description', 'category', 'cover_image',
+            'instructor_name', 'lesson_count', 'created_at',
+        ]
 
     def get_instructor_name(self, course):
         return display_name(course.instructor)
@@ -113,10 +135,11 @@ class ChoiceStudentSerializer(serializers.ModelSerializer):
 
 class QuestionStudentSerializer(serializers.ModelSerializer):
     choices = ChoiceStudentSerializer(many=True, read_only=True)
+    image = ImageUrlField(read_only=True)
 
     class Meta:
         model = Question
-        fields = ['id', 'text', 'choices']
+        fields = ['id', 'text', 'image', 'choices']
 
 
 class QuizStudentSerializer(serializers.ModelSerializer):
@@ -147,10 +170,15 @@ class AttemptSerializer(serializers.ModelSerializer):
 # ---------- Instructors ----------
 
 class InstructorCourseSerializer(serializers.ModelSerializer):
-    """Counts come from the view's annotate(). category is written as an id."""
+    """
+    Counts come from the view's annotate(). category is written as an id.
+    To upload a cover, send the form as multipart (a file field named cover_image);
+    to remove it, PATCH {"cover_image": null}.
+    """
 
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
     category_name = serializers.CharField(source='category.name', read_only=True)
+    cover_image = ImageUrlField(required=False, allow_null=True)
     instructor_name = serializers.SerializerMethodField()
     unit_count = serializers.IntegerField(read_only=True)
     lesson_count = serializers.IntegerField(read_only=True)
@@ -159,7 +187,7 @@ class InstructorCourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = [
-            'id', 'title', 'description', 'category', 'category_name', 'instructor_name',
+            'id', 'title', 'description', 'category', 'category_name', 'cover_image', 'instructor_name',
             'is_published', 'unit_count', 'lesson_count', 'student_count', 'created_at',
         ]
 
@@ -192,8 +220,20 @@ class InstructorLessonSerializer(serializers.ModelSerializer):
         return unit
 
 
+class LessonImageSerializer(serializers.ModelSerializer):
+    """Upload as multipart: a file field named image, plus an optional caption."""
+
+    image = ImageUrlField()
+    markdown = serializers.CharField(read_only=True)  # the snippet to paste into the content
+
+    class Meta:
+        model = LessonImage
+        fields = ['id', 'image', 'caption', 'markdown', 'uploaded_at']
+
+
 # Quiz builder: the whole quiz (questions and choices, with the correct answers)
-# is read and saved in one go.
+# is read and saved in one go. Question pictures are uploaded separately
+# (InstructorQuestionImageView), because files can't travel inside JSON.
 
 class BuilderChoiceSerializer(serializers.ModelSerializer):
     class Meta:
@@ -203,12 +243,14 @@ class BuilderChoiceSerializer(serializers.ModelSerializer):
 
 
 class BuilderQuestionSerializer(serializers.ModelSerializer):
+    # Send back the id you got from GET to keep that question's picture when saving
+    id = serializers.IntegerField(required=False)
+    image = ImageUrlField(read_only=True)
     choices = BuilderChoiceSerializer(many=True)
 
     class Meta:
         model = Question
-        fields = ['id', 'text', 'choices']
-        read_only_fields = ['id']
+        fields = ['id', 'text', 'image', 'choices']
 
     def validate_choices(self, choices):
         if len(choices) < 2:
@@ -216,6 +258,17 @@ class BuilderQuestionSerializer(serializers.ModelSerializer):
         if sum(1 for choice in choices if choice.get('is_correct')) != 1:
             raise serializers.ValidationError('Mark exactly one choice as correct.')
         return choices
+
+
+class QuestionImageSerializer(serializers.ModelSerializer):
+    """Upload as multipart: a file field named image."""
+
+    image = ImageUrlField()
+
+    class Meta:
+        model = Question
+        fields = ['id', 'image']
+        read_only_fields = ['id']
 
 
 class BuilderQuizSerializer(serializers.ModelSerializer):

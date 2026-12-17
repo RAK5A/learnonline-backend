@@ -1,9 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.db.models import Q
+from django.utils.html import format_html
 
 from .models import (
-    Attempt, Category, Choice, Course, Enrollment, Lesson,
+    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage,
     LessonProgress, Question, Quiz, Unit,
 )
 
@@ -109,12 +110,32 @@ class UnitAdmin(InstructorScopedAdmin):
     list_filter = ('course',)
 
 
+class LessonImageInline(admin.TabularInline):
+    """Upload pictures here, save, then copy the Markdown snippet into the lesson content."""
+
+    model = LessonImage
+    extra = 1
+    fields = ('image', 'caption', 'preview', 'markdown')
+    readonly_fields = ('preview', 'markdown')
+
+    @admin.display(description='Preview')
+    def preview(self, obj):
+        if not obj.image:
+            return '-'
+        return format_html('<img src="{}" style="max-height:80px;border-radius:6px">', obj.image.url)
+
+    @admin.display(description='Paste this into the content')
+    def markdown(self, obj):
+        return format_html('<code>{}</code>', obj.markdown) if obj.image else 'Save first'
+
+
 @admin.register(Lesson)
 class LessonAdmin(InstructorScopedAdmin):
     owner_lookup = 'course__instructor'
     scoped_foreign_keys = {'course': 'instructor', 'unit': 'course__instructor'}
     list_display = ('title', 'course', 'unit', 'order')
     list_filter = ('course',)
+    inlines = [LessonImageInline]
 
 
 class QuestionInline(admin.TabularInline):

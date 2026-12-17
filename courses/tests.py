@@ -1,11 +1,19 @@
-from io import StringIO
+import shutil
+import tempfile
+from io import BytesIO, StringIO
+from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
+from django.test import override_settings
+from PIL import Image
 from rest_framework.test import APITestCase
 
 from .models import Choice, Course, Enrollment, Lesson, LessonProgress, Unit
+
+TEST_MEDIA = tempfile.mkdtemp()  # test uploads go here, never into the real media/ folder
 
 User = get_user_model()
 
@@ -235,3 +243,91 @@ class InstructorApiTests(APITestCase):
         row = self.client.get(self.url('students/')).data['students'][0]
         self.assertEqual((row['completed_count'], row['progress']), (1, 20))
         self.assertEqual((row['quizzes'][0]['best_score'], row['quizzes'][0]['attempts']), (2, 2))
+
+
+def picture(name='cpu.png'):
+    """A tiny real PNG file, as if picked in a file chooser."""
+    buffer = BytesIO()
+    Image.new('RGB', (4, 4), 'blue').save(buffer, 'PNG')
+    return SimpleUploadedFile(name, buffer.getvalue(), content_type='image/png')
+
+
+@override_settings(MEDIA_ROOT=TEST_MEDIA)
+class ImageTests(APITestCase):
+    """Course covers, lesson pictures and question pictures."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_demo', stdout=StringIO())
+        cls.course = Course.objects.get(title='Python Basics')
+        cls.lesson = Lesson.objects.filter(course=cls.course).order_by('unit__order', 'order').first()
+        cls.other = User.objects.create_user('other_instructor', password='demo12345')
+        cls.other.groups.add(Group.objects.get(name='Instructor'))
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(TEST_MEDIA, ignore_errors=True)
+
+    def login(self, username):
+        response = self.client.post('/api/auth/login/', {'username': username, 'password': 'demo12345'})
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
+
+    def url(self, rest=''):
+        return f'/api/instructor/courses/{self.course.pk}/{rest}'
+
+    def test_cover_upload_shows_in_catalog_and_can_be_removed(self):
+        self.login('demo_instructor')
+        response = self.client.patch(self.url(), {'cover_image': picture()}, format='multipart')
+        self.assertEqual(response.status_code, 200)
+        cover = response.data['cover_image']
+        self.assertTrue(cover.startswith('/media/covers/'))
+        self.assertEqual(self.client.get(f'/api/courses/{self.course.pk}/').data['cover_image'], cover)
+
+        response = self.client.patch(self.url(), {'cover_image': None}, format='json')
+        self.assertIsNone(response.data['cover_image'])
+        self.assertFalse((Path(TEST_MEDIA) / cover.removeprefix('/media/')).exists())
+
+    def test_upload_rejects_files_that_are_not_pictures(self):
+        self.login('demo_instructor')
+        fake = SimpleUploadedFile('virus.png', b'not really a picture', content_type='image/png')
+        response = self.client.patch(self.url(), {'cover_image': fake}, format='multipart')
+        self.assertEqual(response.status_code, 400)
+        response = self.client.patch(self.url(), {'cover_image': picture('cpu.gif')}, format='multipart')
+        self.assertEqual(response.status_code, 400)
+
+    def test_lesson_picture_gives_markdown_snippet(self):
+        self.login('demo_instructor')
+        images_url = self.url(f'lessons/{self.lesson.pk}/images/')
+        response = self.client.post(images_url, {'image': picture(), 'caption': 'A CPU'}, format='multipart')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['markdown'], f"![A CPU]({response.data['image']})")
+
+        self.login('other_instructor')  # not their course
+        self.assertEqual(self.client.get(images_url).status_code, 404)
+
+        self.login('demo_instructor')
+        self.assertEqual(self.client.delete(f"{images_url}{response.data['id']}/").status_code, 204)
+        self.assertEqual(self.client.get(images_url).data, [])
+
+    def test_question_picture_shows_to_students_and_survives_quiz_save(self):
+        self.login('demo_instructor')
+        quiz_url = self.url(f'lessons/{self.lesson.pk}/quiz/')
+        first = self.client.get(quiz_url).data['questions'][0]
+        response = self.client.put(
+            f"{quiz_url}questions/{first['id']}/image/", {'image': picture()}, format='multipart'
+        )
+        self.assertEqual(response.status_code, 200)
+        image = response.data['image']
+
+        # Save the quiz again: the question sent with its id keeps its picture
+        quiz = self.client.get(quiz_url).data
+        saved = self.client.put(quiz_url, quiz, format='json').data
+        self.assertEqual(saved['questions'][0]['image'], image)
+
+        student = User.objects.get(username='demo_student')
+        Enrollment.objects.create(student=student, course=self.course)
+        self.login('demo_student')
+        data = self.client.get(f'/api/courses/{self.course.pk}/lessons/{self.lesson.pk}/quiz/').data
+        self.assertEqual(data['questions'][0]['image'], image)
+        self.assertIsNone(data['questions'][1]['image'])

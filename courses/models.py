@@ -1,6 +1,22 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 from django.db import models
+
+MAX_IMAGE_MB = 5
+
+
+def validate_image_size(image):
+    if image.size > MAX_IMAGE_MB * 1024 * 1024:
+        raise ValidationError(f'The picture is too big. The limit is {MAX_IMAGE_MB} MB.')
+
+
+# Every picture field uses these: JPG, PNG or WebP only, at most 2 MB.
+# (ImageField also checks with Pillow that the file really is a picture.)
+IMAGE_VALIDATORS = [
+    FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp']),
+    validate_image_size,
+]
 
 
 class Category(models.Model):
@@ -29,6 +45,8 @@ class Course(models.Model):
         null=True,
         related_name='courses_taught',
     )
+    # Optional. Courses without a picture show a generated gradient cover.
+    cover_image = models.ImageField(upload_to='covers/', blank=True, validators=IMAGE_VALIDATORS)
     is_published = models.BooleanField(default=False)  # new courses start as drafts
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -78,6 +96,29 @@ class Lesson(models.Model):
         return f'{self.course.title}: {self.title}'
 
 
+class LessonImage(models.Model):
+    """
+    A picture uploaded for a lesson. It shows up wherever its Markdown snippet,
+    like ![CPU](/media/lessons/cpu.jpg), is pasted into the lesson's content.
+    """
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='images')
+    image = models.ImageField(upload_to='lessons/', validators=IMAGE_VALIDATORS)
+    caption = models.CharField(max_length=200, blank=True)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+
+    @property
+    def markdown(self):
+        """The snippet to paste into the lesson content."""
+        return f'![{self.caption}]({self.image.url})' if self.image else ''
+
+    def __str__(self):
+        return self.caption or self.image.name
+
+
 class Quiz(models.Model):
     """One quiz per lesson. There is no course-wide quiz."""
 
@@ -94,6 +135,8 @@ class Quiz(models.Model):
 class Question(models.Model):
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='questions')
     text = models.CharField(max_length=500)
+    # Optional, for questions like "Which component is this?"
+    image = models.ImageField(upload_to='questions/', blank=True, validators=IMAGE_VALIDATORS)
 
     class Meta:
         ordering = ['id']

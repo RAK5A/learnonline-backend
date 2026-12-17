@@ -8,5 +8,8 @@ __pycache__/
 # Local database (each computer makes its own; demo data comes from seed_demo)
 db.sqlite3
 
+# Uploaded pictures (they go in the deliverables ZIP instead)
+media/
+
 # Secrets: never commit these. Copy .env.example to .env instead.
 .env
