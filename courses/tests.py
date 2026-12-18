@@ -5,17 +5,28 @@ from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import override_settings
 from PIL import Image
-from rest_framework.test import APITestCase
+from rest_framework.test import APITestCase as DRFTestCase
 
-from .models import Choice, Course, Enrollment, Lesson, LessonProgress, Unit
+from .models import AdminAction, Category, Choice, Course, Enrollment, Lesson, LessonProgress, Unit
 
 TEST_MEDIA = tempfile.mkdtemp()  # test uploads go here, never into the real media/ folder
 
 User = get_user_model()
+
+
+class APITestCase(DRFTestCase):
+    """
+    DRF's test case, plus: every test starts with a fresh login attempt counter.
+    Without this, the tests' many logins would trip the attempt limit.
+    """
+
+    def setUp(self):
+        cache.clear()
 
 
 class ApiTests(APITestCase):
@@ -66,7 +77,7 @@ class ApiTests(APITestCase):
     # ---------- Public ----------
 
     def test_catalog_shows_only_published_courses(self):
-        Course.objects.filter(pk=self.course.pk).update(is_published=False)
+        Course.objects.filter(pk=self.course.pk).update(status=Course.Status.DRAFT)
         titles = [c['title'] for c in self.client.get('/api/courses/').data]
         self.assertNotIn('Python Basics', titles)
         self.assertIn('Web Development Basics', titles)
@@ -193,14 +204,32 @@ class InstructorApiTests(APITestCase):
             'title': 'Khmer Typing', 'description': 'Type fast.', 'category': self.course.category_id,
         })
         self.assertEqual(response.status_code, 201)
-        self.assertFalse(response.data['is_published'])
+        self.assertEqual(response.data['status'], 'draft')
         self.assertEqual(response.data['instructor_name'], 'other_instructor')
 
-    def test_publish_switch_and_no_delete(self):
+    def test_instructor_cannot_publish_or_delete_by_editing(self):
         self.login('demo_instructor')
-        response = self.client.patch(self.url(), {'is_published': False})
-        self.assertFalse(response.data['is_published'])
+        self.client.patch(self.url(), {'status': 'draft', 'is_featured': True})
+        self.course.refresh_from_db()
+        self.assertEqual((self.course.status, self.course.is_featured), ('published', False))  # ignored
         self.assertEqual(self.client.delete(self.url()).status_code, 405)
+
+    def test_review_flow_submit_withdraw_unpublish(self):
+        self.login('demo_instructor')
+        status_url = self.url('status/')
+        response = self.client.post(status_url, {'action': 'unpublish'})
+        self.assertEqual(response.data['status'], 'draft')
+        self.assertEqual(self.client.get(f'/api/courses/{self.course.pk}/').status_code, 404)  # hidden
+
+        self.assertEqual(self.client.post(status_url, {'action': 'submit'}).data['status'], 'pending')
+        self.assertEqual(self.client.post(status_url, {'action': 'submit'}).status_code, 400)  # already pending
+        self.assertEqual(self.client.post(status_url, {'action': 'withdraw'}).data['status'], 'draft')
+
+    def test_cannot_submit_a_course_without_lessons(self):
+        self.login('other_instructor')
+        course = self.client.post('/api/instructor/courses/', {'title': 'Empty', 'category': self.course.category_id}).data
+        response = self.client.post(f"/api/instructor/courses/{course['id']}/status/", {'action': 'submit'})
+        self.assertEqual(response.status_code, 400)
 
     def test_new_unit_and_lesson_go_at_the_end(self):
         self.login('demo_instructor')
@@ -331,3 +360,116 @@ class ImageTests(APITestCase):
         data = self.client.get(f'/api/courses/{self.course.pk}/lessons/{self.lesson.pk}/quiz/').data
         self.assertEqual(data['questions'][0]['image'], image)
         self.assertIsNone(data['questions'][1]['image'])
+
+
+class AdminPanelTests(APITestCase):
+    """The admin panel API and its safety rules."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_demo', stdout=StringIO())
+        cls.boss = User.objects.create_superuser('boss', 'boss@example.com', 'demo12345')
+        cls.student = User.objects.get(username='demo_student')
+        cls.instructor = User.objects.get(username='demo_instructor')
+        cls.course = Course.objects.get(title='Python Basics')
+
+    def login(self, username):
+        response = self.client.post('/api/auth/login/', {'username': username, 'password': 'demo12345'})
+        self.assertEqual(response.status_code, 200)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
+
+    def test_only_the_admin_gets_in(self):
+        self.login('demo_instructor')
+        self.assertEqual(self.client.get('/api/admin/stats/').status_code, 403)
+        self.login('boss')
+        totals = self.client.get('/api/admin/stats/').data['totals']
+        self.assertEqual((totals['students'], totals['published']), (1, 2))
+
+    def test_approve_and_reject_a_pending_course(self):
+        Course.objects.filter(pk=self.course.pk).update(status=Course.Status.PENDING)
+        self.login('boss')
+        review = f'/api/admin/courses/{self.course.pk}/review/'
+        self.assertEqual(len(self.client.get('/api/admin/courses/?status=pending').data), 1)
+
+        self.assertEqual(self.client.post(review, {'decision': 'reject'}).status_code, 400)  # needs a note
+        response = self.client.post(review, {'decision': 'reject', 'note': 'Lesson 2.1 is empty'})
+        self.assertEqual((response.data['status'], response.data['review_note']), ('draft', 'Lesson 2.1 is empty'))
+
+        Course.objects.filter(pk=self.course.pk).update(status=Course.Status.PENDING)
+        response = self.client.post(review, {'decision': 'approve'})
+        self.assertEqual((response.data['status'], response.data['review_note']), ('published', ''))
+        self.assertEqual(AdminAction.objects.first().action, 'approved course')
+
+    def test_feature_a_course_shows_on_home_page(self):
+        self.login('boss')
+        self.client.patch(f'/api/admin/courses/{self.course.pk}/', {'is_featured': True})
+        featured = self.client.get('/api/courses/?featured=true').data
+        self.assertEqual([c['title'] for c in featured], ['Python Basics'])
+        # Unpublishing also removes it from the featured list
+        self.client.patch(f'/api/admin/courses/{self.course.pk}/', {'status': 'draft'})
+        self.course.refresh_from_db()
+        self.assertFalse(self.course.is_featured)
+
+    def test_admin_cannot_change_self_or_other_admins(self):
+        self.login('boss')
+        response = self.client.patch(f'/api/admin/users/{self.boss.pk}/', {'is_active': False})
+        self.assertEqual(response.status_code, 400)
+        other_admin = User.objects.create_superuser('boss2', 'b2@example.com', 'demo12345')
+        response = self.client.patch(f'/api/admin/users/{other_admin.pk}/', {'role': 'student'})
+        self.assertEqual(response.status_code, 400)
+
+    def test_instructor_with_courses_cannot_be_demoted(self):
+        self.login('boss')
+        response = self.client.patch(f'/api/admin/users/{self.instructor.pk}/', {'role': 'student'})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('Give them to another instructor', response.data['detail'])
+
+    def test_upgrading_an_enrolled_student_needs_confirmation(self):
+        Enrollment.objects.create(student=self.student, course=self.course)
+        self.login('boss')
+        url = f'/api/admin/users/{self.student.pk}/'
+        self.assertEqual(self.client.patch(url, {'role': 'instructor'}).status_code, 409)
+        response = self.client.patch(url, {'role': 'instructor', 'confirm': True}, format='json')
+        self.assertEqual(response.data['role'], 'instructor')
+        self.assertEqual(len(response.data['enrollments']), 1)  # records are kept
+
+    def test_deactivated_user_cannot_log_in(self):
+        self.login('boss')
+        self.client.patch(f'/api/admin/users/{self.student.pk}/', {'is_active': False})
+        self.client.credentials()
+        response = self.client.post('/api/auth/login/', {'username': 'demo_student', 'password': 'demo12345'})
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(AdminAction.objects.first().action, 'deactivated account')
+
+    def test_create_instructor_and_filter_users(self):
+        self.login('boss')
+        response = self.client.post('/api/admin/users/', {
+            'username': 'sokha', 'email': 'sokha@example.com', 'password': 'a-Strong-pass-123',
+        })
+        self.assertEqual((response.status_code, response.data['role']), (201, 'instructor'))
+        names = [u['username'] for u in self.client.get('/api/admin/users/?role=instructor').data['results']]
+        self.assertEqual(sorted(names), ['demo_instructor', 'sokha'])
+
+    def test_remove_student_from_course_keeps_progress(self):
+        enrollment = Enrollment.objects.create(student=self.student, course=self.course)
+        LessonProgress.objects.create(student=self.student, lesson=self.course.lessons.first())
+        self.login('boss')
+        self.assertEqual(self.client.delete(f'/api/admin/enrollments/{enrollment.pk}/').status_code, 204)
+        self.assertFalse(Enrollment.objects.filter(pk=enrollment.pk).exists())
+        self.assertTrue(LessonProgress.objects.filter(student=self.student).exists())
+
+    def test_categories_used_by_courses_cannot_be_deleted(self):
+        self.login('boss')
+        used = self.course.category
+        response = self.client.delete(f'/api/admin/categories/{used.pk}/')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.client.post('/api/admin/categories/', {'name': 'programming'}).status_code, 400)  # duplicate
+        new = self.client.post('/api/admin/categories/', {'name': 'Hardware'}).data
+        self.assertEqual(self.client.delete(f"/api/admin/categories/{new['id']}/").status_code, 204)
+        self.assertFalse(Category.objects.filter(name='Hardware').exists())
+
+    def test_login_attempt_limit(self):
+        for _ in range(10):
+            self.client.post('/api/auth/login/', {'username': 'demo_student', 'password': 'wrong'})
+        response = self.client.post('/api/auth/login/', {'username': 'demo_student', 'password': 'demo12345'})
+        self.assertEqual(response.status_code, 429)  # even the right password waits a minute

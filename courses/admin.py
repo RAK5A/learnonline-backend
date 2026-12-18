@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.utils.html import format_html
 
 from .models import (
-    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage,
+    AdminAction, Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage,
     LessonProgress, Question, Quiz, Unit,
 )
 
@@ -73,15 +73,17 @@ class EnrollmentInline(admin.TabularInline):
 @admin.register(Course)
 class CourseAdmin(InstructorScopedAdmin):
     owner_lookup = 'instructor'
-    list_display = ('title', 'category', 'instructor', 'is_published', 'created_at')
-    list_filter = ('is_published', 'category')
+    list_display = ('title', 'category', 'instructor', 'status', 'is_featured', 'created_at')
+    list_filter = ('status', 'is_featured', 'category')
     search_fields = ('title',)
     inlines = [UnitInline, LessonInline, EnrollmentInline]
 
     def get_readonly_fields(self, request, obj=None):
         if request.user.is_superuser:
-            return super().get_readonly_fields(request, obj)
-        return ('instructor',)
+            return ('submitted_at',)
+        # Instructors can't publish or feature their own course here either:
+        # publishing goes through the Admin's review.
+        return ('instructor', 'status', 'review_note', 'submitted_at', 'is_featured')
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         # The superuser must pick an instructor, so no course ends up ownerless
@@ -182,3 +184,20 @@ class LessonProgressAdmin(InstructorScopedAdmin):
 class AttemptAdmin(InstructorScopedAdmin):
     owner_lookup = 'quiz__lesson__course__instructor'
     list_display = ('student', 'quiz', 'score', 'total', 'taken_at')
+
+
+@admin.register(AdminAction)
+class AdminActionAdmin(admin.ModelAdmin):
+    """The activity log is read-only: entries are only written by the admin panel."""
+
+    list_display = ('created_at', 'actor', 'action', 'target')
+    search_fields = ('target', 'action')
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

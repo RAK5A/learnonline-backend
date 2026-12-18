@@ -1,10 +1,13 @@
 from django.db import transaction
 from django.db.models import Count, Max, Q
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import generics, permissions, status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .models import (
     Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage, LessonProgress, Question, Quiz,
@@ -103,10 +106,20 @@ def score_answers(quiz, answers):
 
 
 # ---------- Accounts ----------
+# Login and register have an attempt limit (rates in settings.py): after too many
+# tries from one address, the server answers "429 Too many requests" for a while.
+# That stops a program from guessing passwords thousands of times.
+
+class LoginView(TokenObtainPairView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'login'
+
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'register'
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -138,7 +151,9 @@ class CourseListView(generics.ListAPIView):
     permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
-        courses = courses_with_counts().filter(is_published=True)
+        courses = courses_with_counts().filter(status=Course.Status.PUBLISHED)
+        if self.request.query_params.get('featured') == 'true':
+            courses = courses.filter(is_featured=True)
         search = self.request.query_params.get('search', '').strip()
         if search:
             courses = courses.filter(Q(title__icontains=search) | Q(description__icontains=search))
@@ -154,7 +169,7 @@ class CourseDetailView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request, pk):
-        course = get_object_or_404(courses_with_counts().filter(is_published=True), pk=pk)
+        course = get_object_or_404(courses_with_counts().filter(status=Course.Status.PUBLISHED), pk=pk)
         data = CourseListSerializer(course).data
         data['units'] = build_curriculum(course, lambda lesson: {})
         # None for visitors, True/False for logged-in users
@@ -168,7 +183,7 @@ class EnrollView(APIView):
     permission_classes = [IsStudent]
 
     def post(self, request, pk):
-        course = get_object_or_404(Course, pk=pk, is_published=True)
+        course = get_object_or_404(Course, pk=pk, status=Course.Status.PUBLISHED)
         _, created = Enrollment.objects.get_or_create(student=request.user, course=course)
         return Response(
             {'enrolled': True},
@@ -340,6 +355,48 @@ class InstructorCourseDetailView(generics.RetrieveUpdateAPIView):
         course = serializer.save()
         if old_cover and course.cover_image.name != old_cover:
             course.cover_image.storage.delete(old_cover)  # cover replaced or removed: delete the old file
+
+
+class InstructorCourseStatusView(InstructorCourseMixin, APIView):
+    """
+    Body: {"action": "submit" | "withdraw" | "unpublish"}
+      submit:    Draft -> Pending (the Admin then approves or sends it back).
+                 The Admin's own courses skip the review and publish at once.
+      withdraw:  Pending -> Draft
+      unpublish: Published -> Draft (always allowed: hiding a course is safe)
+    """
+
+    MOVES = {
+        'submit': Course.Status.DRAFT,
+        'withdraw': Course.Status.PENDING,
+        'unpublish': Course.Status.PUBLISHED,
+    }
+
+    def post(self, request, pk):
+        course = self.get_course()
+        action = request.data.get('action')
+        if action not in self.MOVES:
+            raise ValidationError({'action': 'Use "submit", "withdraw" or "unpublish".'})
+        if course.status != self.MOVES[action]:
+            raise ValidationError({'detail': f'You can\'t {action} a course that is "{course.get_status_display()}".'})
+
+        if action == 'submit':
+            if not course.lessons.exists():
+                raise ValidationError({'detail': 'Add at least one lesson before sending the course for review.'})
+            if request.user.is_superuser:
+                course.status = Course.Status.PUBLISHED
+                course.review_note = ''
+            else:
+                course.status = Course.Status.PENDING
+                course.submitted_at = timezone.now()
+        else:
+            course.status = Course.Status.DRAFT
+            if action == 'unpublish':
+                course.is_featured = False  # a hidden course can't be featured on the home page
+        course.save()
+
+        fresh = instructor_courses(request.user).get(pk=course.pk)  # reload to include the counts
+        return Response(InstructorCourseSerializer(fresh).data)
 
 
 class InstructorUnitListView(InstructorCourseMixin, generics.ListCreateAPIView):

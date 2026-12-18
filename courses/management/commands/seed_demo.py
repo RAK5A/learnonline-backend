@@ -319,7 +319,7 @@ class Command(BaseCommand):
                 description=data['description'],
                 category=categories[data['category']],
                 instructor=instructor,
-                is_published=True,
+                status=Course.Status.PUBLISHED,
             )
             for unit_order, unit_data in enumerate(data['units'], start=1):
                 unit = Unit.objects.create(course=course, title=unit_data['title'], order=unit_order)

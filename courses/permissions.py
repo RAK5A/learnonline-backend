@@ -19,6 +19,15 @@ class IsStudent(BasePermission):
         return request.user.is_authenticated and request.user.groups.filter(name='Student').exists()
 
 
+class IsAdmin(BasePermission):
+    """Only the Admin (superuser): the admin panel endpoints."""
+
+    message = 'Only the Admin can do this.'
+
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and request.user.is_superuser
+
+
 class IsInstructor(BasePermission):
     """Instructors and the Admin (superuser)."""
 

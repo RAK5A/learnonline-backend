@@ -33,6 +33,16 @@ class Category(models.Model):
 
 
 class Course(models.Model):
+    class Status(models.TextChoices):
+        """
+        Draft -> (instructor submits) -> Pending -> (Admin approves) -> Published.
+        The Admin can send a pending course back to Draft with a review_note.
+        """
+
+        DRAFT = 'draft', 'Draft'
+        PENDING = 'pending', 'Waiting for review'
+        PUBLISHED = 'published', 'Published'
+
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     # PROTECT: a category that still has courses can't be deleted by accident.
@@ -47,11 +57,18 @@ class Course(models.Model):
     )
     # Optional. Courses without a picture show a generated gradient cover.
     cover_image = models.ImageField(upload_to='covers/', blank=True, validators=IMAGE_VALIDATORS)
-    is_published = models.BooleanField(default=False)  # new courses start as drafts
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)  # new courses start as drafts
+    review_note = models.TextField(blank=True)  # the Admin's reason for sending a course back
+    submitted_at = models.DateTimeField(null=True, blank=True)  # when it was last sent for review
+    is_featured = models.BooleanField(default=False)  # only the Admin sets this; shown on the home page
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at']
+
+    @property
+    def is_published(self):
+        return self.status == self.Status.PUBLISHED
 
     def __str__(self):
         return self.title
@@ -208,3 +225,24 @@ class Attempt(models.Model):
 
     def __str__(self):
         return f'{self.student}: {self.score}/{self.total} on {self.quiz}'
+
+
+class AdminAction(models.Model):
+    """
+    The activity log: one row for each change made in the admin panel.
+    target is plain text (a username or course title), so the entry still
+    reads correctly after the user or course is renamed.
+    """
+
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='admin_actions'
+    )
+    action = models.CharField(max_length=200)
+    target = models.CharField(max_length=200)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+
+    def __str__(self):
+        return f'{self.actor} {self.action}: {self.target}'

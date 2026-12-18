@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 from .models import (
-    IMAGE_VALIDATORS, Attempt, Category, Choice, Course, Lesson, LessonImage, Question, Quiz, Unit,
+    IMAGE_VALIDATORS, AdminAction, Attempt, Category, Choice, Course, Lesson, LessonImage, Question, Quiz, Unit,
 )
 from .permissions import get_role
 
@@ -65,9 +65,23 @@ class RegisterSerializer(serializers.Serializer):
             raise serializers.ValidationError({'password': list(error.messages)})
         return data
 
+    group_name = 'Student'  # every account made by registering is a Student
+
     def create(self, validated_data):
         user = User.objects.create_user(**validated_data)
-        user.groups.add(Group.objects.get_or_create(name='Student')[0])  # every new account is a Student
+        user.groups.add(Group.objects.get_or_create(name=self.group_name)[0])
+        return user
+
+
+class CreateInstructorSerializer(RegisterSerializer):
+    """The admin panel's "create instructor account" form: same checks as registering."""
+
+    group_name = 'Instructor'
+
+    def create(self, validated_data):
+        user = super().create(validated_data)
+        user.is_staff = True  # lets them use the Django admin as a fallback
+        user.save(update_fields=['is_staff'])
         return user
 
 
@@ -102,7 +116,7 @@ class CourseListSerializer(serializers.ModelSerializer):
         model = Course
         fields = [
             'id', 'title', 'description', 'category', 'cover_image',
-            'instructor_name', 'lesson_count', 'created_at',
+            'instructor_name', 'lesson_count', 'is_featured', 'created_at',
         ]
 
     def get_instructor_name(self, course):
@@ -188,8 +202,12 @@ class InstructorCourseSerializer(serializers.ModelSerializer):
         model = Course
         fields = [
             'id', 'title', 'description', 'category', 'category_name', 'cover_image', 'instructor_name',
-            'is_published', 'unit_count', 'lesson_count', 'student_count', 'created_at',
+            'status', 'review_note', 'submitted_at', 'is_featured',
+            'unit_count', 'lesson_count', 'student_count', 'created_at',
         ]
+        # Instructors can't publish or feature a course by editing it: publishing
+        # goes through POST .../status/ and the Admin's review.
+        read_only_fields = ['status', 'review_note', 'submitted_at', 'is_featured']
 
     def get_instructor_name(self, course):
         return display_name(course.instructor)
@@ -283,3 +301,89 @@ class BuilderQuizSerializer(serializers.ModelSerializer):
         if not questions:
             raise serializers.ValidationError('Add at least one question.')
         return questions
+
+
+# ---------- Admin panel ----------
+
+class AdminUserSerializer(serializers.ModelSerializer):
+    """One row in the admin panel's user list. The counts come from the view's annotate()."""
+
+    name = serializers.SerializerMethodField()
+    role = serializers.SerializerMethodField()
+    enrollment_count = serializers.IntegerField(read_only=True)
+    course_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = User
+        fields = [
+            'id', 'username', 'name', 'first_name', 'last_name', 'email', 'role', 'is_active',
+            'date_joined', 'last_login', 'enrollment_count', 'course_count',
+        ]
+
+    def get_name(self, user):
+        return display_name(user)
+
+    def get_role(self, user):
+        return get_role(user)
+
+
+class AdminCourseSerializer(serializers.ModelSerializer):
+    """
+    A course as the Admin sees it. The Admin may change its instructor, feature it,
+    and publish or unpublish it (approving a review goes through .../review/ instead).
+    """
+
+    instructor = serializers.PrimaryKeyRelatedField(queryset=User.objects.all())
+    instructor_name = serializers.SerializerMethodField()
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    cover_image = ImageUrlField(read_only=True)
+    lesson_count = serializers.IntegerField(read_only=True)
+    student_count = serializers.IntegerField(read_only=True)
+    status = serializers.ChoiceField(choices=[Course.Status.DRAFT, Course.Status.PUBLISHED], required=False)
+
+    class Meta:
+        model = Course
+        fields = [
+            'id', 'title', 'category_name', 'cover_image', 'instructor', 'instructor_name',
+            'status', 'review_note', 'submitted_at', 'is_featured',
+            'lesson_count', 'student_count', 'created_at',
+        ]
+        read_only_fields = ['title', 'review_note', 'submitted_at', 'created_at']
+
+    def get_instructor_name(self, course):
+        return display_name(course.instructor)
+
+    def validate_instructor(self, user):
+        is_instructor = user.is_superuser or user.groups.filter(name='Instructor').exists()
+        if not user.is_active or not is_instructor:
+            raise serializers.ValidationError('Pick an active instructor account.')
+        return user
+
+
+class AdminCategorySerializer(serializers.ModelSerializer):
+    course_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Category
+        fields = ['id', 'name', 'course_count']
+
+    def validate_name(self, name):
+        name = name.strip()
+        # "python" and "Python" would look like the same category in the catalog
+        others = Category.objects.filter(name__iexact=name)
+        if self.instance:
+            others = others.exclude(pk=self.instance.pk)
+        if others.exists():
+            raise serializers.ValidationError('A category with this name already exists.')
+        return name
+
+
+class AdminActionSerializer(serializers.ModelSerializer):
+    actor_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AdminAction
+        fields = ['id', 'actor_name', 'action', 'target', 'created_at']
+
+    def get_actor_name(self, entry):
+        return entry.actor.username if entry.actor else 'deleted account'

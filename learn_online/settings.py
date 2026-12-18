@@ -164,6 +164,11 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+    # Attempt limits per visitor address (used by LoginView and RegisterView)
+    'DEFAULT_THROTTLE_RATES': {
+        'login': '10/minute',
+        'register': '20/hour',
+    },
 }
 
 
