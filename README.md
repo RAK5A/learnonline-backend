@@ -1,6 +1,6 @@
 # LearnOnline: Backend
 
-The backend for LearnOnline, an online course and quiz platform. It is a REST API built with **Django** and **Django REST Framework**. The React frontend lives in a separate repository (`frontend/`) and talks to this API.
+The backend for LearnOnline, an online course and quiz platform. It is a REST API built with **Django** and **Django REST Framework**. The React frontend lives in a separate repository, [learnonline-frontend](https://github.com/RAK5A/learnonline-frontend), and talks to this API.
 
 There are three kinds of users:
 - **Students** browse courses, enroll, read lessons, mark them complete, and take quizzes.
@@ -141,6 +141,37 @@ Turn on the virtual environment first (`.\env\Scripts\Activate.ps1`).
 
 ---
 
+## Database files
+
+The demo data also comes as ready-made files. They hold the roles, the two demo accounts, 4 categories and 2 sample courses (9 lessons, each with a quiz). They contain no Admin account and no real users.
+
+| File | Holds |
+|---|---|
+| `courses/fixtures/demo_data.json` | The demo data as a Django JSON fixture |
+| `database/schema.sql` | Every table and index, with no data |
+| `database/learnonline.sql` | The tables plus the demo data |
+
+**Only load these into a new database.** The fixture overwrites existing rows that have the same id, which could include your Admin account. If you already have a `db.sqlite3`, move it somewhere safe first.
+
+The SQL files are written for SQLite. For another database, such as PostgreSQL, use `migrate` and the JSON fixture.
+
+**Load the JSON fixture** (instead of setup step 5):
+
+```powershell
+python manage.py migrate
+python manage.py loaddata demo_data
+```
+
+**Or import the SQL file** (instead of setup steps 4 and 5):
+
+```powershell
+python -c "import sqlite3; sqlite3.connect('db.sqlite3').executescript(open('database/learnonline.sql', encoding='utf-8').read())"
+```
+
+Either way, continue with setup step 6 to create the Admin account.
+
+---
+
 ## Project structure
 
 ```
@@ -160,7 +191,9 @@ backend/
 │   ├── urls.py              every /api/ address
 │   ├── admin.py             Django admin (instructors only see their own courses)
 │   ├── tests.py             automated tests
+│   ├── fixtures/            demo_data.json, the demo data as JSON
 │   └── management/commands/ setup_roles and seed_demo
+├── database/                SQL exports: schema.sql and learnonline.sql
 └── media/                   uploaded pictures (created automatically, not committed)
 ```
 

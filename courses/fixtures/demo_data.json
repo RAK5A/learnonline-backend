@@ -1,0 +1,4329 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Student",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "Instructor",
+    "permissions": [
+      [
+        "view_attempt",
+        "courses",
+        "attempt"
+      ],
+      [
+        "view_category",
+        "courses",
+        "category"
+      ],
+      [
+        "add_choice",
+        "courses",
+        "choice"
+      ],
+      [
+        "change_choice",
+        "courses",
+        "choice"
+      ],
+      [
+        "delete_choice",
+        "courses",
+        "choice"
+      ],
+      [
+        "view_choice",
+        "courses",
+        "choice"
+      ],
+      [
+        "add_course",
+        "courses",
+        "course"
+      ],
+      [
+        "change_course",
+        "courses",
+        "course"
+      ],
+      [
+        "view_course",
+        "courses",
+        "course"
+      ],
+      [
+        "view_enrollment",
+        "courses",
+        "enrollment"
+      ],
+      [
+        "add_lesson",
+        "courses",
+        "lesson"
+      ],
+      [
+        "change_lesson",
+        "courses",
+        "lesson"
+      ],
+      [
+        "delete_lesson",
+        "courses",
+        "lesson"
+      ],
+      [
+        "view_lesson",
+        "courses",
+        "lesson"
+      ],
+      [
+        "add_lessonimage",
+        "courses",
+        "lessonimage"
+      ],
+      [
+        "change_lessonimage",
+        "courses",
+        "lessonimage"
+      ],
+      [
+        "delete_lessonimage",
+        "courses",
+        "lessonimage"
+      ],
+      [
+        "view_lessonimage",
+        "courses",
+        "lessonimage"
+      ],
+      [
+        "view_lessonprogress",
+        "courses",
+        "lessonprogress"
+      ],
+      [
+        "add_question",
+        "courses",
+        "question"
+      ],
+      [
+        "change_question",
+        "courses",
+        "question"
+      ],
+      [
+        "delete_question",
+        "courses",
+        "question"
+      ],
+      [
+        "view_question",
+        "courses",
+        "question"
+      ],
+      [
+        "add_quiz",
+        "courses",
+        "quiz"
+      ],
+      [
+        "change_quiz",
+        "courses",
+        "quiz"
+      ],
+      [
+        "delete_quiz",
+        "courses",
+        "quiz"
+      ],
+      [
+        "view_quiz",
+        "courses",
+        "quiz"
+      ],
+      [
+        "add_unit",
+        "courses",
+        "unit"
+      ],
+      [
+        "change_unit",
+        "courses",
+        "unit"
+      ],
+      [
+        "delete_unit",
+        "courses",
+        "unit"
+      ],
+      [
+        "view_unit",
+        "courses",
+        "unit"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$L2wDEkZFNVnBth8sgplBwW$nTTHuu5odznCxn3T0vhEbKjeKxFNhn1WETrZEhcSQfM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_instructor",
+    "first_name": "Demo",
+    "last_name": "Instructor",
+    "email": "demo_instructor@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-28T15:58:05.071Z",
+    "groups": [
+      [
+        "Instructor"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ncFDa0Ezzcpc8pgrIvlYJg$jn1NZ5rd3gId6TxScYQBK9odM5qervMd18c2WWj+at0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_student",
+    "first_name": "Demo",
+    "last_name": "Student",
+    "email": "demo_student@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-28T15:58:05.681Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "courses.category",
+  "pk": 1,
+  "fields": {
+    "name": "Programming"
+  }
+},
+{
+  "model": "courses.category",
+  "pk": 2,
+  "fields": {
+    "name": "Web Development"
+  }
+},
+{
+  "model": "courses.category",
+  "pk": 3,
+  "fields": {
+    "name": "Data Science"
+  }
+},
+{
+  "model": "courses.category",
+  "pk": 4,
+  "fields": {
+    "name": "Design"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 1,
+  "fields": {
+    "title": "Python Basics",
+    "description": "A friendly first course in Python: variables, decisions, loops and functions, with small examples you can run yourself.",
+    "category": 1,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.274Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 2,
+  "fields": {
+    "title": "Web Development Basics",
+    "description": "How websites work, and the three languages every web page is built from: HTML, CSS and JavaScript.",
+    "category": 2,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.283Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 3,
+  "fields": {
+    "title": "Git and GitHub Basics",
+    "description": "Save every version of your work, undo mistakes safely, and share code with a team using Git and GitHub.",
+    "category": 1,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.289Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 4,
+  "fields": {
+    "title": "Databases and SQL",
+    "description": "Learn how data is stored in tables, and how to find, add, change and combine it with SQL.",
+    "category": 3,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.302Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 5,
+  "fields": {
+    "title": "Data Analysis for Beginners",
+    "description": "Turn raw numbers into clear answers: ask good questions, clean your data, summarize it and choose the right chart.",
+    "category": 3,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.314Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 6,
+  "fields": {
+    "title": "UI Design Basics",
+    "description": "Design screens that look good and are easy to use: layout, color, text, buttons, forms and simple user testing.",
+    "category": 4,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": null,
+    "is_featured": false,
+    "created_at": "2026-12-28T15:58:06.326Z"
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 1,
+  "fields": {
+    "course": 1,
+    "title": "Getting Started",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 2,
+  "fields": {
+    "course": 1,
+    "title": "Control Flow",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 3,
+  "fields": {
+    "course": 2,
+    "title": "How the Web Works",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 4,
+  "fields": {
+    "course": 2,
+    "title": "The Three Languages",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 5,
+  "fields": {
+    "course": 3,
+    "title": "Saving Your Work",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 6,
+  "fields": {
+    "course": 3,
+    "title": "Working with Others",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 7,
+  "fields": {
+    "course": 4,
+    "title": "Reading Data",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 8,
+  "fields": {
+    "course": 4,
+    "title": "Changing and Combining Data",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 9,
+  "fields": {
+    "course": 5,
+    "title": "Preparing Data",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 10,
+  "fields": {
+    "course": 5,
+    "title": "Finding and Sharing Answers",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 11,
+  "fields": {
+    "course": 6,
+    "title": "Visual Foundations",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 12,
+  "fields": {
+    "course": 6,
+    "title": "Designing for People",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 1,
+  "fields": {
+    "course": 1,
+    "unit": 1,
+    "title": "What is Python?",
+    "content": "Python is a programming language known for **clean, readable code**.\nIt is used for websites, data analysis, automation and more.\n\n**Why beginners like it:**\n- The code reads almost like English.\n- You can run one line at a time to experiment.\n- A huge community means help is easy to find.\n\nYour first program prints a message:\n\n```python\nprint(\"Hello, LearnOnline!\")\n```",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 2,
+  "fields": {
+    "course": 1,
+    "unit": 1,
+    "title": "Variables and Types",
+    "content": "A **variable** is a labeled box that stores a value.\nYou create one by giving it a value with `=`.\n\n```python\nname = \"Dara\"      # str (text)\nage = 20           # int (whole number)\nheight = 1.72      # float (decimal number)\nis_student = True  # bool (True or False)\n\nprint(name, \"is\", age, \"years old\")\n```\n\n**Key point:** Python works out the type by itself, so you never write it.\nUse `type(age)` to check a value's type.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 3,
+  "fields": {
+    "course": 1,
+    "unit": 2,
+    "title": "Making Decisions with if",
+    "content": "An `if` statement runs code **only when a condition is true**.\nPython uses **indentation** (4 spaces) to show which lines belong inside.\n\n```python\nscore = 75\n\nif score >= 50:\n    print(\"You passed!\")\nelse:\n    print(\"Try again.\")\n```\n\nUse `elif` to check more conditions in order.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 4,
+  "fields": {
+    "course": 1,
+    "unit": 2,
+    "title": "Loops",
+    "content": "Loops **repeat** code so you don't have to write it many times.\n\nA `for` loop runs once for each item:\n\n```python\nfruits = [\"mango\", \"banana\", \"durian\"]\nfor fruit in fruits:\n    print(\"I like\", fruit)\n```\n\nA `while` loop runs **as long as** a condition stays true:\n\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint(\"Go!\")\n```",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 5,
+  "fields": {
+    "course": 1,
+    "unit": 2,
+    "title": "Functions",
+    "content": "A **function** is a reusable block of code with a name.\nDefine it with `def`, and send a result back with `return`.\n\n```python\ndef add(a, b):\n    return a + b\n\ntotal = add(3, 4)\nprint(total)  # 7\n```\n\n**Why use functions?**\n- Write the logic once, use it many times.\n- Give a clear name to a piece of work.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 6,
+  "fields": {
+    "course": 2,
+    "unit": 3,
+    "title": "Requests and Responses",
+    "content": "When you open a website, two computers talk:\n\n1. Your **browser** sends a **request** to a server.\n2. The **server** sends back a **response**, usually an HTML page.\n3. The browser reads the HTML, CSS and JavaScript and shows the page.\n\n**Analogy:** the browser is a customer ordering at a counter,\nand the server is the kitchen that prepares the order.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 7,
+  "fields": {
+    "course": 2,
+    "unit": 4,
+    "title": "HTML: The Structure",
+    "content": "**HTML** describes what is on a page, using **tags**.\n\n```html\n<h1>My First Page</h1>\n<p>This is a paragraph.</p>\n<a href=\"https://example.com\">A link</a>\n```\n\n- `<h1>` is a main heading.\n- `<p>` is a paragraph.\n- `<a>` is a link.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 8,
+  "fields": {
+    "course": 2,
+    "unit": 4,
+    "title": "CSS: The Style",
+    "content": "**CSS** controls how a page looks: colors, fonts, spacing and layout.\n\n```css\nh1 {\n  color: royalblue;\n  font-size: 32px;\n}\n\np {\n  line-height: 1.6;\n}\n```\n\nA CSS **rule** has a **selector** (`h1`) and **properties** (`color`, `font-size`).",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 9,
+  "fields": {
+    "course": 2,
+    "unit": 4,
+    "title": "JavaScript: The Behavior",
+    "content": "**JavaScript** makes pages interactive: it reacts to clicks,\nchanges what is shown and talks to servers.\n\n```javascript\nconst button = document.querySelector(\"button\");\n\nbutton.addEventListener(\"click\", () => {\n  alert(\"Thanks for clicking!\");\n});\n```\n\nDeclare variables with `const` (can't be reassigned) or `let` (can be).",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 10,
+  "fields": {
+    "course": 3,
+    "unit": 5,
+    "title": "What is Version Control?",
+    "content": "**Version control** records the history of your files, so you can see\nwhat changed, when, and go back if something breaks.\n\nWithout it, folders often end up like this:\n\n```text\nreport.docx\nreport-final.docx\nreport-final-REAL.docx\n```\n\n**Git** is the most widely used version control tool. It runs on your computer.\n**GitHub** is a website that stores Git projects online, so you can share them.\n\n**Analogy:** Git is like save points in a game. You can always return to an earlier one.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 11,
+  "fields": {
+    "course": 3,
+    "unit": 5,
+    "title": "Your First Commit",
+    "content": "A **commit** is one saved version of your project, with a short message.\n\n```bash\ngit init\ngit add .\ngit commit -m \"Add home page\"\n```\n\n1. `git init` turns the folder into a Git **repository**. You do this once.\n2. `git add .` chooses which changes go into the next commit (`.` means all of them).\n3. `git commit` saves them, with a message that says what changed.\n\n**Tip:** write messages that finish the sentence \"This commit will...\",\nsuch as *Add login form* or *Fix wrong total*.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 12,
+  "fields": {
+    "course": 3,
+    "unit": 5,
+    "title": "Checking Status and History",
+    "content": "These commands only **look** at your project, so they are always safe to run:\n\n| Command | Shows |\n|---|---|\n| `git status` | Files that changed since the last commit |\n| `git diff` | The exact lines that changed |\n| `git log --oneline` | The list of commits, newest first |\n\nExample of `git log --oneline`:\n\n```text\na41c9e2 Fix wrong total\n7be0d13 Add home page\n```\n\nThe short code at the start is the commit's **id**.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 13,
+  "fields": {
+    "course": 3,
+    "unit": 6,
+    "title": "Branches",
+    "content": "A **branch** is a separate line of work. You can try a new idea\nwithout touching the version that already works.\n\n```bash\ngit switch -c dark-theme\n# ...edit files and commit...\ngit switch main\ngit merge dark-theme\n```\n\n- `git switch -c dark-theme` creates a branch and moves to it.\n- `git switch main` goes back to the main branch.\n- `git merge dark-theme` brings the finished work into `main`.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 14,
+  "fields": {
+    "course": 3,
+    "unit": 6,
+    "title": "Push, Pull and Clone",
+    "content": "A **remote** is a copy of your repository stored somewhere else, usually GitHub.\n\n```bash\ngit clone https://github.com/example/project.git\ngit push\ngit pull\n```\n\n- `git clone` downloads a whole project for the first time.\n- `git push` uploads your new commits.\n- `git pull` downloads new commits made by others.\n\n**Good habit:** pull before you start working, push when you finish.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 15,
+  "fields": {
+    "course": 3,
+    "unit": 6,
+    "title": "Files You Should Not Commit",
+    "content": "Some files should never go into a repository:\n\n- **Secrets**, such as passwords and keys in a `.env` file.\n- **Folders that can be rebuilt**, such as `node_modules/`.\n- **Files made by your computer**, such as caches.\n\nList them in a file named `.gitignore`:\n\n```text\n.env\nnode_modules/\n__pycache__/\n```\n\n**Warning:** `.gitignore` only works for files that were never committed.\nIf a password was pushed, change the password, because it stays in the history.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 16,
+  "fields": {
+    "course": 4,
+    "unit": 7,
+    "title": "Tables, Rows and Columns",
+    "content": "A **database** stores data so that programs can find it quickly.\nMost databases keep data in **tables**, which look like spreadsheets.\n\nA table named `students`:\n\n| id | name | city | score |\n|---|---|---|---|\n| 1 | Dara | Phnom Penh | 82 |\n| 2 | Sokha | Siem Reap | 91 |\n| 3 | Bopha | Battambang | 67 |\n\n- Each **row** is one student.\n- Each **column** is one fact about every student.\n- The `id` is the **primary key**: a different value for every row.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 17,
+  "fields": {
+    "course": 4,
+    "unit": 7,
+    "title": "SELECT: Asking Questions",
+    "content": "**SQL** is the language for talking to a database.\n`SELECT` reads data without changing it.\n\n```sql\nSELECT name, score\nFROM students;\n```\n\nResult:\n\n| name | score |\n|---|---|\n| Dara | 82 |\n| Sokha | 91 |\n| Bopha | 67 |\n\nUse `*` to get every column:\n\n```sql\nSELECT * FROM students;\n```",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 18,
+  "fields": {
+    "course": 4,
+    "unit": 7,
+    "title": "Filtering and Sorting",
+    "content": "`WHERE` keeps only the rows that match a condition.\n`ORDER BY` sorts the result.\n\n```sql\nSELECT name, score\nFROM students\nWHERE score >= 80\nORDER BY score DESC;\n```\n\nResult:\n\n| name | score |\n|---|---|\n| Sokha | 91 |\n| Dara | 82 |\n\n- `DESC` means highest first. Without it, the lowest comes first.\n- Combine conditions with `AND` and `OR`.\n- Text goes in single quotes: `WHERE city = 'Siem Reap'`.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 19,
+  "fields": {
+    "course": 4,
+    "unit": 8,
+    "title": "INSERT, UPDATE and DELETE",
+    "content": "Three commands change the data in a table:\n\n```sql\nINSERT INTO students (name, city, score)\nVALUES ('Vanna', 'Kampot', 75);\n\nUPDATE students\nSET score = 70\nWHERE id = 3;\n\nDELETE FROM students\nWHERE id = 1;\n```\n\n**Warning:** always check the `WHERE` part. Without it,\n`UPDATE` and `DELETE` affect **every row** in the table.\n\n**Tip:** run a `SELECT` with the same `WHERE` first, to see which rows match.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 20,
+  "fields": {
+    "course": 4,
+    "unit": 8,
+    "title": "Counting and Grouping",
+    "content": "SQL can calculate for you:\n\n```sql\nSELECT COUNT(*) AS total, AVG(score) AS average\nFROM students;\n```\n\n`GROUP BY` calculates once **for each group**, such as each city:\n\n```sql\nSELECT city, COUNT(*) AS students\nFROM students\nGROUP BY city;\n```\n\nCommon functions: `COUNT`, `SUM`, `AVG`, `MIN` and `MAX`.\n\n`AS` gives the result column a readable name.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 21,
+  "fields": {
+    "course": 4,
+    "unit": 8,
+    "title": "Joining Two Tables",
+    "content": "Good databases split data into several tables and **link** them,\nso the same fact is never typed twice.\n\nAn `enrollments` table can point to a student by id:\n\n| id | student_id | course |\n|---|---|---|\n| 1 | 1 | Biology |\n| 2 | 2 | History |\n\n`student_id` is a **foreign key**: it holds the `id` of a row in another table.\n`JOIN` combines both tables:\n\n```sql\nSELECT students.name, enrollments.course\nFROM enrollments\nJOIN students ON students.id = enrollments.student_id;\n```\n\nResult: *Dara, Biology* and *Sokha, History*.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 22,
+  "fields": {
+    "course": 5,
+    "unit": 9,
+    "title": "Starting with a Question",
+    "content": "Data analysis means using data to **answer a question**.\nA clear question tells you which data you need.\n\n| Vague | Clear |\n|---|---|\n| Are sales good? | Did sales in June grow compared with May? |\n| Do students like the course? | How many students finished the course? |\n\nThe usual steps:\n\n1. **Ask** a clear question.\n2. **Collect** the data.\n3. **Clean** it.\n4. **Analyze** it.\n5. **Share** the answer.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 23,
+  "fields": {
+    "course": 5,
+    "unit": 9,
+    "title": "Types of Data",
+    "content": "The type of data decides what you can do with it.\n\n- **Numerical** data is measured or counted: age, price, temperature.\n- **Categorical** data puts things in groups: city, color, blood type.\n\nYou can average prices, but you can't average cities. You can only **count** them.\n\n**Watch out:** some numbers are really categories. A phone number is made\nof digits, but an \"average phone number\" means nothing.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 24,
+  "fields": {
+    "course": 5,
+    "unit": 9,
+    "title": "Cleaning Data",
+    "content": "Real data is messy. Look at this small table:\n\n| name | city | age |\n|---|---|---|\n| Dara | Phnom Penh | 20 |\n| Dara | Phnom Penh | 20 |\n| Sokha | phnom penh | |\n| Bopha | Kampot | 210 |\n\nIt has four common problems:\n\n- **Duplicates:** Dara appears twice.\n- **Different spelling:** \"Phnom Penh\" and \"phnom penh\" would count as two cities.\n- **Missing values:** Sokha has no age.\n- **Impossible values:** nobody is 210 years old.\n\n**Key point:** never guess a missing value silently. Leave it out or ask, and write down what you did.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 25,
+  "fields": {
+    "course": 5,
+    "unit": 10,
+    "title": "Mean, Median and Mode",
+    "content": "Three ways to describe a \"typical\" value:\n\n- **Mean:** add everything and divide by how many there are.\n- **Median:** the middle value after sorting.\n- **Mode:** the value that appears most often.\n\n```python\nfrom statistics import mean, median, mode\n\nsalaries = [300, 300, 350, 400, 2650]\n\nprint(mean(salaries))    # 800\nprint(median(salaries))  # 350\nprint(mode(salaries))    # 300\n```\n\nOne very large salary pulled the mean up to 800, although four of the five\npeople earn 400 or less. Here the **median** describes a typical person better.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 26,
+  "fields": {
+    "course": 5,
+    "unit": 10,
+    "title": "Choosing the Right Chart",
+    "content": "Choose a chart by what you want to show:\n\n| To show | Use |\n|---|---|\n| Comparison between groups | Bar chart |\n| Change over time | Line chart |\n| Parts of a whole | Pie chart, with only a few slices |\n| Relationship between two numbers | Scatter plot |\n\n**Good chart habits:**\n- Give it a title that says what it shows.\n- Label the axes, with units.\n- Start bar charts at zero, or small differences look huge.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 27,
+  "fields": {
+    "course": 5,
+    "unit": 10,
+    "title": "Correlation Is Not Causation",
+    "content": "Two things are **correlated** when they rise and fall together.\nThat doesn't prove that one **causes** the other.\n\n**Example:** ice cream sales and swimming accidents both rise in hot months.\nIce cream doesn't cause accidents. The **hot weather** affects both.\n\nBefore saying \"A causes B\", ask:\n\n1. Could something else cause both?\n2. Could it be the other way around?\n3. Could it be a coincidence?\n\nHonest words help: write \"is linked to\" unless you have real proof of a cause.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 28,
+  "fields": {
+    "course": 6,
+    "unit": 11,
+    "title": "What is UI Design?",
+    "content": "**UI** (user interface) is everything a person sees and touches in an app:\nbuttons, text, pictures and menus.\n\n**UX** (user experience) is how it feels to use the whole product.\n\n**Analogy:** in a restaurant, the UI is the menu and the table setting.\nThe UX is the whole visit, including how long you waited.\n\nA good interface is:\n- **Clear:** people know what they can do.\n- **Consistent:** the same things look and work the same way.\n- **Forgiving:** mistakes are easy to undo.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 29,
+  "fields": {
+    "course": 6,
+    "unit": 11,
+    "title": "Hierarchy and Spacing",
+    "content": "**Visual hierarchy** shows people what to look at first. You create it with:\n\n- **Size:** bigger things are seen first.\n- **Weight and color:** bold or bright things stand out.\n- **Position:** the top of a page gets more attention.\n\n**White space** is the empty area around things. It isn't wasted:\nit groups related items and makes text easier to read.\n\n**Rule of thumb:** put related things close together, and leave more space between groups.\n\n```css\n.card h2 { font-size: 24px; margin-bottom: 8px; }\n.card p  { font-size: 16px; }\n.card    { margin-bottom: 32px; }\n```",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 30,
+  "fields": {
+    "course": 6,
+    "unit": 11,
+    "title": "Color and Contrast",
+    "content": "Start with a **small** palette:\n\n1. One **main** color for buttons and links.\n2. A few **grays** for text, borders and backgrounds.\n3. **Meaning** colors: green for success, red for errors.\n\n**Contrast** is the difference between the text and its background.\nLight gray text on white looks stylish but is hard to read.\nThe accessibility guideline WCAG asks for a contrast of at least **4.5 to 1** for normal text.\n\n**Don't rely on color alone.** Some people can't tell red from green,\nso add an icon or a word, such as \"Error\".",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 31,
+  "fields": {
+    "course": 6,
+    "unit": 12,
+    "title": "Buttons and Forms",
+    "content": "**Buttons** should say what happens when you click them:\n\n| Unclear | Clear |\n|---|---|\n| OK | Save changes |\n| Submit | Create account |\n\nGive each screen **one** main button, and make the others quieter.\n\n**Forms** are easier when you:\n- ask only for what you really need;\n- keep a visible label above each field;\n- show the error next to the field, and say how to fix it.\n\n*\"Password needs at least 8 characters\"* helps. *\"Invalid input\"* doesn't.",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 32,
+  "fields": {
+    "course": 6,
+    "unit": 12,
+    "title": "Designing for Phones",
+    "content": "Many people will open your site on a phone. **Responsive design**\nmeans one page that adapts to every screen size.\n\nDesigning for the small screen first is called **mobile first**.\nIt forces you to decide what matters most.\n\n```css\n.courses { display: grid; gap: 16px; }\n\n@media (min-width: 768px) {\n  .courses { grid-template-columns: 1fr 1fr 1fr; }\n}\n```\n\nHere the courses are in one column on a phone, and three on wider screens.\n\n**Remember fingers:** make buttons large enough to tap, about 44 pixels high,\nwith space between them.",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 33,
+  "fields": {
+    "course": 6,
+    "unit": 12,
+    "title": "Testing with Users",
+    "content": "You know your own design too well to see its problems.\n**User testing** means watching other people try it.\n\nA simple test:\n\n1. Choose a **task**, such as \"Find a course and enroll in it\".\n2. Ask a person to do it while **thinking out loud**.\n3. Watch and take notes. **Don't help**, even when it's hard to stay quiet.\n4. Fix the biggest problem, then test again.\n\nEven a few people will find many of the main problems.\n\n**Key point:** when a person gets lost, the design is at fault, not the person.",
+    "order": 3
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 1,
+  "fields": {
+    "lesson": 1,
+    "title": "What is Python? Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 2,
+  "fields": {
+    "lesson": 2,
+    "title": "Variables and Types Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 3,
+  "fields": {
+    "lesson": 3,
+    "title": "Making Decisions Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 4,
+  "fields": {
+    "lesson": 4,
+    "title": "Loops Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 5,
+  "fields": {
+    "lesson": 5,
+    "title": "Functions Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 6,
+  "fields": {
+    "lesson": 6,
+    "title": "Requests and Responses Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 7,
+  "fields": {
+    "lesson": 7,
+    "title": "HTML Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 8,
+  "fields": {
+    "lesson": 8,
+    "title": "CSS Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 9,
+  "fields": {
+    "lesson": 9,
+    "title": "JavaScript Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 10,
+  "fields": {
+    "lesson": 10,
+    "title": "Version Control Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 11,
+  "fields": {
+    "lesson": 11,
+    "title": "First Commit Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 12,
+  "fields": {
+    "lesson": 12,
+    "title": "Status and History Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 13,
+  "fields": {
+    "lesson": 13,
+    "title": "Branches Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 14,
+  "fields": {
+    "lesson": 14,
+    "title": "Push, Pull and Clone Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 15,
+  "fields": {
+    "lesson": 15,
+    "title": "Gitignore Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 16,
+  "fields": {
+    "lesson": 16,
+    "title": "Tables Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 17,
+  "fields": {
+    "lesson": 17,
+    "title": "SELECT Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 18,
+  "fields": {
+    "lesson": 18,
+    "title": "Filtering and Sorting Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 19,
+  "fields": {
+    "lesson": 19,
+    "title": "Changing Data Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 20,
+  "fields": {
+    "lesson": 20,
+    "title": "Counting and Grouping Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 21,
+  "fields": {
+    "lesson": 21,
+    "title": "Joining Tables Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 22,
+  "fields": {
+    "lesson": 22,
+    "title": "Good Questions Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 23,
+  "fields": {
+    "lesson": 23,
+    "title": "Types of Data Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 24,
+  "fields": {
+    "lesson": 24,
+    "title": "Cleaning Data Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 25,
+  "fields": {
+    "lesson": 25,
+    "title": "Mean, Median and Mode Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 26,
+  "fields": {
+    "lesson": 26,
+    "title": "Charts Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 27,
+  "fields": {
+    "lesson": 27,
+    "title": "Correlation Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 28,
+  "fields": {
+    "lesson": 28,
+    "title": "UI Design Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 29,
+  "fields": {
+    "lesson": 29,
+    "title": "Hierarchy and Spacing Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 30,
+  "fields": {
+    "lesson": 30,
+    "title": "Color and Contrast Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 31,
+  "fields": {
+    "lesson": 31,
+    "title": "Buttons and Forms Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 32,
+  "fields": {
+    "lesson": 32,
+    "title": "Designing for Phones Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 33,
+  "fields": {
+    "lesson": 33,
+    "title": "User Testing Quiz"
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 1,
+  "fields": {
+    "quiz": 1,
+    "text": "Which function shows text on the screen?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 2,
+  "fields": {
+    "quiz": 1,
+    "text": "What is Python best known for?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 3,
+  "fields": {
+    "quiz": 2,
+    "text": "Which line stores the number 20 in a variable called age?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 4,
+  "fields": {
+    "quiz": 2,
+    "text": "What type is the value \"hello\"?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 5,
+  "fields": {
+    "quiz": 3,
+    "text": "How does Python show the code inside an if block?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 6,
+  "fields": {
+    "quiz": 3,
+    "text": "Which keyword checks another condition after if?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 7,
+  "fields": {
+    "quiz": 4,
+    "text": "Which loop runs once for each item in a list?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 8,
+  "fields": {
+    "quiz": 4,
+    "text": "When does a while loop stop?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 9,
+  "fields": {
+    "quiz": 5,
+    "text": "Which keyword defines a function?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 10,
+  "fields": {
+    "quiz": 5,
+    "text": "What does return do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 11,
+  "fields": {
+    "quiz": 6,
+    "text": "What does a browser send to a server to get a page?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 12,
+  "fields": {
+    "quiz": 6,
+    "text": "What does the server usually send back?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 13,
+  "fields": {
+    "quiz": 7,
+    "text": "Which language describes the structure of a page?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 14,
+  "fields": {
+    "quiz": 7,
+    "text": "Which tag makes a link?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 15,
+  "fields": {
+    "quiz": 8,
+    "text": "Which language controls colors and spacing?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 16,
+  "fields": {
+    "quiz": 8,
+    "text": "In the rule h1 { color: red; }, what is h1?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 17,
+  "fields": {
+    "quiz": 9,
+    "text": "What is JavaScript mainly used for on a web page?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 18,
+  "fields": {
+    "quiz": 9,
+    "text": "Which keyword declares a variable that cannot be reassigned?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 19,
+  "fields": {
+    "quiz": 10,
+    "text": "What does version control record?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 20,
+  "fields": {
+    "quiz": 10,
+    "text": "What is GitHub?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 21,
+  "fields": {
+    "quiz": 10,
+    "text": "Where does Git itself run?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 22,
+  "fields": {
+    "quiz": 11,
+    "text": "Which command turns a folder into a Git repository?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 23,
+  "fields": {
+    "quiz": 11,
+    "text": "What does git add do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 24,
+  "fields": {
+    "quiz": 11,
+    "text": "Which is the most helpful commit message?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 25,
+  "fields": {
+    "quiz": 12,
+    "text": "Which command lists the files that changed?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 26,
+  "fields": {
+    "quiz": 12,
+    "text": "Which command shows past commits?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 27,
+  "fields": {
+    "quiz": 12,
+    "text": "What does git diff show?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 28,
+  "fields": {
+    "quiz": 13,
+    "text": "Why use a branch?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 29,
+  "fields": {
+    "quiz": 13,
+    "text": "Which command brings a branch into the current one?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 30,
+  "fields": {
+    "quiz": 13,
+    "text": "What does the -c in git switch -c do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 31,
+  "fields": {
+    "quiz": 14,
+    "text": "Which command uploads your commits?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 32,
+  "fields": {
+    "quiz": 14,
+    "text": "Which command downloads a project for the first time?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 33,
+  "fields": {
+    "quiz": 14,
+    "text": "What is a remote?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 34,
+  "fields": {
+    "quiz": 15,
+    "text": "Which file lists what Git should skip?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 35,
+  "fields": {
+    "quiz": 15,
+    "text": "Which file should never be committed?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 36,
+  "fields": {
+    "quiz": 15,
+    "text": "A password was pushed to GitHub. What should you do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 37,
+  "fields": {
+    "quiz": 16,
+    "text": "What does one row in the students table hold?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 38,
+  "fields": {
+    "quiz": 16,
+    "text": "What is special about a primary key?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 39,
+  "fields": {
+    "quiz": 16,
+    "text": "In the table above, what is \"city\"?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 40,
+  "fields": {
+    "quiz": 17,
+    "text": "Which keyword reads data from a table?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 41,
+  "fields": {
+    "quiz": 17,
+    "text": "What does the * mean in SELECT *?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 42,
+  "fields": {
+    "quiz": 17,
+    "text": "Which keyword names the table to read?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 43,
+  "fields": {
+    "quiz": 18,
+    "text": "Which keyword keeps only matching rows?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 44,
+  "fields": {
+    "quiz": 18,
+    "text": "What does ORDER BY score DESC do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 45,
+  "fields": {
+    "quiz": 18,
+    "text": "Which condition is written correctly?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 46,
+  "fields": {
+    "quiz": 19,
+    "text": "Which command adds a new row?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 47,
+  "fields": {
+    "quiz": 19,
+    "text": "What happens if you run DELETE without WHERE?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 48,
+  "fields": {
+    "quiz": 19,
+    "text": "Which command changes an existing row?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 49,
+  "fields": {
+    "quiz": 20,
+    "text": "Which function counts rows?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 50,
+  "fields": {
+    "quiz": 20,
+    "text": "What does GROUP BY city do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 51,
+  "fields": {
+    "quiz": 20,
+    "text": "What does AVG(score) return?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 52,
+  "fields": {
+    "quiz": 21,
+    "text": "What does a foreign key hold?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 53,
+  "fields": {
+    "quiz": 21,
+    "text": "Which keyword combines two tables?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 54,
+  "fields": {
+    "quiz": 21,
+    "text": "Why split data into linked tables?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 55,
+  "fields": {
+    "quiz": 22,
+    "text": "What should come first in data analysis?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 56,
+  "fields": {
+    "quiz": 22,
+    "text": "Which question is the clearest?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 57,
+  "fields": {
+    "quiz": 22,
+    "text": "Which step comes right after collecting data?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 58,
+  "fields": {
+    "quiz": 23,
+    "text": "Which one is numerical data?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 59,
+  "fields": {
+    "quiz": 23,
+    "text": "Which one is categorical data?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 60,
+  "fields": {
+    "quiz": 23,
+    "text": "Why should you not average phone numbers?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 61,
+  "fields": {
+    "quiz": 24,
+    "text": "What is a duplicate?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 62,
+  "fields": {
+    "quiz": 24,
+    "text": "An age of 210 is an example of what?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 63,
+  "fields": {
+    "quiz": 24,
+    "text": "What should you do about a missing value?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 64,
+  "fields": {
+    "quiz": 25,
+    "text": "What is the median?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 65,
+  "fields": {
+    "quiz": 25,
+    "text": "What is the mean of 2, 4 and 6?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 66,
+  "fields": {
+    "quiz": 25,
+    "text": "Which one is pulled up most by a single huge value?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 67,
+  "fields": {
+    "quiz": 26,
+    "text": "Which chart best shows change over time?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 68,
+  "fields": {
+    "quiz": 26,
+    "text": "Which chart best compares sales of five shops?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 69,
+  "fields": {
+    "quiz": 26,
+    "text": "Why should a bar chart start at zero?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 70,
+  "fields": {
+    "quiz": 27,
+    "text": "What does correlation mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 71,
+  "fields": {
+    "quiz": 27,
+    "text": "Why do ice cream sales and swimming accidents rise together?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 72,
+  "fields": {
+    "quiz": 27,
+    "text": "Which wording is safest without proof of a cause?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 73,
+  "fields": {
+    "quiz": 28,
+    "text": "What does UI stand for?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 74,
+  "fields": {
+    "quiz": 28,
+    "text": "Which one is part of the UI?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 75,
+  "fields": {
+    "quiz": 28,
+    "text": "What does a consistent design mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 76,
+  "fields": {
+    "quiz": 29,
+    "text": "What does visual hierarchy do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 77,
+  "fields": {
+    "quiz": 29,
+    "text": "What is white space for?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 78,
+  "fields": {
+    "quiz": 29,
+    "text": "How should related items be placed?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 79,
+  "fields": {
+    "quiz": 30,
+    "text": "What is contrast?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 80,
+  "fields": {
+    "quiz": 30,
+    "text": "What is the WCAG minimum contrast for normal text?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 81,
+  "fields": {
+    "quiz": 30,
+    "text": "Why add a word or icon to an error, not only red?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 82,
+  "fields": {
+    "quiz": 31,
+    "text": "Which button label is the clearest?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 83,
+  "fields": {
+    "quiz": 31,
+    "text": "Where should a form error appear?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 84,
+  "fields": {
+    "quiz": 31,
+    "text": "How many main buttons should a screen usually have?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 85,
+  "fields": {
+    "quiz": 32,
+    "text": "What does responsive design mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 86,
+  "fields": {
+    "quiz": 32,
+    "text": "What does mobile first mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 87,
+  "fields": {
+    "quiz": 32,
+    "text": "Why should buttons be large on a phone?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 88,
+  "fields": {
+    "quiz": 33,
+    "text": "What should you do while a person tries your design?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 89,
+  "fields": {
+    "quiz": 33,
+    "text": "Which is a good test task?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 90,
+  "fields": {
+    "quiz": 33,
+    "text": "A tester gets lost. What does it mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 1,
+  "fields": {
+    "question": 1,
+    "text": "show()",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 2,
+  "fields": {
+    "question": 1,
+    "text": "print()",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 3,
+  "fields": {
+    "question": 1,
+    "text": "echo()",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 4,
+  "fields": {
+    "question": 2,
+    "text": "Readable code",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 5,
+  "fields": {
+    "question": 2,
+    "text": "Needing no computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 6,
+  "fields": {
+    "question": 2,
+    "text": "Being only for games",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 7,
+  "fields": {
+    "question": 3,
+    "text": "age = 20",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 8,
+  "fields": {
+    "question": 3,
+    "text": "var age 20",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 9,
+  "fields": {
+    "question": 3,
+    "text": "int age := 20",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 10,
+  "fields": {
+    "question": 4,
+    "text": "int",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 11,
+  "fields": {
+    "question": 4,
+    "text": "bool",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 12,
+  "fields": {
+    "question": 4,
+    "text": "str",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 13,
+  "fields": {
+    "question": 5,
+    "text": "Semicolons",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 14,
+  "fields": {
+    "question": 5,
+    "text": "Curly braces",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 15,
+  "fields": {
+    "question": 5,
+    "text": "Indentation",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 16,
+  "fields": {
+    "question": 6,
+    "text": "then",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 17,
+  "fields": {
+    "question": 6,
+    "text": "elif",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 18,
+  "fields": {
+    "question": 6,
+    "text": "elseif",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 19,
+  "fields": {
+    "question": 7,
+    "text": "if",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 20,
+  "fields": {
+    "question": 7,
+    "text": "def",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 21,
+  "fields": {
+    "question": 7,
+    "text": "for",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 22,
+  "fields": {
+    "question": 8,
+    "text": "When its condition becomes false",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 23,
+  "fields": {
+    "question": 8,
+    "text": "After exactly 10 runs",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 24,
+  "fields": {
+    "question": 8,
+    "text": "Never",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 25,
+  "fields": {
+    "question": 9,
+    "text": "func",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 26,
+  "fields": {
+    "question": 9,
+    "text": "def",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 27,
+  "fields": {
+    "question": 9,
+    "text": "function",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 28,
+  "fields": {
+    "question": 10,
+    "text": "Prints the value",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 29,
+  "fields": {
+    "question": 10,
+    "text": "Sends a value back to the caller",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 30,
+  "fields": {
+    "question": 10,
+    "text": "Deletes the function",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 31,
+  "fields": {
+    "question": 11,
+    "text": "A database",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 32,
+  "fields": {
+    "question": 11,
+    "text": "A compiler",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 33,
+  "fields": {
+    "question": 11,
+    "text": "A request",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 34,
+  "fields": {
+    "question": 12,
+    "text": "A password",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 35,
+  "fields": {
+    "question": 12,
+    "text": "A response, often HTML",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 36,
+  "fields": {
+    "question": 12,
+    "text": "A new browser",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 37,
+  "fields": {
+    "question": 13,
+    "text": "SQL",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 38,
+  "fields": {
+    "question": 13,
+    "text": "CSS",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 39,
+  "fields": {
+    "question": 13,
+    "text": "HTML",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 40,
+  "fields": {
+    "question": 14,
+    "text": "<a>",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 41,
+  "fields": {
+    "question": 14,
+    "text": "<h1>",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 42,
+  "fields": {
+    "question": 14,
+    "text": "<p>",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 43,
+  "fields": {
+    "question": 15,
+    "text": "CSS",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 44,
+  "fields": {
+    "question": 15,
+    "text": "Python",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 45,
+  "fields": {
+    "question": 15,
+    "text": "HTML",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 46,
+  "fields": {
+    "question": 16,
+    "text": "The property",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 47,
+  "fields": {
+    "question": 16,
+    "text": "The selector",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 48,
+  "fields": {
+    "question": 16,
+    "text": "The value",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 49,
+  "fields": {
+    "question": 17,
+    "text": "Only choosing colors",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 50,
+  "fields": {
+    "question": 17,
+    "text": "Making it interactive",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 51,
+  "fields": {
+    "question": 17,
+    "text": "Replacing HTML",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 52,
+  "fields": {
+    "question": 18,
+    "text": "let",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 53,
+  "fields": {
+    "question": 18,
+    "text": "var",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 54,
+  "fields": {
+    "question": 18,
+    "text": "const",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 55,
+  "fields": {
+    "question": 19,
+    "text": "The speed of your computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 56,
+  "fields": {
+    "question": 19,
+    "text": "Your passwords",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 57,
+  "fields": {
+    "question": 19,
+    "text": "The history of changes to files",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 58,
+  "fields": {
+    "question": 20,
+    "text": "A text editor",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 59,
+  "fields": {
+    "question": 20,
+    "text": "A website that stores Git projects online",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 60,
+  "fields": {
+    "question": 20,
+    "text": "A programming language",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 61,
+  "fields": {
+    "question": 21,
+    "text": "Only on GitHub",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 62,
+  "fields": {
+    "question": 21,
+    "text": "On your own computer",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 63,
+  "fields": {
+    "question": 21,
+    "text": "Only on a phone",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 64,
+  "fields": {
+    "question": 22,
+    "text": "git commit",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 65,
+  "fields": {
+    "question": 22,
+    "text": "git start",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 66,
+  "fields": {
+    "question": 22,
+    "text": "git init",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 67,
+  "fields": {
+    "question": 23,
+    "text": "Uploads files to GitHub",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 68,
+  "fields": {
+    "question": 23,
+    "text": "Deletes old versions",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 69,
+  "fields": {
+    "question": 23,
+    "text": "Chooses changes for the next commit",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 70,
+  "fields": {
+    "question": 24,
+    "text": "Fix wrong total in cart",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 71,
+  "fields": {
+    "question": 24,
+    "text": "asdf",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 72,
+  "fields": {
+    "question": 24,
+    "text": "stuff",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 73,
+  "fields": {
+    "question": 25,
+    "text": "git push",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 74,
+  "fields": {
+    "question": 25,
+    "text": "git init",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 75,
+  "fields": {
+    "question": 25,
+    "text": "git status",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 76,
+  "fields": {
+    "question": 26,
+    "text": "git add",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 77,
+  "fields": {
+    "question": 26,
+    "text": "git log",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 78,
+  "fields": {
+    "question": 26,
+    "text": "git clone",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 79,
+  "fields": {
+    "question": 27,
+    "text": "The size of the project",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 80,
+  "fields": {
+    "question": 27,
+    "text": "Who is online",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 81,
+  "fields": {
+    "question": 27,
+    "text": "The exact lines that changed",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 82,
+  "fields": {
+    "question": 28,
+    "text": "To work without breaking the main version",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 83,
+  "fields": {
+    "question": 28,
+    "text": "To delete history",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 84,
+  "fields": {
+    "question": 28,
+    "text": "To make files smaller",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 85,
+  "fields": {
+    "question": 29,
+    "text": "git init",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 86,
+  "fields": {
+    "question": 29,
+    "text": "git status",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 87,
+  "fields": {
+    "question": 29,
+    "text": "git merge",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 88,
+  "fields": {
+    "question": 30,
+    "text": "Copies the project to GitHub",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 89,
+  "fields": {
+    "question": 30,
+    "text": "Cancels the last commit",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 90,
+  "fields": {
+    "question": 30,
+    "text": "Creates a new branch",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 91,
+  "fields": {
+    "question": 31,
+    "text": "git pull",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 92,
+  "fields": {
+    "question": 31,
+    "text": "git push",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 93,
+  "fields": {
+    "question": 31,
+    "text": "git diff",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 94,
+  "fields": {
+    "question": 32,
+    "text": "git merge",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 95,
+  "fields": {
+    "question": 32,
+    "text": "git add",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 96,
+  "fields": {
+    "question": 32,
+    "text": "git clone",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 97,
+  "fields": {
+    "question": 33,
+    "text": "A commit message",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 98,
+  "fields": {
+    "question": 33,
+    "text": "A copy of the repository stored elsewhere",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 99,
+  "fields": {
+    "question": 33,
+    "text": "A deleted file",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 100,
+  "fields": {
+    "question": 34,
+    "text": "README.md",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 101,
+  "fields": {
+    "question": 34,
+    "text": "index.html",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 102,
+  "fields": {
+    "question": 34,
+    "text": ".gitignore",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 103,
+  "fields": {
+    "question": 35,
+    "text": "style.css",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 104,
+  "fields": {
+    "question": 35,
+    "text": ".env with passwords",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 105,
+  "fields": {
+    "question": 35,
+    "text": "README.md",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 106,
+  "fields": {
+    "question": 36,
+    "text": "Only delete the file",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 107,
+  "fields": {
+    "question": 36,
+    "text": "Change the password",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 108,
+  "fields": {
+    "question": 36,
+    "text": "Nothing",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 109,
+  "fields": {
+    "question": 37,
+    "text": "One student",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 110,
+  "fields": {
+    "question": 37,
+    "text": "All the names",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 111,
+  "fields": {
+    "question": 37,
+    "text": "The whole database",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 112,
+  "fields": {
+    "question": 38,
+    "text": "It is always a name",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 113,
+  "fields": {
+    "question": 38,
+    "text": "It is always empty",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 114,
+  "fields": {
+    "question": 38,
+    "text": "It is different for every row",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 115,
+  "fields": {
+    "question": 39,
+    "text": "A database",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 116,
+  "fields": {
+    "question": 39,
+    "text": "A column",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 117,
+  "fields": {
+    "question": 39,
+    "text": "A row",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 118,
+  "fields": {
+    "question": 40,
+    "text": "DELETE",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 119,
+  "fields": {
+    "question": 40,
+    "text": "SELECT",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 120,
+  "fields": {
+    "question": 40,
+    "text": "PRINT",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 121,
+  "fields": {
+    "question": 41,
+    "text": "Multiply",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 122,
+  "fields": {
+    "question": 41,
+    "text": "Every column",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 123,
+  "fields": {
+    "question": 41,
+    "text": "Only the first row",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 124,
+  "fields": {
+    "question": 42,
+    "text": "TABLE",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 125,
+  "fields": {
+    "question": 42,
+    "text": "WITH",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 126,
+  "fields": {
+    "question": 42,
+    "text": "FROM",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 127,
+  "fields": {
+    "question": 43,
+    "text": "FROM",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 128,
+  "fields": {
+    "question": 43,
+    "text": "ORDER BY",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 129,
+  "fields": {
+    "question": 43,
+    "text": "WHERE",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 130,
+  "fields": {
+    "question": 44,
+    "text": "Sorts from highest to lowest",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 131,
+  "fields": {
+    "question": 44,
+    "text": "Sorts from lowest to highest",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 132,
+  "fields": {
+    "question": 44,
+    "text": "Deletes low scores",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 133,
+  "fields": {
+    "question": 45,
+    "text": "city = 'Siem Reap'",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 134,
+  "fields": {
+    "question": 45,
+    "text": "city = Siem Reap",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 135,
+  "fields": {
+    "question": 45,
+    "text": "city is (Siem Reap)",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 136,
+  "fields": {
+    "question": 46,
+    "text": "UPDATE",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 137,
+  "fields": {
+    "question": 46,
+    "text": "INSERT",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 138,
+  "fields": {
+    "question": 46,
+    "text": "SELECT",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 139,
+  "fields": {
+    "question": 47,
+    "text": "Every row is deleted",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 140,
+  "fields": {
+    "question": 47,
+    "text": "Nothing happens",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 141,
+  "fields": {
+    "question": 47,
+    "text": "Only the first row is deleted",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 142,
+  "fields": {
+    "question": 48,
+    "text": "INSERT",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 143,
+  "fields": {
+    "question": 48,
+    "text": "ORDER BY",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 144,
+  "fields": {
+    "question": 48,
+    "text": "UPDATE",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 145,
+  "fields": {
+    "question": 49,
+    "text": "MAX",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 146,
+  "fields": {
+    "question": 49,
+    "text": "COUNT",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 147,
+  "fields": {
+    "question": 49,
+    "text": "SUM",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 148,
+  "fields": {
+    "question": 50,
+    "text": "Deletes repeated cities",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 149,
+  "fields": {
+    "question": 50,
+    "text": "Renames the city column",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 150,
+  "fields": {
+    "question": 50,
+    "text": "Calculates once for each city",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 151,
+  "fields": {
+    "question": 51,
+    "text": "The highest score",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 152,
+  "fields": {
+    "question": 51,
+    "text": "The number of scores",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 153,
+  "fields": {
+    "question": 51,
+    "text": "The average score",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 154,
+  "fields": {
+    "question": 52,
+    "text": "A sorted list",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 155,
+  "fields": {
+    "question": 52,
+    "text": "The id of a row in another table",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 156,
+  "fields": {
+    "question": 52,
+    "text": "A password",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 157,
+  "fields": {
+    "question": 53,
+    "text": "SPLIT",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 158,
+  "fields": {
+    "question": 53,
+    "text": "WHERE",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 159,
+  "fields": {
+    "question": 53,
+    "text": "JOIN",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 160,
+  "fields": {
+    "question": 54,
+    "text": "So it takes longer to read",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 161,
+  "fields": {
+    "question": 54,
+    "text": "So it cannot be changed",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 162,
+  "fields": {
+    "question": 54,
+    "text": "So the same fact is not stored twice",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 163,
+  "fields": {
+    "question": 55,
+    "text": "A new computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 164,
+  "fields": {
+    "question": 55,
+    "text": "A clear question",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 165,
+  "fields": {
+    "question": 55,
+    "text": "A colorful chart",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 166,
+  "fields": {
+    "question": 56,
+    "text": "Did sales grow from May to June?",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 167,
+  "fields": {
+    "question": 56,
+    "text": "What about sales?",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 168,
+  "fields": {
+    "question": 56,
+    "text": "Is business okay?",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 169,
+  "fields": {
+    "question": 57,
+    "text": "Sharing the answer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 170,
+  "fields": {
+    "question": 57,
+    "text": "Cleaning it",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 171,
+  "fields": {
+    "question": 57,
+    "text": "Deleting it",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 172,
+  "fields": {
+    "question": 58,
+    "text": "Favorite color",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 173,
+  "fields": {
+    "question": 58,
+    "text": "City",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 174,
+  "fields": {
+    "question": 58,
+    "text": "Price",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 175,
+  "fields": {
+    "question": 59,
+    "text": "Temperature",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 176,
+  "fields": {
+    "question": 59,
+    "text": "Height",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 177,
+  "fields": {
+    "question": 59,
+    "text": "Blood type",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 178,
+  "fields": {
+    "question": 60,
+    "text": "They are secret",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 179,
+  "fields": {
+    "question": 60,
+    "text": "They are labels, not amounts",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 180,
+  "fields": {
+    "question": 60,
+    "text": "They are too long",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 181,
+  "fields": {
+    "question": 61,
+    "text": "A missing value",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 182,
+  "fields": {
+    "question": 61,
+    "text": "A very large number",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 183,
+  "fields": {
+    "question": 61,
+    "text": "The same record entered more than once",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 184,
+  "fields": {
+    "question": 62,
+    "text": "A category",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 185,
+  "fields": {
+    "question": 62,
+    "text": "An impossible value",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 186,
+  "fields": {
+    "question": 62,
+    "text": "A duplicate",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 187,
+  "fields": {
+    "question": 63,
+    "text": "Invent a number",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 188,
+  "fields": {
+    "question": 63,
+    "text": "Leave it out or ask, and note it",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 189,
+  "fields": {
+    "question": 63,
+    "text": "Hide the problem",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 190,
+  "fields": {
+    "question": 64,
+    "text": "The largest value",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 191,
+  "fields": {
+    "question": 64,
+    "text": "The middle value after sorting",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 192,
+  "fields": {
+    "question": 64,
+    "text": "The most common value",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 193,
+  "fields": {
+    "question": 65,
+    "text": "6",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 194,
+  "fields": {
+    "question": 65,
+    "text": "4",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 195,
+  "fields": {
+    "question": 65,
+    "text": "12",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 196,
+  "fields": {
+    "question": 66,
+    "text": "The mean",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 197,
+  "fields": {
+    "question": 66,
+    "text": "The mode",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 198,
+  "fields": {
+    "question": 66,
+    "text": "The median",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 199,
+  "fields": {
+    "question": 67,
+    "text": "Scatter plot",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 200,
+  "fields": {
+    "question": 67,
+    "text": "Pie chart",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 201,
+  "fields": {
+    "question": 67,
+    "text": "Line chart",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 202,
+  "fields": {
+    "question": 68,
+    "text": "Scatter plot",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 203,
+  "fields": {
+    "question": 68,
+    "text": "Bar chart",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 204,
+  "fields": {
+    "question": 68,
+    "text": "Pie chart with 50 slices",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 205,
+  "fields": {
+    "question": 69,
+    "text": "Charts cannot start elsewhere",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 206,
+  "fields": {
+    "question": 69,
+    "text": "Otherwise small differences look huge",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 207,
+  "fields": {
+    "question": 69,
+    "text": "It uses less ink",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 208,
+  "fields": {
+    "question": 70,
+    "text": "Two things change together",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 209,
+  "fields": {
+    "question": 70,
+    "text": "Two things are the same",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 210,
+  "fields": {
+    "question": 70,
+    "text": "One thing causes another",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 211,
+  "fields": {
+    "question": 71,
+    "text": "Accidents sell ice cream",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 212,
+  "fields": {
+    "question": 71,
+    "text": "Ice cream causes accidents",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 213,
+  "fields": {
+    "question": 71,
+    "text": "Hot weather affects both",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 214,
+  "fields": {
+    "question": 72,
+    "text": "always leads to",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 215,
+  "fields": {
+    "question": 72,
+    "text": "is linked to",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 216,
+  "fields": {
+    "question": 72,
+    "text": "causes",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 217,
+  "fields": {
+    "question": 73,
+    "text": "User interface",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 218,
+  "fields": {
+    "question": 73,
+    "text": "Useful image",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 219,
+  "fields": {
+    "question": 73,
+    "text": "Universal internet",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 220,
+  "fields": {
+    "question": 74,
+    "text": "A button",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 221,
+  "fields": {
+    "question": 74,
+    "text": "The electricity bill",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 222,
+  "fields": {
+    "question": 74,
+    "text": "The company name on a contract",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 223,
+  "fields": {
+    "question": 75,
+    "text": "The same things look and work the same way",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 224,
+  "fields": {
+    "question": 75,
+    "text": "Every page has a new style",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 225,
+  "fields": {
+    "question": 75,
+    "text": "It never gets updated",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 226,
+  "fields": {
+    "question": 76,
+    "text": "Makes pages load faster",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 227,
+  "fields": {
+    "question": 76,
+    "text": "Shows what to look at first",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 228,
+  "fields": {
+    "question": 76,
+    "text": "Hides mistakes",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 229,
+  "fields": {
+    "question": 77,
+    "text": "Saving paper",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 230,
+  "fields": {
+    "question": 77,
+    "text": "Filling with more ads",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 231,
+  "fields": {
+    "question": 77,
+    "text": "Grouping items and making reading easier",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 232,
+  "fields": {
+    "question": 78,
+    "text": "On different pages",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 233,
+  "fields": {
+    "question": 78,
+    "text": "Far apart",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 234,
+  "fields": {
+    "question": 78,
+    "text": "Close together",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 235,
+  "fields": {
+    "question": 79,
+    "text": "The size of the text",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 236,
+  "fields": {
+    "question": 79,
+    "text": "The number of colors used",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 237,
+  "fields": {
+    "question": 79,
+    "text": "The difference between text and its background",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 238,
+  "fields": {
+    "question": 80,
+    "text": "1 to 1",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 239,
+  "fields": {
+    "question": 80,
+    "text": "4.5 to 1",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 240,
+  "fields": {
+    "question": 80,
+    "text": "100 to 1",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 241,
+  "fields": {
+    "question": 81,
+    "text": "Some people cannot tell colors apart",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 242,
+  "fields": {
+    "question": 81,
+    "text": "Icons load faster",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 243,
+  "fields": {
+    "question": 81,
+    "text": "Red is not allowed",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 244,
+  "fields": {
+    "question": 82,
+    "text": "Create account",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 245,
+  "fields": {
+    "question": 82,
+    "text": "Click",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 246,
+  "fields": {
+    "question": 82,
+    "text": "OK",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 247,
+  "fields": {
+    "question": 83,
+    "text": "Next to the field it is about",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 248,
+  "fields": {
+    "question": 83,
+    "text": "On another page",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 249,
+  "fields": {
+    "question": 83,
+    "text": "Nowhere",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 250,
+  "fields": {
+    "question": 84,
+    "text": "Five",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 251,
+  "fields": {
+    "question": 84,
+    "text": "One",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 252,
+  "fields": {
+    "question": 84,
+    "text": "As many as possible",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 253,
+  "fields": {
+    "question": 85,
+    "text": "The page adapts to the screen size",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 254,
+  "fields": {
+    "question": 85,
+    "text": "The page answers emails",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 255,
+  "fields": {
+    "question": 85,
+    "text": "The page only works on phones",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 256,
+  "fields": {
+    "question": 86,
+    "text": "Sell phones first",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 257,
+  "fields": {
+    "question": 86,
+    "text": "Design the small screen first",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 258,
+  "fields": {
+    "question": 86,
+    "text": "Only build a phone app",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 259,
+  "fields": {
+    "question": 87,
+    "text": "To fill empty space",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 260,
+  "fields": {
+    "question": 87,
+    "text": "To use more battery",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 261,
+  "fields": {
+    "question": 87,
+    "text": "So they are easy to tap",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 262,
+  "fields": {
+    "question": 88,
+    "text": "Show them where to click",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 263,
+  "fields": {
+    "question": 88,
+    "text": "Leave the room",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 264,
+  "fields": {
+    "question": 88,
+    "text": "Watch and take notes",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 265,
+  "fields": {
+    "question": 89,
+    "text": "Find a course and enroll in it",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 266,
+  "fields": {
+    "question": 89,
+    "text": "Look at the logo for an hour",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 267,
+  "fields": {
+    "question": 89,
+    "text": "Say that you like it",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 268,
+  "fields": {
+    "question": 90,
+    "text": "The test is over",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 269,
+  "fields": {
+    "question": 90,
+    "text": "The design needs work",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 270,
+  "fields": {
+    "question": 90,
+    "text": "The tester is not smart",
+    "is_correct": false
+  }
+}
+]
