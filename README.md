@@ -90,7 +90,7 @@ python manage.py seed_demo
 This creates:
 - the Student and Instructor roles with their permissions;
 - 4 categories;
-- sample courses with units, Markdown lessons and quizzes;
+- 6 sample courses with units, Markdown lessons and quizzes;
 - two demo accounts.
 
 It is safe to run again; it won't make duplicates.
@@ -143,7 +143,7 @@ Turn on the virtual environment first (`.\env\Scripts\Activate.ps1`).
 
 ## Database files
 
-The demo data also comes as ready-made files. They hold the roles, the two demo accounts, 4 categories and 2 sample courses (9 lessons, each with a quiz). They contain no Admin account and no real users.
+The demo data also comes as ready-made files. They hold the roles, the two demo accounts, 5 categories and 7 courses with 44 lessons: everything `seed_demo` creates, plus the "Computer Hardware Basic" course. They contain no Admin account and no real users.
 
 | File | Holds |
 |---|---|
@@ -168,7 +168,17 @@ python manage.py loaddata demo_data
 python -c "import sqlite3; sqlite3.connect('db.sqlite3').executescript(open('database/learnonline.sql', encoding='utf-8').read())"
 ```
 
-Either way, continue with setup step 6 to create the Admin account.
+**Add the pictures.** "Computer Hardware Basic" uses pictures, which are not in this repository. They come in `demo-media.zip`, handed in with the project. Copy it into the `backend` folder and unpack it there:
+
+```powershell
+Expand-Archive demo-media.zip -DestinationPath . -Force
+```
+
+macOS/Linux: `unzip demo-media.zip`
+
+Without this step everything still works, but that course's pictures don't show.
+
+Then continue with setup step 6 to create the Admin account.
 
 ---
 
@@ -191,6 +201,7 @@ backend/
 │   ├── urls.py              every /api/ address
 │   ├── admin.py             Django admin (instructors only see their own courses)
 │   ├── tests.py             automated tests
+│   ├── demo_courses.py      the sample courses that seed_demo creates
 │   ├── fixtures/            demo_data.json, the demo data as JSON
 │   └── management/commands/ setup_roles and seed_demo
 ├── database/                SQL exports: schema.sql and learnonline.sql

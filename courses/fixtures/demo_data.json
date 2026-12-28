@@ -175,7 +175,7 @@
   "model": "auth.user",
   "pk": 1,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$L2wDEkZFNVnBth8sgplBwW$nTTHuu5odznCxn3T0vhEbKjeKxFNhn1WETrZEhcSQfM=",
+    "password": "pbkdf2_sha256$1500000$iTnjAjLhsF5GS0XLlFJnz4$ogbG0nvEGqcTcX/3cJzAhJjpDnGLlsuGf7vm1nlSNcc=",
     "last_login": null,
     "is_superuser": false,
     "username": "demo_instructor",
@@ -184,7 +184,7 @@
     "email": "demo_instructor@example.com",
     "is_staff": true,
     "is_active": true,
-    "date_joined": "2026-12-28T15:58:05.071Z",
+    "date_joined": "2026-12-28T16:42:28.990Z",
     "groups": [
       [
         "Instructor"
@@ -197,7 +197,7 @@
   "model": "auth.user",
   "pk": 2,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$ncFDa0Ezzcpc8pgrIvlYJg$jn1NZ5rd3gId6TxScYQBK9odM5qervMd18c2WWj+at0=",
+    "password": "pbkdf2_sha256$1500000$r7tZrfUaLp5I5WtIDf1Yoy$rtMkzNXBntZKKEw5FpOYQxJHSljugkqOaZ/k6eT7FZo=",
     "last_login": null,
     "is_superuser": false,
     "username": "demo_student",
@@ -206,7 +206,7 @@
     "email": "demo_student@example.com",
     "is_staff": false,
     "is_active": true,
-    "date_joined": "2026-12-28T15:58:05.681Z",
+    "date_joined": "2026-12-28T16:42:29.681Z",
     "groups": [
       [
         "Student"
@@ -244,6 +244,13 @@
   }
 },
 {
+  "model": "courses.category",
+  "pk": 5,
+  "fields": {
+    "name": "IT Fundamentals"
+  }
+},
+{
   "model": "courses.course",
   "pk": 1,
   "fields": {
@@ -258,7 +265,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.274Z"
+    "created_at": "2026-12-28T16:42:30.395Z"
   }
 },
 {
@@ -276,7 +283,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.283Z"
+    "created_at": "2026-12-28T16:42:30.412Z"
   }
 },
 {
@@ -294,7 +301,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.289Z"
+    "created_at": "2026-12-28T16:42:30.422Z"
   }
 },
 {
@@ -312,7 +319,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.302Z"
+    "created_at": "2026-12-28T16:42:30.445Z"
   }
 },
 {
@@ -330,7 +337,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.314Z"
+    "created_at": "2026-12-28T16:42:30.465Z"
   }
 },
 {
@@ -348,7 +355,25 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T15:58:06.326Z"
+    "created_at": "2026-12-28T16:42:30.483Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 7,
+  "fields": {
+    "title": "Computer Hardware Basic",
+    "description": "Computer Hardware Basics course learn how to identify, connect, compare, and maintain the physical parts of a computer—moving from simple component recognition to practical troubleshooting.",
+    "category": 5,
+    "instructor": [
+      "demo_instructor"
+    ],
+    "cover_image": "covers/what-are-the-main-components-of-a-computer-hardware-system-870x570-3844858452.jpg",
+    "status": "published",
+    "review_note": "",
+    "submitted_at": "2026-12-18T08:38:23.065Z",
+    "is_featured": false,
+    "created_at": "2026-12-28T16:42:32.329Z"
   }
 },
 {
@@ -456,6 +481,24 @@
   "fields": {
     "course": 6,
     "title": "Designing for People",
+    "order": 2
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 13,
+  "fields": {
+    "course": 7,
+    "title": "Personal Computer",
+    "order": 1
+  }
+},
+{
+  "model": "courses.unit",
+  "pk": 14,
+  "fields": {
+    "course": 7,
+    "title": "PC Components",
     "order": 2
   }
 },
@@ -820,6 +863,207 @@
     "title": "Testing with Users",
     "content": "You know your own design too well to see its problems.\n**User testing** means watching other people try it.\n\nA simple test:\n\n1. Choose a **task**, such as \"Find a course and enroll in it\".\n2. Ask a person to do it while **thinking out loud**.\n3. Watch and take notes. **Don't help**, even when it's hard to stay quiet.\n4. Fix the biggest problem, then test again.\n\nEven a few people will find many of the main problems.\n\n**Key point:** when a person gets lost, the design is at fault, not the person.",
     "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 34,
+  "fields": {
+    "course": 7,
+    "unit": 13,
+    "title": "Electrical Safety",
+    "content": "- Electrical devices have certain power requirements.\n\n- AC adapters are manufactured for specific laptops.\nExchanging AC adapters with a different type of laptop or device may cause damage to both the AC adapter and the laptop.\n\n- Some printer parts, such as power supplies, contain high voltage. Check the printer manual for the location of high-voltage components.\n\n![](/media/lessons/ITE8_Chp1.jpg)",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 35,
+  "fields": {
+    "course": 7,
+    "unit": 13,
+    "title": "ESD",
+    "content": "- Electrostatic discharge (ESD) can occur when there is a buildup of an electric charge that exists on a surface which comes into contact with another differently charged surface.\n\n- ESD can cause damage to computer equipment if not discharged properly.\n\n- At least 3,000 volts of static electricity must build up before a person can feel ESD.\n\n  - Follow these recommendations to help prevent ESD damage:\n\n   - Keep all components in antistatic bags until you are ready to install them.\n\n   - Use grounded mats on workbenches.\n\n   - Use grounded floor mats in work areas.\n\n   - Use antistatic wrist straps when working inside computers.\n\n![](/media/lessons/ITE8_esd.jpg)",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 36,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "CPU",
+    "content": "- The central processing unit (CPU) is responsible for interpreting and executing commands.\n\n- The CPU is a small microchip that resides within a CPU package.\n\n- The CPU socket is the connection between the motherboard and the processor.\n\n- Modern CPU sockets and processor packages are built in following architectures:\n\n- Pin Grid Array (PGA) - the pins are on the underside of the processor package and is inserted into the motherboard CPU socket.\n\n- Land Grid Array (LGA) - the pins are in the socket instead of on the processor.\n\n![](/media/lessons/ITE8_CPU_1.jpg)\n\n\n![](/media/lessons/ITE8_CPU_2.jpg)",
+    "order": 1
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 37,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Motherboard",
+    "content": "- The motherboard is the backbone of the computer.\n\n- It is a printed circuit board (PCB) that contains buses, or electrical pathways, that interconnect electronic components.\n\n- These components may be soldered directly to the motherboard, or added using sockets, expansion slots, and ports.\n\n\n![](/media/lessons/ITE8_Motherboard.png)",
+    "order": 2
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 38,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Motherboard Components",
+    "content": "- Major components on a motherboard include:\n\n  - Central Processing Unit (CPU)\n  - Random Access Memory (RAM)\n  - Expansion slots\n  - Chipset\n  - Basic input/output system (BIOS) chip and Unified Extensible Firmware Interface (UEFI)          \n  - chip\n  - SATA connectors\n  - Internal USB connector\n\n\n![](/media/lessons/ITE8_Motherboard_Components.jpg)",
+    "order": 3
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 39,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Motherboard Chipsets",
+    "content": "- Chipsetconsists of the integrated circuits on the motherboard that control how system hardware interacts with the CPU and motherboard.\n- Most chipsets consist of the following two types:\n  - Northbridge–Controls high speed access to the RAM and video card.\n  - Southbridge–Allows the CPU to communicate with slower speed devices including hard drives, Universal Serial Bus (USB) ports, and expansion slots.\n\n\n![](/media/lessons/ITE8_Motherboard_Chipset.jpg)",
+    "order": 4
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 40,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Motherboard Form Factor",
+    "content": "The form factor of motherboards pertains to the size and shape of the board.\n\nThere are three common motherboard form factors: **Advanced Technology eXtended(ATX)**, **Micro-ATX**, and **ITX**.\nThe choice of motherboard form factor determines how individual components attach to it, the type of power supply required, and the shape of the computer case.\n\n![](/media/lessons/ITE8_Motherboard_Form_Factors.jpg)",
+    "order": 5
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 41,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Memory",
+    "content": "",
+    "order": 6
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 42,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Cooling Systems",
+    "content": "",
+    "order": 7
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 43,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Case",
+    "content": "",
+    "order": 8
+  }
+},
+{
+  "model": "courses.lesson",
+  "pk": 44,
+  "fields": {
+    "course": 7,
+    "unit": 14,
+    "title": "Power Supply",
+    "content": "",
+    "order": 9
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 1,
+  "fields": {
+    "lesson": 34,
+    "image": "lessons/ITE8_Chp1.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.351Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 2,
+  "fields": {
+    "lesson": 35,
+    "image": "lessons/ITE8_esd.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.359Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 3,
+  "fields": {
+    "lesson": 36,
+    "image": "lessons/ITE8_CPU_1.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.367Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 4,
+  "fields": {
+    "lesson": 36,
+    "image": "lessons/ITE8_CPU_2.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.371Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 5,
+  "fields": {
+    "lesson": 37,
+    "image": "lessons/ITE8_Motherboard.png",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.379Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 6,
+  "fields": {
+    "lesson": 38,
+    "image": "lessons/ITE8_Motherboard_Components.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.386Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 7,
+  "fields": {
+    "lesson": 39,
+    "image": "lessons/ITE8_Motherboard_Chipset.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.396Z"
+  }
+},
+{
+  "model": "courses.lessonimage",
+  "pk": 8,
+  "fields": {
+    "lesson": 40,
+    "image": "lessons/ITE8_Motherboard_Form_Factors.jpg",
+    "caption": "",
+    "uploaded_at": "2026-12-28T16:42:32.404Z"
   }
 },
 {

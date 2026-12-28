@@ -88,7 +88,7 @@ class ApiTests(APITestCase):
         self.assertEqual([c['title'] for c in data], ['Python Basics'])
         category_id = self.course.category_id
         data = self.client.get(f'/api/courses/?category={category_id}').data
-        self.assertEqual([c['title'] for c in data], ['Python Basics'])
+        self.assertCountEqual([c['title'] for c in data], ['Python Basics', 'Git and GitHub Basics'])
 
     def test_course_detail_has_numbered_titles_but_no_content(self):
         data = self.client.get(f'/api/courses/{self.course.pk}/').data
@@ -383,7 +383,8 @@ class AdminPanelTests(APITestCase):
         self.assertEqual(self.client.get('/api/admin/stats/').status_code, 403)
         self.login('boss')
         totals = self.client.get('/api/admin/stats/').data['totals']
-        self.assertEqual((totals['students'], totals['published']), (1, 2))
+        published = Course.objects.filter(status=Course.Status.PUBLISHED).count()
+        self.assertEqual((totals['students'], totals['published']), (1, published))
 
     def test_approve_and_reject_a_pending_course(self):
         Course.objects.filter(pk=self.course.pk).update(status=Course.Status.PENDING)
