@@ -111,8 +111,8 @@ INSERT INTO "auth_permission" VALUES(70,7,'change_adminaction','Can change admin
 INSERT INTO "auth_permission" VALUES(71,7,'delete_adminaction','Can delete admin action');
 INSERT INTO "auth_permission" VALUES(72,7,'view_adminaction','Can view admin action');
 CREATE TABLE "auth_user" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "password" varchar(128) NOT NULL, "last_login" datetime NULL, "is_superuser" bool NOT NULL, "username" varchar(150) NOT NULL UNIQUE, "last_name" varchar(150) NOT NULL, "email" varchar(254) NOT NULL, "is_staff" bool NOT NULL, "is_active" bool NOT NULL, "date_joined" datetime NOT NULL, "first_name" varchar(150) NOT NULL);
-INSERT INTO "auth_user" VALUES(1,'pbkdf2_sha256$1500000$L2wDEkZFNVnBth8sgplBwW$nTTHuu5odznCxn3T0vhEbKjeKxFNhn1WETrZEhcSQfM=',NULL,0,'demo_instructor','Instructor','demo_instructor@example.com',1,1,'2026-12-28 15:58:05.071815','Demo');
-INSERT INTO "auth_user" VALUES(2,'pbkdf2_sha256$1500000$ncFDa0Ezzcpc8pgrIvlYJg$jn1NZ5rd3gId6TxScYQBK9odM5qervMd18c2WWj+at0=',NULL,0,'demo_student','Student','demo_student@example.com',0,1,'2026-12-28 15:58:05.681575','Demo');
+INSERT INTO "auth_user" VALUES(1,'pbkdf2_sha256$1500000$iTnjAjLhsF5GS0XLlFJnz4$ogbG0nvEGqcTcX/3cJzAhJjpDnGLlsuGf7vm1nlSNcc=',NULL,0,'demo_instructor','Instructor','demo_instructor@example.com',1,1,'2026-12-28 16:42:28.990899','Demo');
+INSERT INTO "auth_user" VALUES(2,'pbkdf2_sha256$1500000$r7tZrfUaLp5I5WtIDf1Yoy$rtMkzNXBntZKKEw5FpOYQxJHSljugkqOaZ/k6eT7FZo=',NULL,0,'demo_student','Student','demo_student@example.com',0,1,'2026-12-28 16:42:29.681222','Demo');
 CREATE TABLE "auth_user_groups" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "user_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, "group_id" integer NOT NULL REFERENCES "auth_group" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "auth_user_groups" VALUES(1,1,2);
 INSERT INTO "auth_user_groups" VALUES(2,2,1);
@@ -124,6 +124,7 @@ INSERT INTO "courses_category" VALUES(1,'Programming');
 INSERT INTO "courses_category" VALUES(2,'Web Development');
 INSERT INTO "courses_category" VALUES(3,'Data Science');
 INSERT INTO "courses_category" VALUES(4,'Design');
+INSERT INTO "courses_category" VALUES(5,'IT Fundamentals');
 CREATE TABLE "courses_choice" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "text" varchar(200) NOT NULL, "is_correct" bool NOT NULL, "question_id" bigint NOT NULL REFERENCES "courses_question" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "courses_choice" VALUES(1,'show()',0,1);
 INSERT INTO "courses_choice" VALUES(2,'print()',1,1);
@@ -396,12 +397,13 @@ INSERT INTO "courses_choice" VALUES(268,'The test is over',0,90);
 INSERT INTO "courses_choice" VALUES(269,'The design needs work',1,90);
 INSERT INTO "courses_choice" VALUES(270,'The tester is not smart',0,90);
 CREATE TABLE "courses_course" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "description" text NOT NULL, "created_at" datetime NOT NULL, "category_id" bigint NOT NULL REFERENCES "courses_category" ("id") DEFERRABLE INITIALLY DEFERRED, "instructor_id" integer NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, "cover_image" varchar(100) NOT NULL, "status" varchar(10) NOT NULL, "review_note" text NOT NULL, "submitted_at" datetime NULL, "is_featured" bool NOT NULL);
-INSERT INTO "courses_course" VALUES(1,'Python Basics','A friendly first course in Python: variables, decisions, loops and functions, with small examples you can run yourself.','2026-12-28 15:58:06.274120',1,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(2,'Web Development Basics','How websites work, and the three languages every web page is built from: HTML, CSS and JavaScript.','2026-12-28 15:58:06.283568',2,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(3,'Git and GitHub Basics','Save every version of your work, undo mistakes safely, and share code with a team using Git and GitHub.','2026-12-28 15:58:06.289995',1,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(4,'Databases and SQL','Learn how data is stored in tables, and how to find, add, change and combine it with SQL.','2026-12-28 15:58:06.302755',3,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(5,'Data Analysis for Beginners','Turn raw numbers into clear answers: ask good questions, clean your data, summarize it and choose the right chart.','2026-12-28 15:58:06.314802',3,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(6,'UI Design Basics','Design screens that look good and are easy to use: layout, color, text, buttons, forms and simple user testing.','2026-12-28 15:58:06.326793',4,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(1,'Python Basics','A friendly first course in Python: variables, decisions, loops and functions, with small examples you can run yourself.','2026-12-28 16:42:30.395092',1,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(2,'Web Development Basics','How websites work, and the three languages every web page is built from: HTML, CSS and JavaScript.','2026-12-28 16:42:30.412193',2,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(3,'Git and GitHub Basics','Save every version of your work, undo mistakes safely, and share code with a team using Git and GitHub.','2026-12-28 16:42:30.422293',1,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(4,'Databases and SQL','Learn how data is stored in tables, and how to find, add, change and combine it with SQL.','2026-12-28 16:42:30.445526',3,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(5,'Data Analysis for Beginners','Turn raw numbers into clear answers: ask good questions, clean your data, summarize it and choose the right chart.','2026-12-28 16:42:30.465194',3,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(6,'UI Design Basics','Design screens that look good and are easy to use: layout, color, text, buttons, forms and simple user testing.','2026-12-28 16:42:30.483691',4,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(7,'Computer Hardware Basic','Computer Hardware Basics course learn how to identify, connect, compare, and maintain the physical parts of a computer—moving from simple component recognition to practical troubleshooting.','2026-12-28 16:42:32.329556',5,1,'covers/what-are-the-main-components-of-a-computer-hardware-system-870x570-3844858452.jpg','published','','2026-12-18 08:38:23.065215',0);
 CREATE TABLE "courses_enrollment" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "enrolled_at" datetime NOT NULL, "course_id" bigint NOT NULL REFERENCES "courses_course" ("id") DEFERRABLE INITIALLY DEFERRED, "student_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "unique_enrollment" UNIQUE ("student_id", "course_id"));
 CREATE TABLE "courses_lesson" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "content" text NOT NULL, "order" integer unsigned NOT NULL CHECK ("order" >= 0), "course_id" bigint NOT NULL REFERENCES "courses_course" ("id") DEFERRABLE INITIALLY DEFERRED, "unit_id" bigint NULL REFERENCES "courses_unit" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "courses_lesson" VALUES(1,'What is Python?','Python is a programming language known for **clean, readable code**.
@@ -891,7 +893,94 @@ A simple test:
 Even a few people will find many of the main problems.
 
 **Key point:** when a person gets lost, the design is at fault, not the person.',3,6,12);
+INSERT INTO "courses_lesson" VALUES(34,'Electrical Safety','- Electrical devices have certain power requirements.
+
+- AC adapters are manufactured for specific laptops.
+Exchanging AC adapters with a different type of laptop or device may cause damage to both the AC adapter and the laptop.
+
+- Some printer parts, such as power supplies, contain high voltage. Check the printer manual for the location of high-voltage components.
+
+![](/media/lessons/ITE8_Chp1.jpg)',1,7,13);
+INSERT INTO "courses_lesson" VALUES(35,'ESD','- Electrostatic discharge (ESD) can occur when there is a buildup of an electric charge that exists on a surface which comes into contact with another differently charged surface.
+
+- ESD can cause damage to computer equipment if not discharged properly.
+
+- At least 3,000 volts of static electricity must build up before a person can feel ESD.
+
+  - Follow these recommendations to help prevent ESD damage:
+
+   - Keep all components in antistatic bags until you are ready to install them.
+
+   - Use grounded mats on workbenches.
+
+   - Use grounded floor mats in work areas.
+
+   - Use antistatic wrist straps when working inside computers.
+
+![](/media/lessons/ITE8_esd.jpg)',2,7,13);
+INSERT INTO "courses_lesson" VALUES(36,'CPU','- The central processing unit (CPU) is responsible for interpreting and executing commands.
+
+- The CPU is a small microchip that resides within a CPU package.
+
+- The CPU socket is the connection between the motherboard and the processor.
+
+- Modern CPU sockets and processor packages are built in following architectures:
+
+- Pin Grid Array (PGA) - the pins are on the underside of the processor package and is inserted into the motherboard CPU socket.
+
+- Land Grid Array (LGA) - the pins are in the socket instead of on the processor.
+
+![](/media/lessons/ITE8_CPU_1.jpg)
+
+
+![](/media/lessons/ITE8_CPU_2.jpg)',1,7,14);
+INSERT INTO "courses_lesson" VALUES(37,'Motherboard','- The motherboard is the backbone of the computer.
+
+- It is a printed circuit board (PCB) that contains buses, or electrical pathways, that interconnect electronic components.
+
+- These components may be soldered directly to the motherboard, or added using sockets, expansion slots, and ports.
+
+
+![](/media/lessons/ITE8_Motherboard.png)',2,7,14);
+INSERT INTO "courses_lesson" VALUES(38,'Motherboard Components','- Major components on a motherboard include:
+
+  - Central Processing Unit (CPU)
+  - Random Access Memory (RAM)
+  - Expansion slots
+  - Chipset
+  - Basic input/output system (BIOS) chip and Unified Extensible Firmware Interface (UEFI)          
+  - chip
+  - SATA connectors
+  - Internal USB connector
+
+
+![](/media/lessons/ITE8_Motherboard_Components.jpg)',3,7,14);
+INSERT INTO "courses_lesson" VALUES(39,'Motherboard Chipsets','- Chipsetconsists of the integrated circuits on the motherboard that control how system hardware interacts with the CPU and motherboard.
+- Most chipsets consist of the following two types:
+  - Northbridge–Controls high speed access to the RAM and video card.
+  - Southbridge–Allows the CPU to communicate with slower speed devices including hard drives, Universal Serial Bus (USB) ports, and expansion slots.
+
+
+![](/media/lessons/ITE8_Motherboard_Chipset.jpg)',4,7,14);
+INSERT INTO "courses_lesson" VALUES(40,'Motherboard Form Factor','The form factor of motherboards pertains to the size and shape of the board.
+
+There are three common motherboard form factors: **Advanced Technology eXtended(ATX)**, **Micro-ATX**, and **ITX**.
+The choice of motherboard form factor determines how individual components attach to it, the type of power supply required, and the shape of the computer case.
+
+![](/media/lessons/ITE8_Motherboard_Form_Factors.jpg)',5,7,14);
+INSERT INTO "courses_lesson" VALUES(41,'Memory','',6,7,14);
+INSERT INTO "courses_lesson" VALUES(42,'Cooling Systems','',7,7,14);
+INSERT INTO "courses_lesson" VALUES(43,'Case','',8,7,14);
+INSERT INTO "courses_lesson" VALUES(44,'Power Supply','',9,7,14);
 CREATE TABLE "courses_lessonimage" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "image" varchar(100) NOT NULL, "caption" varchar(200) NOT NULL, "uploaded_at" datetime NOT NULL, "lesson_id" bigint NOT NULL REFERENCES "courses_lesson" ("id") DEFERRABLE INITIALLY DEFERRED);
+INSERT INTO "courses_lessonimage" VALUES(1,'lessons/ITE8_Chp1.jpg','','2026-12-28 16:42:32.351590',34);
+INSERT INTO "courses_lessonimage" VALUES(2,'lessons/ITE8_esd.jpg','','2026-12-28 16:42:32.359757',35);
+INSERT INTO "courses_lessonimage" VALUES(3,'lessons/ITE8_CPU_1.jpg','','2026-12-28 16:42:32.367877',36);
+INSERT INTO "courses_lessonimage" VALUES(4,'lessons/ITE8_CPU_2.jpg','','2026-12-28 16:42:32.371580',36);
+INSERT INTO "courses_lessonimage" VALUES(5,'lessons/ITE8_Motherboard.png','','2026-12-28 16:42:32.379437',37);
+INSERT INTO "courses_lessonimage" VALUES(6,'lessons/ITE8_Motherboard_Components.jpg','','2026-12-28 16:42:32.386967',38);
+INSERT INTO "courses_lessonimage" VALUES(7,'lessons/ITE8_Motherboard_Chipset.jpg','','2026-12-28 16:42:32.396536',39);
+INSERT INTO "courses_lessonimage" VALUES(8,'lessons/ITE8_Motherboard_Form_Factors.jpg','','2026-12-28 16:42:32.404793',40);
 CREATE TABLE "courses_lessonprogress" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "completed_at" datetime NOT NULL, "lesson_id" bigint NOT NULL REFERENCES "courses_lesson" ("id") DEFERRABLE INITIALLY DEFERRED, "student_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "unique_lesson_progress" UNIQUE ("student_id", "lesson_id"));
 CREATE TABLE "courses_question" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "text" varchar(500) NOT NULL, "quiz_id" bigint NOT NULL REFERENCES "courses_quiz" ("id") DEFERRABLE INITIALLY DEFERRED, "image" varchar(100) NOT NULL);
 INSERT INTO "courses_question" VALUES(1,'Which function shows text on the screen?',1,'');
@@ -1031,6 +1120,8 @@ INSERT INTO "courses_unit" VALUES(9,'Preparing Data',1,5);
 INSERT INTO "courses_unit" VALUES(10,'Finding and Sharing Answers',2,5);
 INSERT INTO "courses_unit" VALUES(11,'Visual Foundations',1,6);
 INSERT INTO "courses_unit" VALUES(12,'Designing for People',2,6);
+INSERT INTO "courses_unit" VALUES(13,'Personal Computer',1,7);
+INSERT INTO "courses_unit" VALUES(14,'PC Components',2,7);
 CREATE TABLE "django_admin_log" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "object_id" text NULL, "object_repr" varchar(200) NOT NULL, "action_flag" smallint unsigned NOT NULL CHECK ("action_flag" >= 0), "change_message" text NOT NULL, "content_type_id" integer NULL REFERENCES "django_content_type" ("id") DEFERRABLE INITIALLY DEFERRED, "user_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, "action_time" datetime NOT NULL);
 CREATE TABLE "django_content_type" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "app_label" varchar(100) NOT NULL, "model" varchar(100) NOT NULL);
 INSERT INTO "django_content_type" VALUES(1,'admin','logentry');
@@ -1052,27 +1143,27 @@ INSERT INTO "django_content_type" VALUES(16,'courses','question');
 INSERT INTO "django_content_type" VALUES(17,'courses','quiz');
 INSERT INTO "django_content_type" VALUES(18,'courses','unit');
 CREATE TABLE "django_migrations" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "app" varchar(255) NOT NULL, "name" varchar(255) NOT NULL, "applied" datetime NOT NULL);
-INSERT INTO "django_migrations" VALUES(1,'contenttypes','0001_initial','2026-12-28 15:58:03.361312');
-INSERT INTO "django_migrations" VALUES(2,'auth','0001_initial','2026-12-28 15:58:03.382566');
-INSERT INTO "django_migrations" VALUES(3,'admin','0001_initial','2026-12-28 15:58:03.394294');
-INSERT INTO "django_migrations" VALUES(4,'admin','0002_logentry_remove_auto_add','2026-12-28 15:58:03.406138');
-INSERT INTO "django_migrations" VALUES(5,'admin','0003_logentry_add_action_flag_choices','2026-12-28 15:58:03.412584');
-INSERT INTO "django_migrations" VALUES(6,'contenttypes','0002_remove_content_type_name','2026-12-28 15:58:03.427589');
-INSERT INTO "django_migrations" VALUES(7,'auth','0002_alter_permission_name_max_length','2026-12-28 15:58:03.436526');
-INSERT INTO "django_migrations" VALUES(8,'auth','0003_alter_user_email_max_length','2026-12-28 15:58:03.454090');
-INSERT INTO "django_migrations" VALUES(9,'auth','0004_alter_user_username_opts','2026-12-28 15:58:03.459947');
-INSERT INTO "django_migrations" VALUES(10,'auth','0005_alter_user_last_login_null','2026-12-28 15:58:03.468463');
-INSERT INTO "django_migrations" VALUES(11,'auth','0006_require_contenttypes_0002','2026-12-28 15:58:03.471064');
-INSERT INTO "django_migrations" VALUES(12,'auth','0007_alter_validators_add_error_messages','2026-12-28 15:58:03.477813');
-INSERT INTO "django_migrations" VALUES(13,'auth','0008_alter_user_username_max_length','2026-12-28 15:58:03.486885');
-INSERT INTO "django_migrations" VALUES(14,'auth','0009_alter_user_last_name_max_length','2026-12-28 15:58:03.495235');
-INSERT INTO "django_migrations" VALUES(15,'auth','0010_alter_group_name_max_length','2026-12-28 15:58:03.503445');
-INSERT INTO "django_migrations" VALUES(16,'auth','0011_update_proxy_permissions','2026-12-28 15:58:03.509610');
-INSERT INTO "django_migrations" VALUES(17,'auth','0012_alter_user_first_name_max_length','2026-12-28 15:58:03.518433');
-INSERT INTO "django_migrations" VALUES(18,'courses','0001_initial','2026-12-28 15:58:03.579127');
-INSERT INTO "django_migrations" VALUES(19,'courses','0002_images','2026-12-28 15:58:03.606381');
-INSERT INTO "django_migrations" VALUES(20,'courses','0003_course_review_and_admin_log','2026-12-28 15:58:03.677404');
-INSERT INTO "django_migrations" VALUES(21,'sessions','0001_initial','2026-12-28 15:58:03.684251');
+INSERT INTO "django_migrations" VALUES(1,'contenttypes','0001_initial','2026-12-28 16:42:26.681269');
+INSERT INTO "django_migrations" VALUES(2,'auth','0001_initial','2026-12-28 16:42:26.700491');
+INSERT INTO "django_migrations" VALUES(3,'admin','0001_initial','2026-12-28 16:42:26.717747');
+INSERT INTO "django_migrations" VALUES(4,'admin','0002_logentry_remove_auto_add','2026-12-28 16:42:26.732654');
+INSERT INTO "django_migrations" VALUES(5,'admin','0003_logentry_add_action_flag_choices','2026-12-28 16:42:26.741429');
+INSERT INTO "django_migrations" VALUES(6,'contenttypes','0002_remove_content_type_name','2026-12-28 16:42:26.767347');
+INSERT INTO "django_migrations" VALUES(7,'auth','0002_alter_permission_name_max_length','2026-12-28 16:42:26.782530');
+INSERT INTO "django_migrations" VALUES(8,'auth','0003_alter_user_email_max_length','2026-12-28 16:42:26.810176');
+INSERT INTO "django_migrations" VALUES(9,'auth','0004_alter_user_username_opts','2026-12-28 16:42:26.817785');
+INSERT INTO "django_migrations" VALUES(10,'auth','0005_alter_user_last_login_null','2026-12-28 16:42:26.828843');
+INSERT INTO "django_migrations" VALUES(11,'auth','0006_require_contenttypes_0002','2026-12-28 16:42:26.832081');
+INSERT INTO "django_migrations" VALUES(12,'auth','0007_alter_validators_add_error_messages','2026-12-28 16:42:26.839451');
+INSERT INTO "django_migrations" VALUES(13,'auth','0008_alter_user_username_max_length','2026-12-28 16:42:26.850311');
+INSERT INTO "django_migrations" VALUES(14,'auth','0009_alter_user_last_name_max_length','2026-12-28 16:42:26.862095');
+INSERT INTO "django_migrations" VALUES(15,'auth','0010_alter_group_name_max_length','2026-12-28 16:42:26.872964');
+INSERT INTO "django_migrations" VALUES(16,'auth','0011_update_proxy_permissions','2026-12-28 16:42:26.881101');
+INSERT INTO "django_migrations" VALUES(17,'auth','0012_alter_user_first_name_max_length','2026-12-28 16:42:26.893400');
+INSERT INTO "django_migrations" VALUES(18,'courses','0001_initial','2026-12-28 16:42:26.972060');
+INSERT INTO "django_migrations" VALUES(19,'courses','0002_images','2026-12-28 16:42:27.003636');
+INSERT INTO "django_migrations" VALUES(20,'courses','0003_course_review_and_admin_log','2026-12-28 16:42:27.118256');
+INSERT INTO "django_migrations" VALUES(21,'sessions','0001_initial','2026-12-28 16:42:27.129675');
 CREATE TABLE "django_session" ("session_key" varchar(40) NOT NULL PRIMARY KEY, "session_data" text NOT NULL, "expire_date" datetime NOT NULL);
 CREATE UNIQUE INDEX "auth_group_permissions_group_id_permission_id_0cd325b0_uniq" ON "auth_group_permissions" ("group_id", "permission_id");
 CREATE INDEX "auth_group_permissions_group_id_b120cbf9" ON "auth_group_permissions" ("group_id");
@@ -1112,12 +1203,13 @@ INSERT INTO "sqlite_sequence" VALUES('auth_permission',72);
 INSERT INTO "sqlite_sequence" VALUES('auth_group',2);
 INSERT INTO "sqlite_sequence" VALUES('auth_user',2);
 INSERT INTO "sqlite_sequence" VALUES('courses_question',90);
-INSERT INTO "sqlite_sequence" VALUES('courses_course',6);
+INSERT INTO "sqlite_sequence" VALUES('courses_course',7);
 INSERT INTO "sqlite_sequence" VALUES('auth_group_permissions',31);
 INSERT INTO "sqlite_sequence" VALUES('auth_user_groups',2);
-INSERT INTO "sqlite_sequence" VALUES('courses_category',4);
-INSERT INTO "sqlite_sequence" VALUES('courses_unit',12);
-INSERT INTO "sqlite_sequence" VALUES('courses_lesson',33);
+INSERT INTO "sqlite_sequence" VALUES('courses_category',5);
+INSERT INTO "sqlite_sequence" VALUES('courses_unit',14);
+INSERT INTO "sqlite_sequence" VALUES('courses_lesson',44);
 INSERT INTO "sqlite_sequence" VALUES('courses_quiz',33);
 INSERT INTO "sqlite_sequence" VALUES('courses_choice',270);
+INSERT INTO "sqlite_sequence" VALUES('courses_lessonimage',8);
 COMMIT;
