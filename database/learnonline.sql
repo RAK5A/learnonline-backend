@@ -111,8 +111,8 @@ INSERT INTO "auth_permission" VALUES(70,7,'change_adminaction','Can change admin
 INSERT INTO "auth_permission" VALUES(71,7,'delete_adminaction','Can delete admin action');
 INSERT INTO "auth_permission" VALUES(72,7,'view_adminaction','Can view admin action');
 CREATE TABLE "auth_user" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "password" varchar(128) NOT NULL, "last_login" datetime NULL, "is_superuser" bool NOT NULL, "username" varchar(150) NOT NULL UNIQUE, "last_name" varchar(150) NOT NULL, "email" varchar(254) NOT NULL, "is_staff" bool NOT NULL, "is_active" bool NOT NULL, "date_joined" datetime NOT NULL, "first_name" varchar(150) NOT NULL);
-INSERT INTO "auth_user" VALUES(1,'pbkdf2_sha256$1500000$iTnjAjLhsF5GS0XLlFJnz4$ogbG0nvEGqcTcX/3cJzAhJjpDnGLlsuGf7vm1nlSNcc=',NULL,0,'demo_instructor','Instructor','demo_instructor@example.com',1,1,'2026-12-28 16:42:28.990899','Demo');
-INSERT INTO "auth_user" VALUES(2,'pbkdf2_sha256$1500000$r7tZrfUaLp5I5WtIDf1Yoy$rtMkzNXBntZKKEw5FpOYQxJHSljugkqOaZ/k6eT7FZo=',NULL,0,'demo_student','Student','demo_student@example.com',0,1,'2026-12-28 16:42:29.681222','Demo');
+INSERT INTO "auth_user" VALUES(1,'pbkdf2_sha256$1500000$2dgORQAxoCLM6RyazLnfd7$DFnfzZW7K0a868JGWLAsO9oGFZmlz/2VKAZ5aJAoiiI=',NULL,0,'demo_instructor','Instructor','demo_instructor@example.com',1,1,'2026-12-28 17:32:53.441800','Demo');
+INSERT INTO "auth_user" VALUES(2,'pbkdf2_sha256$1500000$PKtcrEPYNI8TgI0JnZaBVN$jPfNvusXFHn9RzP5BBdesLPyS+DFTMYeTq7BgyPXQNo=',NULL,0,'demo_student','Student','demo_student@example.com',0,1,'2026-12-28 17:32:54.066379','Demo');
 CREATE TABLE "auth_user_groups" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "user_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, "group_id" integer NOT NULL REFERENCES "auth_group" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "auth_user_groups" VALUES(1,1,2);
 INSERT INTO "auth_user_groups" VALUES(2,2,1);
@@ -396,14 +396,113 @@ INSERT INTO "courses_choice" VALUES(267,'Say that you like it',0,89);
 INSERT INTO "courses_choice" VALUES(268,'The test is over',0,90);
 INSERT INTO "courses_choice" VALUES(269,'The design needs work',1,90);
 INSERT INTO "courses_choice" VALUES(270,'The tester is not smart',0,90);
+INSERT INTO "courses_choice" VALUES(271,'The laptop becomes faster',0,91);
+INSERT INTO "courses_choice" VALUES(272,'The adapter and the laptop may be damaged',1,91);
+INSERT INTO "courses_choice" VALUES(273,'Nothing, all adapters are the same',0,91);
+INSERT INTO "courses_choice" VALUES(274,'The paper tray',0,92);
+INSERT INTO "courses_choice" VALUES(275,'The power supply',1,92);
+INSERT INTO "courses_choice" VALUES(276,'The plastic cover',0,92);
+INSERT INTO "courses_choice" VALUES(277,'On the paper package',0,93);
+INSERT INTO "courses_choice" VALUES(278,'In the printer manual',1,93);
+INSERT INTO "courses_choice" VALUES(279,'In the web browser',0,93);
+INSERT INTO "courses_choice" VALUES(280,'Extra storage device',0,94);
+INSERT INTO "courses_choice" VALUES(281,'Electronic system drive',0,94);
+INSERT INTO "courses_choice" VALUES(282,'Electrostatic discharge',1,94);
+INSERT INTO "courses_choice" VALUES(283,'At least 3 volts',0,95);
+INSERT INTO "courses_choice" VALUES(284,'At least 30 volts',0,95);
+INSERT INTO "courses_choice" VALUES(285,'At least 3,000 volts',1,95);
+INSERT INTO "courses_choice" VALUES(286,'In antistatic bags',1,96);
+INSERT INTO "courses_choice" VALUES(287,'In a metal box with other parts',0,96);
+INSERT INTO "courses_choice" VALUES(288,'On a carpet',0,96);
+INSERT INTO "courses_choice" VALUES(289,'Interprets and executes commands',1,97);
+INSERT INTO "courses_choice" VALUES(290,'Stores files when the power is off',0,97);
+INSERT INTO "courses_choice" VALUES(291,'Cools the computer',0,97);
+INSERT INTO "courses_choice" VALUES(292,'In the socket',1,98);
+INSERT INTO "courses_choice" VALUES(293,'On the processor',0,98);
+INSERT INTO "courses_choice" VALUES(294,'On the power supply',0,98);
+INSERT INTO "courses_choice" VALUES(295,'The motherboard and the processor',1,99);
+INSERT INTO "courses_choice" VALUES(296,'The monitor and the keyboard',0,99);
+INSERT INTO "courses_choice" VALUES(297,'The case and the fan',0,99);
+INSERT INTO "courses_choice" VALUES(298,'The screen of the computer',0,100);
+INSERT INTO "courses_choice" VALUES(299,'The brain of the printer',0,100);
+INSERT INTO "courses_choice" VALUES(300,'The backbone of the computer',1,100);
+INSERT INTO "courses_choice" VALUES(301,'Electrical pathways between components',1,101);
+INSERT INTO "courses_choice" VALUES(302,'Programs that start the computer',0,101);
+INSERT INTO "courses_choice" VALUES(303,'Fans that move air',0,101);
+INSERT INTO "courses_choice" VALUES(304,'With sockets, expansion slots and ports',1,102);
+INSERT INTO "courses_choice" VALUES(305,'With glue',0,102);
+INSERT INTO "courses_choice" VALUES(306,'Only by the factory',0,102);
+INSERT INTO "courses_choice" VALUES(307,'Expansion slots',1,103);
+INSERT INTO "courses_choice" VALUES(308,'A keyboard',0,103);
+INSERT INTO "courses_choice" VALUES(309,'A paper tray',0,103);
+INSERT INTO "courses_choice" VALUES(310,'Built-in optical storage',0,104);
+INSERT INTO "courses_choice" VALUES(311,'Binary internet operating service',0,104);
+INSERT INTO "courses_choice" VALUES(312,'Basic input/output system',1,104);
+INSERT INTO "courses_choice" VALUES(313,'HDMI',0,105);
+INSERT INTO "courses_choice" VALUES(314,'SATA',1,105);
+INSERT INTO "courses_choice" VALUES(315,'Audio jack',0,105);
+INSERT INTO "courses_choice" VALUES(316,'How hardware interacts with the CPU and motherboard',1,106);
+INSERT INTO "courses_choice" VALUES(317,'The size of the case',0,106);
+INSERT INTO "courses_choice" VALUES(318,'The brightness of the screen',0,106);
+INSERT INTO "courses_choice" VALUES(319,'USB ports and hard drives',0,107);
+INSERT INTO "courses_choice" VALUES(320,'High-speed access to the RAM and video card',1,107);
+INSERT INTO "courses_choice" VALUES(321,'The power button',0,107);
+INSERT INTO "courses_choice" VALUES(322,'The Northbridge',0,108);
+INSERT INTO "courses_choice" VALUES(323,'The heat sink',0,108);
+INSERT INTO "courses_choice" VALUES(324,'The Southbridge',1,108);
+INSERT INTO "courses_choice" VALUES(325,'Its size and shape',1,109);
+INSERT INTO "courses_choice" VALUES(326,'Its speed',0,109);
+INSERT INTO "courses_choice" VALUES(327,'Its color and price',0,109);
+INSERT INTO "courses_choice" VALUES(328,'SATA',0,110);
+INSERT INTO "courses_choice" VALUES(329,'Micro-ATX',1,110);
+INSERT INTO "courses_choice" VALUES(330,'DDR4',0,110);
+INSERT INTO "courses_choice" VALUES(331,'The size of the monitor',0,111);
+INSERT INTO "courses_choice" VALUES(332,'The operating system language',0,111);
+INSERT INTO "courses_choice" VALUES(333,'The shape of the case and the type of power supply',1,111);
+INSERT INTO "courses_choice" VALUES(334,'It moves to the CPU',0,112);
+INSERT INTO "courses_choice" VALUES(335,'It is printed',0,112);
+INSERT INTO "courses_choice" VALUES(336,'It is lost',1,112);
+INSERT INTO "courses_choice" VALUES(337,'SATA',0,113);
+INSERT INTO "courses_choice" VALUES(338,'SO-DIMM',1,113);
+INSERT INTO "courses_choice" VALUES(339,'DIMM',0,113);
+INSERT INTO "courses_choice" VALUES(340,'Its notch is in a different place',1,114);
+INSERT INTO "courses_choice" VALUES(341,'It is a different color',0,114);
+INSERT INTO "courses_choice" VALUES(342,'It needs a bigger monitor',0,114);
+INSERT INTO "courses_choice" VALUES(343,'Helps heat pass from the CPU to the heat sink',1,115);
+INSERT INTO "courses_choice" VALUES(344,'Cleans the dust off the CPU',0,115);
+INSERT INTO "courses_choice" VALUES(345,'Glues the fan to the case',0,115);
+INSERT INTO "courses_choice" VALUES(346,'Dust makes the files bigger',0,116);
+INSERT INTO "courses_choice" VALUES(347,'Dust uses up memory',0,116);
+INSERT INTO "courses_choice" VALUES(348,'Dust blocks airflow',1,116);
+INSERT INTO "courses_choice" VALUES(349,'In the hard drive',0,117);
+INSERT INTO "courses_choice" VALUES(350,'At a radiator',1,117);
+INSERT INTO "courses_choice" VALUES(351,'In the RAM',0,117);
+INSERT INTO "courses_choice" VALUES(352,'The version of the operating system',0,118);
+INSERT INTO "courses_choice" VALUES(353,'The form factor of the motherboard',1,118);
+INSERT INTO "courses_choice" VALUES(354,'The brand of the monitor',0,118);
+INSERT INTO "courses_choice" VALUES(355,'Mid tower',1,119);
+INSERT INTO "courses_choice" VALUES(356,'Full tower',0,119);
+INSERT INTO "courses_choice" VALUES(357,'Server rack',0,119);
+INSERT INTO "courses_choice" VALUES(358,'Pour water on the vents',0,120);
+INSERT INTO "courses_choice" VALUES(359,'Turn off the computer and unplug it',1,120);
+INSERT INTO "courses_choice" VALUES(360,'Turn up the volume',0,120);
+INSERT INTO "courses_choice" VALUES(361,'Changes AC power into DC power',1,121);
+INSERT INTO "courses_choice" VALUES(362,'Changes DC power into AC power',0,121);
+INSERT INTO "courses_choice" VALUES(363,'Stores your files',0,121);
+INSERT INTO "courses_choice" VALUES(364,'SATA power',0,122);
+INSERT INTO "courses_choice" VALUES(365,'6-pin PCIe',0,122);
+INSERT INTO "courses_choice" VALUES(366,'24-pin ATX',1,122);
+INSERT INTO "courses_choice" VALUES(367,'Replace the whole unit',1,123);
+INSERT INTO "courses_choice" VALUES(368,'Keep using it',0,123);
+INSERT INTO "courses_choice" VALUES(369,'Open it and repair it',0,123);
 CREATE TABLE "courses_course" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "description" text NOT NULL, "created_at" datetime NOT NULL, "category_id" bigint NOT NULL REFERENCES "courses_category" ("id") DEFERRABLE INITIALLY DEFERRED, "instructor_id" integer NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, "cover_image" varchar(100) NOT NULL, "status" varchar(10) NOT NULL, "review_note" text NOT NULL, "submitted_at" datetime NULL, "is_featured" bool NOT NULL);
-INSERT INTO "courses_course" VALUES(1,'Python Basics','A friendly first course in Python: variables, decisions, loops and functions, with small examples you can run yourself.','2026-12-28 16:42:30.395092',1,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(2,'Web Development Basics','How websites work, and the three languages every web page is built from: HTML, CSS and JavaScript.','2026-12-28 16:42:30.412193',2,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(3,'Git and GitHub Basics','Save every version of your work, undo mistakes safely, and share code with a team using Git and GitHub.','2026-12-28 16:42:30.422293',1,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(4,'Databases and SQL','Learn how data is stored in tables, and how to find, add, change and combine it with SQL.','2026-12-28 16:42:30.445526',3,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(5,'Data Analysis for Beginners','Turn raw numbers into clear answers: ask good questions, clean your data, summarize it and choose the right chart.','2026-12-28 16:42:30.465194',3,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(6,'UI Design Basics','Design screens that look good and are easy to use: layout, color, text, buttons, forms and simple user testing.','2026-12-28 16:42:30.483691',4,1,'','published','',NULL,0);
-INSERT INTO "courses_course" VALUES(7,'Computer Hardware Basic','Computer Hardware Basics course learn how to identify, connect, compare, and maintain the physical parts of a computer—moving from simple component recognition to practical troubleshooting.','2026-12-28 16:42:32.329556',5,1,'covers/what-are-the-main-components-of-a-computer-hardware-system-870x570-3844858452.jpg','published','','2026-12-18 08:38:23.065215',0);
+INSERT INTO "courses_course" VALUES(1,'Python Basics','A friendly first course in Python: variables, decisions, loops and functions, with small examples you can run yourself.','2026-12-28 17:32:54.682287',1,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(2,'Web Development Basics','How websites work, and the three languages every web page is built from: HTML, CSS and JavaScript.','2026-12-28 17:32:54.691923',2,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(3,'Git and GitHub Basics','Save every version of your work, undo mistakes safely, and share code with a team using Git and GitHub.','2026-12-28 17:32:54.698366',1,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(4,'Databases and SQL','Learn how data is stored in tables, and how to find, add, change and combine it with SQL.','2026-12-28 17:32:54.711633',3,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(5,'Data Analysis for Beginners','Turn raw numbers into clear answers: ask good questions, clean your data, summarize it and choose the right chart.','2026-12-28 17:32:54.724213',3,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(6,'UI Design Basics','Design screens that look good and are easy to use: layout, color, text, buttons, forms and simple user testing.','2026-12-28 17:32:54.737227',4,1,'','published','',NULL,0);
+INSERT INTO "courses_course" VALUES(7,'Computer Hardware Basic','Computer Hardware Basics course learn how to identify, connect, compare, and maintain the physical parts of a computer—moving from simple component recognition to practical troubleshooting.','2026-12-28 17:32:55.865685',5,1,'covers/what-are-the-main-components-of-a-computer-hardware-system-870x570-3844858452.jpg','published','','2026-12-18 08:38:23.065215',0);
 CREATE TABLE "courses_enrollment" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "enrolled_at" datetime NOT NULL, "course_id" bigint NOT NULL REFERENCES "courses_course" ("id") DEFERRABLE INITIALLY DEFERRED, "student_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "unique_enrollment" UNIQUE ("student_id", "course_id"));
 CREATE TABLE "courses_lesson" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "content" text NOT NULL, "order" integer unsigned NOT NULL CHECK ("order" >= 0), "course_id" bigint NOT NULL REFERENCES "courses_course" ("id") DEFERRABLE INITIALLY DEFERRED, "unit_id" bigint NULL REFERENCES "courses_unit" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "courses_lesson" VALUES(1,'What is Python?','Python is a programming language known for **clean, readable code**.
@@ -968,19 +1067,110 @@ There are three common motherboard form factors: **Advanced Technology eXtended(
 The choice of motherboard form factor determines how individual components attach to it, the type of power supply required, and the shape of the computer case.
 
 ![](/media/lessons/ITE8_Motherboard_Form_Factors.jpg)',5,7,14);
-INSERT INTO "courses_lesson" VALUES(41,'Memory','',6,7,14);
-INSERT INTO "courses_lesson" VALUES(42,'Cooling Systems','',7,7,14);
-INSERT INTO "courses_lesson" VALUES(43,'Case','',8,7,14);
-INSERT INTO "courses_lesson" VALUES(44,'Power Supply','',9,7,14);
+INSERT INTO "courses_lesson" VALUES(41,'Memory','- **RAM** (Random Access Memory) is the computer''s short-term workspace. It holds the programs and files you are using right now.
+
+- RAM is **volatile**: everything in it is lost when the power goes off. That is why you save your work to a drive.
+
+- **ROM** (Read-Only Memory) is **non-volatile**: it keeps its contents without power. It holds the instructions the computer needs to start.
+
+**Analogy:** RAM is your desk and the drive is your cupboard. A bigger desk lets you work on more things at once.
+
+**RAM modules**
+
+| Module | Used in |
+|---|---|
+| DIMM | Desktop computers |
+| SO-DIMM (smaller) | Laptops |
+
+- Each generation, such as **DDR4** and **DDR5**, has its notch in a different place, so the wrong type does not fit the slot. Check which type the motherboard supports before buying.
+
+- Many motherboards run faster with two matching modules. This is called **dual channel**.
+
+**Installing a module**
+
+1. Turn off the computer, unplug it, and wear an antistatic wrist strap.
+2. Open the clips on the memory slot.
+3. Line up the notch with the slot.
+4. Press down evenly until the clips close.',6,7,14);
+INSERT INTO "courses_lesson" VALUES(42,'Cooling Systems','- Computer components produce heat while they work. Too much heat makes them slow down, shut off, or wear out sooner.
+
+- A cooling system moves that heat away from the components and out of the case.
+
+**Main parts**
+
+| Part | What it does |
+|---|---|
+| Heat sink | Metal fins that draw heat away from a chip |
+| CPU fan | Blows air through the heat sink |
+| Case fans | Move cool air in and warm air out |
+| Thermal paste | Fills tiny gaps between the CPU and the heat sink, so heat passes easily |
+
+- **Air cooling** uses heat sinks and fans. It is simple and costs less.
+
+- **Liquid cooling** pumps liquid past the hot parts to a radiator, where fans cool it. It suits very powerful computers.
+
+**Good airflow:** a common setup pulls cool air in at the front and pushes warm air out at the back.
+
+**Looking after it**
+
+- Clean out dust regularly, because dust blocks airflow.
+- Keep the vents clear. Do not push the case against a wall.
+- Put on new thermal paste whenever you remove the CPU cooler.
+- Never run the computer without the CPU cooler attached.',7,7,14);
+INSERT INTO "courses_lesson" VALUES(43,'Case','- The **case** holds the parts of the computer and protects them from dust, bumps and spills.
+
+- It also guides the airflow that keeps the parts cool.
+
+**Common sizes**
+
+| Case | Good for |
+|---|---|
+| Full tower | Many drives and large graphics cards |
+| Mid tower | Most home and office computers |
+| Mini tower or small form factor | Small desks and simple needs |
+
+**Before choosing a case, check that:**
+
+- it supports the **form factor** of your motherboard (ATX, Micro-ATX or ITX);
+- the graphics card and the CPU cooler fit inside;
+- it has enough places for drives and fans;
+- it has the front ports you need, such as USB and audio.
+
+A bigger case usually accepts smaller motherboards, but an ATX motherboard does not fit in an ITX case.
+
+**Safety:** turn off the computer and unplug it before opening the case, and watch for sharp metal edges inside.',8,7,14);
+INSERT INTO "courses_lesson" VALUES(44,'Power Supply','- The **power supply unit (PSU)** changes the **AC** power from the wall into the **DC** power that computer parts use.
+
+- It provides three main voltages: **3.3 V**, **5 V** and **12 V**. The CPU and the graphics card take most of their power from 12 V.
+
+**Common connectors**
+
+| Connector | Powers |
+|---|---|
+| 24-pin ATX | The motherboard |
+| 4-pin or 8-pin CPU | The processor |
+| SATA power | Hard drives and SSDs |
+| 6-pin or 8-pin PCIe | Graphics cards |
+
+**Choosing the wattage**
+
+1. Add up the power that all the parts need.
+2. Choose a PSU with some room to spare.
+
+For example, if the parts need about 400 W, a 550 W power supply leaves a safe margin and room for upgrades.
+
+- An **80 PLUS** label means the PSU was tested for efficiency: less electricity is wasted as heat.
+
+**Warning:** never open a power supply. It can hold a dangerous charge even after it is unplugged. If it fails, replace the whole unit.',9,7,14);
 CREATE TABLE "courses_lessonimage" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "image" varchar(100) NOT NULL, "caption" varchar(200) NOT NULL, "uploaded_at" datetime NOT NULL, "lesson_id" bigint NOT NULL REFERENCES "courses_lesson" ("id") DEFERRABLE INITIALLY DEFERRED);
-INSERT INTO "courses_lessonimage" VALUES(1,'lessons/ITE8_Chp1.jpg','','2026-12-28 16:42:32.351590',34);
-INSERT INTO "courses_lessonimage" VALUES(2,'lessons/ITE8_esd.jpg','','2026-12-28 16:42:32.359757',35);
-INSERT INTO "courses_lessonimage" VALUES(3,'lessons/ITE8_CPU_1.jpg','','2026-12-28 16:42:32.367877',36);
-INSERT INTO "courses_lessonimage" VALUES(4,'lessons/ITE8_CPU_2.jpg','','2026-12-28 16:42:32.371580',36);
-INSERT INTO "courses_lessonimage" VALUES(5,'lessons/ITE8_Motherboard.png','','2026-12-28 16:42:32.379437',37);
-INSERT INTO "courses_lessonimage" VALUES(6,'lessons/ITE8_Motherboard_Components.jpg','','2026-12-28 16:42:32.386967',38);
-INSERT INTO "courses_lessonimage" VALUES(7,'lessons/ITE8_Motherboard_Chipset.jpg','','2026-12-28 16:42:32.396536',39);
-INSERT INTO "courses_lessonimage" VALUES(8,'lessons/ITE8_Motherboard_Form_Factors.jpg','','2026-12-28 16:42:32.404793',40);
+INSERT INTO "courses_lessonimage" VALUES(1,'lessons/ITE8_Chp1.jpg','','2026-12-28 17:32:55.882578',34);
+INSERT INTO "courses_lessonimage" VALUES(2,'lessons/ITE8_esd.jpg','','2026-12-28 17:32:55.935761',35);
+INSERT INTO "courses_lessonimage" VALUES(3,'lessons/ITE8_CPU_1.jpg','','2026-12-28 17:32:55.990129',36);
+INSERT INTO "courses_lessonimage" VALUES(4,'lessons/ITE8_CPU_2.jpg','','2026-12-28 17:32:55.993232',36);
+INSERT INTO "courses_lessonimage" VALUES(5,'lessons/ITE8_Motherboard.png','','2026-12-28 17:32:56.052863',37);
+INSERT INTO "courses_lessonimage" VALUES(6,'lessons/ITE8_Motherboard_Components.jpg','','2026-12-28 17:32:56.109615',38);
+INSERT INTO "courses_lessonimage" VALUES(7,'lessons/ITE8_Motherboard_Chipset.jpg','','2026-12-28 17:32:56.164634',39);
+INSERT INTO "courses_lessonimage" VALUES(8,'lessons/ITE8_Motherboard_Form_Factors.jpg','','2026-12-28 17:32:56.216364',40);
 CREATE TABLE "courses_lessonprogress" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "completed_at" datetime NOT NULL, "lesson_id" bigint NOT NULL REFERENCES "courses_lesson" ("id") DEFERRABLE INITIALLY DEFERRED, "student_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "unique_lesson_progress" UNIQUE ("student_id", "lesson_id"));
 CREATE TABLE "courses_question" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "text" varchar(500) NOT NULL, "quiz_id" bigint NOT NULL REFERENCES "courses_quiz" ("id") DEFERRABLE INITIALLY DEFERRED, "image" varchar(100) NOT NULL);
 INSERT INTO "courses_question" VALUES(1,'Which function shows text on the screen?',1,'');
@@ -1073,6 +1263,39 @@ INSERT INTO "courses_question" VALUES(87,'Why should buttons be large on a phone
 INSERT INTO "courses_question" VALUES(88,'What should you do while a person tries your design?',33,'');
 INSERT INTO "courses_question" VALUES(89,'Which is a good test task?',33,'');
 INSERT INTO "courses_question" VALUES(90,'A tester gets lost. What does it mean?',33,'');
+INSERT INTO "courses_question" VALUES(91,'What can happen if you use an AC adapter made for a different laptop?',34,'');
+INSERT INTO "courses_question" VALUES(92,'Which printer part can contain high voltage?',34,'');
+INSERT INTO "courses_question" VALUES(93,'Where can you find the location of high-voltage parts in a printer?',34,'');
+INSERT INTO "courses_question" VALUES(94,'What does ESD stand for?',35,'');
+INSERT INTO "courses_question" VALUES(95,'How much static electricity must build up before a person can feel ESD?',35,'');
+INSERT INTO "courses_question" VALUES(96,'Where should you keep components until you install them?',35,'');
+INSERT INTO "courses_question" VALUES(97,'What does the CPU do?',36,'');
+INSERT INTO "courses_question" VALUES(98,'Where are the pins in a Land Grid Array (LGA) design?',36,'');
+INSERT INTO "courses_question" VALUES(99,'What does the CPU socket connect?',36,'');
+INSERT INTO "courses_question" VALUES(100,'What is the motherboard often called?',37,'');
+INSERT INTO "courses_question" VALUES(101,'What are buses on a motherboard?',37,'');
+INSERT INTO "courses_question" VALUES(102,'How can components be added to a motherboard without soldering?',37,'');
+INSERT INTO "courses_question" VALUES(103,'Which of these is found on a motherboard?',38,'');
+INSERT INTO "courses_question" VALUES(104,'What does BIOS stand for?',38,'');
+INSERT INTO "courses_question" VALUES(105,'Which motherboard connector is used for drives?',38,'');
+INSERT INTO "courses_question" VALUES(106,'What does a chipset control?',39,'');
+INSERT INTO "courses_question" VALUES(107,'What does the Northbridge control?',39,'');
+INSERT INTO "courses_question" VALUES(108,'Which part lets the CPU communicate with slower devices, such as USB ports?',39,'');
+INSERT INTO "courses_question" VALUES(109,'What does the form factor of a motherboard describe?',40,'');
+INSERT INTO "courses_question" VALUES(110,'Which of these is a motherboard form factor?',40,'');
+INSERT INTO "courses_question" VALUES(111,'What does the form factor help decide?',40,'');
+INSERT INTO "courses_question" VALUES(112,'What happens to the data in RAM when the power goes off?',41,'');
+INSERT INTO "courses_question" VALUES(113,'Which memory module is used in most laptops?',41,'');
+INSERT INTO "courses_question" VALUES(114,'Why does a DDR4 module not fit in a DDR5 slot?',41,'');
+INSERT INTO "courses_question" VALUES(115,'What does thermal paste do?',42,'');
+INSERT INTO "courses_question" VALUES(116,'Why should you clean dust out of a computer?',42,'');
+INSERT INTO "courses_question" VALUES(117,'Where does liquid cooling release the heat?',42,'');
+INSERT INTO "courses_question" VALUES(118,'What must a case support for the motherboard to fit?',43,'');
+INSERT INTO "courses_question" VALUES(119,'Which case size suits most home and office computers?',43,'');
+INSERT INTO "courses_question" VALUES(120,'What should you do before opening a case?',43,'');
+INSERT INTO "courses_question" VALUES(121,'What does a power supply do?',44,'');
+INSERT INTO "courses_question" VALUES(122,'Which connector powers the motherboard?',44,'');
+INSERT INTO "courses_question" VALUES(123,'What should you do with a power supply that has failed?',44,'');
 CREATE TABLE "courses_quiz" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "lesson_id" bigint NOT NULL UNIQUE REFERENCES "courses_lesson" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "courses_quiz" VALUES(1,'What is Python? Quiz',1);
 INSERT INTO "courses_quiz" VALUES(2,'Variables and Types Quiz',2);
@@ -1107,6 +1330,17 @@ INSERT INTO "courses_quiz" VALUES(30,'Color and Contrast Quiz',30);
 INSERT INTO "courses_quiz" VALUES(31,'Buttons and Forms Quiz',31);
 INSERT INTO "courses_quiz" VALUES(32,'Designing for Phones Quiz',32);
 INSERT INTO "courses_quiz" VALUES(33,'User Testing Quiz',33);
+INSERT INTO "courses_quiz" VALUES(34,'Electrical Safety Quiz',34);
+INSERT INTO "courses_quiz" VALUES(35,'ESD Quiz',35);
+INSERT INTO "courses_quiz" VALUES(36,'CPU Quiz',36);
+INSERT INTO "courses_quiz" VALUES(37,'Motherboard Quiz',37);
+INSERT INTO "courses_quiz" VALUES(38,'Motherboard Components Quiz',38);
+INSERT INTO "courses_quiz" VALUES(39,'Motherboard Chipsets Quiz',39);
+INSERT INTO "courses_quiz" VALUES(40,'Motherboard Form Factor Quiz',40);
+INSERT INTO "courses_quiz" VALUES(41,'Memory Quiz',41);
+INSERT INTO "courses_quiz" VALUES(42,'Cooling Systems Quiz',42);
+INSERT INTO "courses_quiz" VALUES(43,'Case Quiz',43);
+INSERT INTO "courses_quiz" VALUES(44,'Power Supply Quiz',44);
 CREATE TABLE "courses_unit" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "title" varchar(200) NOT NULL, "order" integer unsigned NOT NULL CHECK ("order" >= 0), "course_id" bigint NOT NULL REFERENCES "courses_course" ("id") DEFERRABLE INITIALLY DEFERRED);
 INSERT INTO "courses_unit" VALUES(1,'Getting Started',1,1);
 INSERT INTO "courses_unit" VALUES(2,'Control Flow',2,1);
@@ -1143,27 +1377,27 @@ INSERT INTO "django_content_type" VALUES(16,'courses','question');
 INSERT INTO "django_content_type" VALUES(17,'courses','quiz');
 INSERT INTO "django_content_type" VALUES(18,'courses','unit');
 CREATE TABLE "django_migrations" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "app" varchar(255) NOT NULL, "name" varchar(255) NOT NULL, "applied" datetime NOT NULL);
-INSERT INTO "django_migrations" VALUES(1,'contenttypes','0001_initial','2026-12-28 16:42:26.681269');
-INSERT INTO "django_migrations" VALUES(2,'auth','0001_initial','2026-12-28 16:42:26.700491');
-INSERT INTO "django_migrations" VALUES(3,'admin','0001_initial','2026-12-28 16:42:26.717747');
-INSERT INTO "django_migrations" VALUES(4,'admin','0002_logentry_remove_auto_add','2026-12-28 16:42:26.732654');
-INSERT INTO "django_migrations" VALUES(5,'admin','0003_logentry_add_action_flag_choices','2026-12-28 16:42:26.741429');
-INSERT INTO "django_migrations" VALUES(6,'contenttypes','0002_remove_content_type_name','2026-12-28 16:42:26.767347');
-INSERT INTO "django_migrations" VALUES(7,'auth','0002_alter_permission_name_max_length','2026-12-28 16:42:26.782530');
-INSERT INTO "django_migrations" VALUES(8,'auth','0003_alter_user_email_max_length','2026-12-28 16:42:26.810176');
-INSERT INTO "django_migrations" VALUES(9,'auth','0004_alter_user_username_opts','2026-12-28 16:42:26.817785');
-INSERT INTO "django_migrations" VALUES(10,'auth','0005_alter_user_last_login_null','2026-12-28 16:42:26.828843');
-INSERT INTO "django_migrations" VALUES(11,'auth','0006_require_contenttypes_0002','2026-12-28 16:42:26.832081');
-INSERT INTO "django_migrations" VALUES(12,'auth','0007_alter_validators_add_error_messages','2026-12-28 16:42:26.839451');
-INSERT INTO "django_migrations" VALUES(13,'auth','0008_alter_user_username_max_length','2026-12-28 16:42:26.850311');
-INSERT INTO "django_migrations" VALUES(14,'auth','0009_alter_user_last_name_max_length','2026-12-28 16:42:26.862095');
-INSERT INTO "django_migrations" VALUES(15,'auth','0010_alter_group_name_max_length','2026-12-28 16:42:26.872964');
-INSERT INTO "django_migrations" VALUES(16,'auth','0011_update_proxy_permissions','2026-12-28 16:42:26.881101');
-INSERT INTO "django_migrations" VALUES(17,'auth','0012_alter_user_first_name_max_length','2026-12-28 16:42:26.893400');
-INSERT INTO "django_migrations" VALUES(18,'courses','0001_initial','2026-12-28 16:42:26.972060');
-INSERT INTO "django_migrations" VALUES(19,'courses','0002_images','2026-12-28 16:42:27.003636');
-INSERT INTO "django_migrations" VALUES(20,'courses','0003_course_review_and_admin_log','2026-12-28 16:42:27.118256');
-INSERT INTO "django_migrations" VALUES(21,'sessions','0001_initial','2026-12-28 16:42:27.129675');
+INSERT INTO "django_migrations" VALUES(1,'contenttypes','0001_initial','2026-12-28 17:32:51.586844');
+INSERT INTO "django_migrations" VALUES(2,'auth','0001_initial','2026-12-28 17:32:51.601427');
+INSERT INTO "django_migrations" VALUES(3,'admin','0001_initial','2026-12-28 17:32:51.611671');
+INSERT INTO "django_migrations" VALUES(4,'admin','0002_logentry_remove_auto_add','2026-12-28 17:32:51.622775');
+INSERT INTO "django_migrations" VALUES(5,'admin','0003_logentry_add_action_flag_choices','2026-12-28 17:32:51.630472');
+INSERT INTO "django_migrations" VALUES(6,'contenttypes','0002_remove_content_type_name','2026-12-28 17:32:51.650001');
+INSERT INTO "django_migrations" VALUES(7,'auth','0002_alter_permission_name_max_length','2026-12-28 17:32:51.659324');
+INSERT INTO "django_migrations" VALUES(8,'auth','0003_alter_user_email_max_length','2026-12-28 17:32:51.683768');
+INSERT INTO "django_migrations" VALUES(9,'auth','0004_alter_user_username_opts','2026-12-28 17:32:51.690640');
+INSERT INTO "django_migrations" VALUES(10,'auth','0005_alter_user_last_login_null','2026-12-28 17:32:51.702028');
+INSERT INTO "django_migrations" VALUES(11,'auth','0006_require_contenttypes_0002','2026-12-28 17:32:51.705107');
+INSERT INTO "django_migrations" VALUES(12,'auth','0007_alter_validators_add_error_messages','2026-12-28 17:32:51.712483');
+INSERT INTO "django_migrations" VALUES(13,'auth','0008_alter_user_username_max_length','2026-12-28 17:32:51.722562');
+INSERT INTO "django_migrations" VALUES(14,'auth','0009_alter_user_last_name_max_length','2026-12-28 17:32:51.732309');
+INSERT INTO "django_migrations" VALUES(15,'auth','0010_alter_group_name_max_length','2026-12-28 17:32:51.741453');
+INSERT INTO "django_migrations" VALUES(16,'auth','0011_update_proxy_permissions','2026-12-28 17:32:51.748078');
+INSERT INTO "django_migrations" VALUES(17,'auth','0012_alter_user_first_name_max_length','2026-12-28 17:32:51.758369');
+INSERT INTO "django_migrations" VALUES(18,'courses','0001_initial','2026-12-28 17:32:51.824997');
+INSERT INTO "django_migrations" VALUES(19,'courses','0002_images','2026-12-28 17:32:51.855471');
+INSERT INTO "django_migrations" VALUES(20,'courses','0003_course_review_and_admin_log','2026-12-28 17:32:51.921996');
+INSERT INTO "django_migrations" VALUES(21,'sessions','0001_initial','2026-12-28 17:32:51.930356');
 CREATE TABLE "django_session" ("session_key" varchar(40) NOT NULL PRIMARY KEY, "session_data" text NOT NULL, "expire_date" datetime NOT NULL);
 CREATE UNIQUE INDEX "auth_group_permissions_group_id_permission_id_0cd325b0_uniq" ON "auth_group_permissions" ("group_id", "permission_id");
 CREATE INDEX "auth_group_permissions_group_id_b120cbf9" ON "auth_group_permissions" ("group_id");
@@ -1202,14 +1436,14 @@ INSERT INTO "sqlite_sequence" VALUES('django_content_type',18);
 INSERT INTO "sqlite_sequence" VALUES('auth_permission',72);
 INSERT INTO "sqlite_sequence" VALUES('auth_group',2);
 INSERT INTO "sqlite_sequence" VALUES('auth_user',2);
-INSERT INTO "sqlite_sequence" VALUES('courses_question',90);
+INSERT INTO "sqlite_sequence" VALUES('courses_question',123);
 INSERT INTO "sqlite_sequence" VALUES('courses_course',7);
 INSERT INTO "sqlite_sequence" VALUES('auth_group_permissions',31);
 INSERT INTO "sqlite_sequence" VALUES('auth_user_groups',2);
 INSERT INTO "sqlite_sequence" VALUES('courses_category',5);
 INSERT INTO "sqlite_sequence" VALUES('courses_unit',14);
 INSERT INTO "sqlite_sequence" VALUES('courses_lesson',44);
-INSERT INTO "sqlite_sequence" VALUES('courses_quiz',33);
-INSERT INTO "sqlite_sequence" VALUES('courses_choice',270);
+INSERT INTO "sqlite_sequence" VALUES('courses_quiz',44);
+INSERT INTO "sqlite_sequence" VALUES('courses_choice',369);
 INSERT INTO "sqlite_sequence" VALUES('courses_lessonimage',8);
 COMMIT;

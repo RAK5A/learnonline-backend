@@ -175,7 +175,7 @@
   "model": "auth.user",
   "pk": 1,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$iTnjAjLhsF5GS0XLlFJnz4$ogbG0nvEGqcTcX/3cJzAhJjpDnGLlsuGf7vm1nlSNcc=",
+    "password": "pbkdf2_sha256$1500000$2dgORQAxoCLM6RyazLnfd7$DFnfzZW7K0a868JGWLAsO9oGFZmlz/2VKAZ5aJAoiiI=",
     "last_login": null,
     "is_superuser": false,
     "username": "demo_instructor",
@@ -184,7 +184,7 @@
     "email": "demo_instructor@example.com",
     "is_staff": true,
     "is_active": true,
-    "date_joined": "2026-12-28T16:42:28.990Z",
+    "date_joined": "2026-12-28T17:32:53.441Z",
     "groups": [
       [
         "Instructor"
@@ -197,7 +197,7 @@
   "model": "auth.user",
   "pk": 2,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$r7tZrfUaLp5I5WtIDf1Yoy$rtMkzNXBntZKKEw5FpOYQxJHSljugkqOaZ/k6eT7FZo=",
+    "password": "pbkdf2_sha256$1500000$PKtcrEPYNI8TgI0JnZaBVN$jPfNvusXFHn9RzP5BBdesLPyS+DFTMYeTq7BgyPXQNo=",
     "last_login": null,
     "is_superuser": false,
     "username": "demo_student",
@@ -206,7 +206,7 @@
     "email": "demo_student@example.com",
     "is_staff": false,
     "is_active": true,
-    "date_joined": "2026-12-28T16:42:29.681Z",
+    "date_joined": "2026-12-28T17:32:54.066Z",
     "groups": [
       [
         "Student"
@@ -265,7 +265,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.395Z"
+    "created_at": "2026-12-28T17:32:54.682Z"
   }
 },
 {
@@ -283,7 +283,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.412Z"
+    "created_at": "2026-12-28T17:32:54.691Z"
   }
 },
 {
@@ -301,7 +301,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.422Z"
+    "created_at": "2026-12-28T17:32:54.698Z"
   }
 },
 {
@@ -319,7 +319,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.445Z"
+    "created_at": "2026-12-28T17:32:54.711Z"
   }
 },
 {
@@ -337,7 +337,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.465Z"
+    "created_at": "2026-12-28T17:32:54.724Z"
   }
 },
 {
@@ -355,7 +355,7 @@
     "review_note": "",
     "submitted_at": null,
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:30.483Z"
+    "created_at": "2026-12-28T17:32:54.737Z"
   }
 },
 {
@@ -373,7 +373,7 @@
     "review_note": "",
     "submitted_at": "2026-12-18T08:38:23.065Z",
     "is_featured": false,
-    "created_at": "2026-12-28T16:42:32.329Z"
+    "created_at": "2026-12-28T17:32:55.865Z"
   }
 },
 {
@@ -949,7 +949,7 @@
     "course": 7,
     "unit": 14,
     "title": "Memory",
-    "content": "",
+    "content": "- **RAM** (Random Access Memory) is the computer's short-term workspace. It holds the programs and files you are using right now.\n\n- RAM is **volatile**: everything in it is lost when the power goes off. That is why you save your work to a drive.\n\n- **ROM** (Read-Only Memory) is **non-volatile**: it keeps its contents without power. It holds the instructions the computer needs to start.\n\n**Analogy:** RAM is your desk and the drive is your cupboard. A bigger desk lets you work on more things at once.\n\n**RAM modules**\n\n| Module | Used in |\n|---|---|\n| DIMM | Desktop computers |\n| SO-DIMM (smaller) | Laptops |\n\n- Each generation, such as **DDR4** and **DDR5**, has its notch in a different place, so the wrong type does not fit the slot. Check which type the motherboard supports before buying.\n\n- Many motherboards run faster with two matching modules. This is called **dual channel**.\n\n**Installing a module**\n\n1. Turn off the computer, unplug it, and wear an antistatic wrist strap.\n2. Open the clips on the memory slot.\n3. Line up the notch with the slot.\n4. Press down evenly until the clips close.",
     "order": 6
   }
 },
@@ -960,7 +960,7 @@
     "course": 7,
     "unit": 14,
     "title": "Cooling Systems",
-    "content": "",
+    "content": "- Computer components produce heat while they work. Too much heat makes them slow down, shut off, or wear out sooner.\n\n- A cooling system moves that heat away from the components and out of the case.\n\n**Main parts**\n\n| Part | What it does |\n|---|---|\n| Heat sink | Metal fins that draw heat away from a chip |\n| CPU fan | Blows air through the heat sink |\n| Case fans | Move cool air in and warm air out |\n| Thermal paste | Fills tiny gaps between the CPU and the heat sink, so heat passes easily |\n\n- **Air cooling** uses heat sinks and fans. It is simple and costs less.\n\n- **Liquid cooling** pumps liquid past the hot parts to a radiator, where fans cool it. It suits very powerful computers.\n\n**Good airflow:** a common setup pulls cool air in at the front and pushes warm air out at the back.\n\n**Looking after it**\n\n- Clean out dust regularly, because dust blocks airflow.\n- Keep the vents clear. Do not push the case against a wall.\n- Put on new thermal paste whenever you remove the CPU cooler.\n- Never run the computer without the CPU cooler attached.",
     "order": 7
   }
 },
@@ -971,7 +971,7 @@
     "course": 7,
     "unit": 14,
     "title": "Case",
-    "content": "",
+    "content": "- The **case** holds the parts of the computer and protects them from dust, bumps and spills.\n\n- It also guides the airflow that keeps the parts cool.\n\n**Common sizes**\n\n| Case | Good for |\n|---|---|\n| Full tower | Many drives and large graphics cards |\n| Mid tower | Most home and office computers |\n| Mini tower or small form factor | Small desks and simple needs |\n\n**Before choosing a case, check that:**\n\n- it supports the **form factor** of your motherboard (ATX, Micro-ATX or ITX);\n- the graphics card and the CPU cooler fit inside;\n- it has enough places for drives and fans;\n- it has the front ports you need, such as USB and audio.\n\nA bigger case usually accepts smaller motherboards, but an ATX motherboard does not fit in an ITX case.\n\n**Safety:** turn off the computer and unplug it before opening the case, and watch for sharp metal edges inside.",
     "order": 8
   }
 },
@@ -982,7 +982,7 @@
     "course": 7,
     "unit": 14,
     "title": "Power Supply",
-    "content": "",
+    "content": "- The **power supply unit (PSU)** changes the **AC** power from the wall into the **DC** power that computer parts use.\n\n- It provides three main voltages: **3.3 V**, **5 V** and **12 V**. The CPU and the graphics card take most of their power from 12 V.\n\n**Common connectors**\n\n| Connector | Powers |\n|---|---|\n| 24-pin ATX | The motherboard |\n| 4-pin or 8-pin CPU | The processor |\n| SATA power | Hard drives and SSDs |\n| 6-pin or 8-pin PCIe | Graphics cards |\n\n**Choosing the wattage**\n\n1. Add up the power that all the parts need.\n2. Choose a PSU with some room to spare.\n\nFor example, if the parts need about 400 W, a 550 W power supply leaves a safe margin and room for upgrades.\n\n- An **80 PLUS** label means the PSU was tested for efficiency: less electricity is wasted as heat.\n\n**Warning:** never open a power supply. It can hold a dangerous charge even after it is unplugged. If it fails, replace the whole unit.",
     "order": 9
   }
 },
@@ -993,7 +993,7 @@
     "lesson": 34,
     "image": "lessons/ITE8_Chp1.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.351Z"
+    "uploaded_at": "2026-12-28T17:32:55.882Z"
   }
 },
 {
@@ -1003,7 +1003,7 @@
     "lesson": 35,
     "image": "lessons/ITE8_esd.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.359Z"
+    "uploaded_at": "2026-12-28T17:32:55.935Z"
   }
 },
 {
@@ -1013,7 +1013,7 @@
     "lesson": 36,
     "image": "lessons/ITE8_CPU_1.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.367Z"
+    "uploaded_at": "2026-12-28T17:32:55.990Z"
   }
 },
 {
@@ -1023,7 +1023,7 @@
     "lesson": 36,
     "image": "lessons/ITE8_CPU_2.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.371Z"
+    "uploaded_at": "2026-12-28T17:32:55.993Z"
   }
 },
 {
@@ -1033,7 +1033,7 @@
     "lesson": 37,
     "image": "lessons/ITE8_Motherboard.png",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.379Z"
+    "uploaded_at": "2026-12-28T17:32:56.052Z"
   }
 },
 {
@@ -1043,7 +1043,7 @@
     "lesson": 38,
     "image": "lessons/ITE8_Motherboard_Components.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.386Z"
+    "uploaded_at": "2026-12-28T17:32:56.109Z"
   }
 },
 {
@@ -1053,7 +1053,7 @@
     "lesson": 39,
     "image": "lessons/ITE8_Motherboard_Chipset.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.396Z"
+    "uploaded_at": "2026-12-28T17:32:56.164Z"
   }
 },
 {
@@ -1063,7 +1063,7 @@
     "lesson": 40,
     "image": "lessons/ITE8_Motherboard_Form_Factors.jpg",
     "caption": "",
-    "uploaded_at": "2026-12-28T16:42:32.404Z"
+    "uploaded_at": "2026-12-28T17:32:56.216Z"
   }
 },
 {
@@ -1328,6 +1328,94 @@
   "fields": {
     "lesson": 33,
     "title": "User Testing Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 34,
+  "fields": {
+    "lesson": 34,
+    "title": "Electrical Safety Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 35,
+  "fields": {
+    "lesson": 35,
+    "title": "ESD Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 36,
+  "fields": {
+    "lesson": 36,
+    "title": "CPU Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 37,
+  "fields": {
+    "lesson": 37,
+    "title": "Motherboard Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 38,
+  "fields": {
+    "lesson": 38,
+    "title": "Motherboard Components Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 39,
+  "fields": {
+    "lesson": 39,
+    "title": "Motherboard Chipsets Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 40,
+  "fields": {
+    "lesson": 40,
+    "title": "Motherboard Form Factor Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 41,
+  "fields": {
+    "lesson": 41,
+    "title": "Memory Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 42,
+  "fields": {
+    "lesson": 42,
+    "title": "Cooling Systems Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 43,
+  "fields": {
+    "lesson": 43,
+    "title": "Case Quiz"
+  }
+},
+{
+  "model": "courses.quiz",
+  "pk": 44,
+  "fields": {
+    "lesson": 44,
+    "title": "Power Supply Quiz"
   }
 },
 {
@@ -2137,6 +2225,303 @@
   "fields": {
     "quiz": 33,
     "text": "A tester gets lost. What does it mean?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 91,
+  "fields": {
+    "quiz": 34,
+    "text": "What can happen if you use an AC adapter made for a different laptop?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 92,
+  "fields": {
+    "quiz": 34,
+    "text": "Which printer part can contain high voltage?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 93,
+  "fields": {
+    "quiz": 34,
+    "text": "Where can you find the location of high-voltage parts in a printer?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 94,
+  "fields": {
+    "quiz": 35,
+    "text": "What does ESD stand for?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 95,
+  "fields": {
+    "quiz": 35,
+    "text": "How much static electricity must build up before a person can feel ESD?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 96,
+  "fields": {
+    "quiz": 35,
+    "text": "Where should you keep components until you install them?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 97,
+  "fields": {
+    "quiz": 36,
+    "text": "What does the CPU do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 98,
+  "fields": {
+    "quiz": 36,
+    "text": "Where are the pins in a Land Grid Array (LGA) design?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 99,
+  "fields": {
+    "quiz": 36,
+    "text": "What does the CPU socket connect?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 100,
+  "fields": {
+    "quiz": 37,
+    "text": "What is the motherboard often called?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 101,
+  "fields": {
+    "quiz": 37,
+    "text": "What are buses on a motherboard?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 102,
+  "fields": {
+    "quiz": 37,
+    "text": "How can components be added to a motherboard without soldering?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 103,
+  "fields": {
+    "quiz": 38,
+    "text": "Which of these is found on a motherboard?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 104,
+  "fields": {
+    "quiz": 38,
+    "text": "What does BIOS stand for?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 105,
+  "fields": {
+    "quiz": 38,
+    "text": "Which motherboard connector is used for drives?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 106,
+  "fields": {
+    "quiz": 39,
+    "text": "What does a chipset control?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 107,
+  "fields": {
+    "quiz": 39,
+    "text": "What does the Northbridge control?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 108,
+  "fields": {
+    "quiz": 39,
+    "text": "Which part lets the CPU communicate with slower devices, such as USB ports?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 109,
+  "fields": {
+    "quiz": 40,
+    "text": "What does the form factor of a motherboard describe?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 110,
+  "fields": {
+    "quiz": 40,
+    "text": "Which of these is a motherboard form factor?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 111,
+  "fields": {
+    "quiz": 40,
+    "text": "What does the form factor help decide?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 112,
+  "fields": {
+    "quiz": 41,
+    "text": "What happens to the data in RAM when the power goes off?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 113,
+  "fields": {
+    "quiz": 41,
+    "text": "Which memory module is used in most laptops?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 114,
+  "fields": {
+    "quiz": 41,
+    "text": "Why does a DDR4 module not fit in a DDR5 slot?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 115,
+  "fields": {
+    "quiz": 42,
+    "text": "What does thermal paste do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 116,
+  "fields": {
+    "quiz": 42,
+    "text": "Why should you clean dust out of a computer?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 117,
+  "fields": {
+    "quiz": 42,
+    "text": "Where does liquid cooling release the heat?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 118,
+  "fields": {
+    "quiz": 43,
+    "text": "What must a case support for the motherboard to fit?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 119,
+  "fields": {
+    "quiz": 43,
+    "text": "Which case size suits most home and office computers?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 120,
+  "fields": {
+    "quiz": 43,
+    "text": "What should you do before opening a case?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 121,
+  "fields": {
+    "quiz": 44,
+    "text": "What does a power supply do?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 122,
+  "fields": {
+    "quiz": 44,
+    "text": "Which connector powers the motherboard?",
+    "image": ""
+  }
+},
+{
+  "model": "courses.question",
+  "pk": 123,
+  "fields": {
+    "quiz": 44,
+    "text": "What should you do with a power supply that has failed?",
     "image": ""
   }
 },
@@ -4567,6 +4952,897 @@
   "fields": {
     "question": 90,
     "text": "The tester is not smart",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 271,
+  "fields": {
+    "question": 91,
+    "text": "The laptop becomes faster",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 272,
+  "fields": {
+    "question": 91,
+    "text": "The adapter and the laptop may be damaged",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 273,
+  "fields": {
+    "question": 91,
+    "text": "Nothing, all adapters are the same",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 274,
+  "fields": {
+    "question": 92,
+    "text": "The paper tray",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 275,
+  "fields": {
+    "question": 92,
+    "text": "The power supply",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 276,
+  "fields": {
+    "question": 92,
+    "text": "The plastic cover",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 277,
+  "fields": {
+    "question": 93,
+    "text": "On the paper package",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 278,
+  "fields": {
+    "question": 93,
+    "text": "In the printer manual",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 279,
+  "fields": {
+    "question": 93,
+    "text": "In the web browser",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 280,
+  "fields": {
+    "question": 94,
+    "text": "Extra storage device",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 281,
+  "fields": {
+    "question": 94,
+    "text": "Electronic system drive",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 282,
+  "fields": {
+    "question": 94,
+    "text": "Electrostatic discharge",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 283,
+  "fields": {
+    "question": 95,
+    "text": "At least 3 volts",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 284,
+  "fields": {
+    "question": 95,
+    "text": "At least 30 volts",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 285,
+  "fields": {
+    "question": 95,
+    "text": "At least 3,000 volts",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 286,
+  "fields": {
+    "question": 96,
+    "text": "In antistatic bags",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 287,
+  "fields": {
+    "question": 96,
+    "text": "In a metal box with other parts",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 288,
+  "fields": {
+    "question": 96,
+    "text": "On a carpet",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 289,
+  "fields": {
+    "question": 97,
+    "text": "Interprets and executes commands",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 290,
+  "fields": {
+    "question": 97,
+    "text": "Stores files when the power is off",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 291,
+  "fields": {
+    "question": 97,
+    "text": "Cools the computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 292,
+  "fields": {
+    "question": 98,
+    "text": "In the socket",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 293,
+  "fields": {
+    "question": 98,
+    "text": "On the processor",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 294,
+  "fields": {
+    "question": 98,
+    "text": "On the power supply",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 295,
+  "fields": {
+    "question": 99,
+    "text": "The motherboard and the processor",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 296,
+  "fields": {
+    "question": 99,
+    "text": "The monitor and the keyboard",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 297,
+  "fields": {
+    "question": 99,
+    "text": "The case and the fan",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 298,
+  "fields": {
+    "question": 100,
+    "text": "The screen of the computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 299,
+  "fields": {
+    "question": 100,
+    "text": "The brain of the printer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 300,
+  "fields": {
+    "question": 100,
+    "text": "The backbone of the computer",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 301,
+  "fields": {
+    "question": 101,
+    "text": "Electrical pathways between components",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 302,
+  "fields": {
+    "question": 101,
+    "text": "Programs that start the computer",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 303,
+  "fields": {
+    "question": 101,
+    "text": "Fans that move air",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 304,
+  "fields": {
+    "question": 102,
+    "text": "With sockets, expansion slots and ports",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 305,
+  "fields": {
+    "question": 102,
+    "text": "With glue",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 306,
+  "fields": {
+    "question": 102,
+    "text": "Only by the factory",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 307,
+  "fields": {
+    "question": 103,
+    "text": "Expansion slots",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 308,
+  "fields": {
+    "question": 103,
+    "text": "A keyboard",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 309,
+  "fields": {
+    "question": 103,
+    "text": "A paper tray",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 310,
+  "fields": {
+    "question": 104,
+    "text": "Built-in optical storage",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 311,
+  "fields": {
+    "question": 104,
+    "text": "Binary internet operating service",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 312,
+  "fields": {
+    "question": 104,
+    "text": "Basic input/output system",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 313,
+  "fields": {
+    "question": 105,
+    "text": "HDMI",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 314,
+  "fields": {
+    "question": 105,
+    "text": "SATA",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 315,
+  "fields": {
+    "question": 105,
+    "text": "Audio jack",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 316,
+  "fields": {
+    "question": 106,
+    "text": "How hardware interacts with the CPU and motherboard",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 317,
+  "fields": {
+    "question": 106,
+    "text": "The size of the case",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 318,
+  "fields": {
+    "question": 106,
+    "text": "The brightness of the screen",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 319,
+  "fields": {
+    "question": 107,
+    "text": "USB ports and hard drives",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 320,
+  "fields": {
+    "question": 107,
+    "text": "High-speed access to the RAM and video card",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 321,
+  "fields": {
+    "question": 107,
+    "text": "The power button",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 322,
+  "fields": {
+    "question": 108,
+    "text": "The Northbridge",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 323,
+  "fields": {
+    "question": 108,
+    "text": "The heat sink",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 324,
+  "fields": {
+    "question": 108,
+    "text": "The Southbridge",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 325,
+  "fields": {
+    "question": 109,
+    "text": "Its size and shape",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 326,
+  "fields": {
+    "question": 109,
+    "text": "Its speed",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 327,
+  "fields": {
+    "question": 109,
+    "text": "Its color and price",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 328,
+  "fields": {
+    "question": 110,
+    "text": "SATA",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 329,
+  "fields": {
+    "question": 110,
+    "text": "Micro-ATX",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 330,
+  "fields": {
+    "question": 110,
+    "text": "DDR4",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 331,
+  "fields": {
+    "question": 111,
+    "text": "The size of the monitor",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 332,
+  "fields": {
+    "question": 111,
+    "text": "The operating system language",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 333,
+  "fields": {
+    "question": 111,
+    "text": "The shape of the case and the type of power supply",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 334,
+  "fields": {
+    "question": 112,
+    "text": "It moves to the CPU",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 335,
+  "fields": {
+    "question": 112,
+    "text": "It is printed",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 336,
+  "fields": {
+    "question": 112,
+    "text": "It is lost",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 337,
+  "fields": {
+    "question": 113,
+    "text": "SATA",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 338,
+  "fields": {
+    "question": 113,
+    "text": "SO-DIMM",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 339,
+  "fields": {
+    "question": 113,
+    "text": "DIMM",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 340,
+  "fields": {
+    "question": 114,
+    "text": "Its notch is in a different place",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 341,
+  "fields": {
+    "question": 114,
+    "text": "It is a different color",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 342,
+  "fields": {
+    "question": 114,
+    "text": "It needs a bigger monitor",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 343,
+  "fields": {
+    "question": 115,
+    "text": "Helps heat pass from the CPU to the heat sink",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 344,
+  "fields": {
+    "question": 115,
+    "text": "Cleans the dust off the CPU",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 345,
+  "fields": {
+    "question": 115,
+    "text": "Glues the fan to the case",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 346,
+  "fields": {
+    "question": 116,
+    "text": "Dust makes the files bigger",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 347,
+  "fields": {
+    "question": 116,
+    "text": "Dust uses up memory",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 348,
+  "fields": {
+    "question": 116,
+    "text": "Dust blocks airflow",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 349,
+  "fields": {
+    "question": 117,
+    "text": "In the hard drive",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 350,
+  "fields": {
+    "question": 117,
+    "text": "At a radiator",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 351,
+  "fields": {
+    "question": 117,
+    "text": "In the RAM",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 352,
+  "fields": {
+    "question": 118,
+    "text": "The version of the operating system",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 353,
+  "fields": {
+    "question": 118,
+    "text": "The form factor of the motherboard",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 354,
+  "fields": {
+    "question": 118,
+    "text": "The brand of the monitor",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 355,
+  "fields": {
+    "question": 119,
+    "text": "Mid tower",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 356,
+  "fields": {
+    "question": 119,
+    "text": "Full tower",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 357,
+  "fields": {
+    "question": 119,
+    "text": "Server rack",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 358,
+  "fields": {
+    "question": 120,
+    "text": "Pour water on the vents",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 359,
+  "fields": {
+    "question": 120,
+    "text": "Turn off the computer and unplug it",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 360,
+  "fields": {
+    "question": 120,
+    "text": "Turn up the volume",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 361,
+  "fields": {
+    "question": 121,
+    "text": "Changes AC power into DC power",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 362,
+  "fields": {
+    "question": 121,
+    "text": "Changes DC power into AC power",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 363,
+  "fields": {
+    "question": 121,
+    "text": "Stores your files",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 364,
+  "fields": {
+    "question": 122,
+    "text": "SATA power",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 365,
+  "fields": {
+    "question": 122,
+    "text": "6-pin PCIe",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 366,
+  "fields": {
+    "question": 122,
+    "text": "24-pin ATX",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 367,
+  "fields": {
+    "question": 123,
+    "text": "Replace the whole unit",
+    "is_correct": true
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 368,
+  "fields": {
+    "question": 123,
+    "text": "Keep using it",
+    "is_correct": false
+  }
+},
+{
+  "model": "courses.choice",
+  "pk": 369,
+  "fields": {
+    "question": 123,
+    "text": "Open it and repair it",
     "is_correct": false
   }
 }
