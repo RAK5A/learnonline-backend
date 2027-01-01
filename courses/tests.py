@@ -164,6 +164,25 @@ class ApiTests(APITestCase):
         )
         self.assertEqual(response.data['score'], 0)
 
+    def test_quiz_changed_while_taking_it_is_not_scored(self):
+        self.enroll()
+        self.login('demo_student')
+        question = self.lesson.quiz.questions.first()
+        answers = {str(question.id): question.choices.get(is_correct=True).id}
+        question.delete()  # what the quiz builder does when the instructor saves
+        response = self.client.post(
+            f'/api/courses/{self.course.pk}/lessons/{self.lesson.pk}/quiz/submit/', {'answers': answers}, format='json',
+        )
+        self.assertEqual(response.status_code, 409)
+        self.assertTrue(response.data['quiz_changed'])
+        self.assertEqual(self.student.attempts.count(), 0)
+
+    def test_login_saves_last_login(self):
+        self.assertIsNone(self.student.last_login)
+        self.login('demo_student')
+        self.student.refresh_from_db()
+        self.assertIsNotNone(self.student.last_login)
+
     def test_quiz_needs_enrollment(self):
         self.login('demo_student')
         url = f'/api/courses/{self.course.pk}/lessons/{self.lesson.pk}/quiz/'
@@ -272,6 +291,11 @@ class InstructorApiTests(APITestCase):
         row = self.client.get(self.url('students/')).data['students'][0]
         self.assertEqual((row['completed_count'], row['progress']), (1, 20))
         self.assertEqual((row['quizzes'][0]['best_score'], row['quizzes'][0]['attempts']), (2, 2))
+
+        # The quiz grows to 5 questions: 3/5 is a worse result than the old 2/2
+        self.lesson.quiz.attempts.create(student=student, score=3, total=5)
+        best = self.client.get(self.url('students/')).data['students'][0]['quizzes'][0]
+        self.assertEqual((best['best_score'], best['total'], best['attempts']), (2, 2, 3))
 
 
 def picture(name='cpu.png'):
@@ -400,6 +424,27 @@ class AdminPanelTests(APITestCase):
         response = self.client.post(review, {'decision': 'approve'})
         self.assertEqual((response.data['status'], response.data['review_note']), ('published', ''))
         self.assertEqual(AdminAction.objects.first().action, 'approved course')
+
+    def test_a_course_without_lessons_cannot_be_published(self):
+        self.login('boss')
+        empty = Course.objects.create(title='Empty', category=self.course.category, instructor=self.instructor)
+        response = self.client.patch(f'/api/admin/courses/{empty.pk}/', {'status': 'published'})
+        self.assertEqual(response.status_code, 400)
+
+        Course.objects.filter(pk=empty.pk).update(status=Course.Status.PENDING)
+        response = self.client.post(f'/api/admin/courses/{empty.pk}/review/', {'decision': 'approve'})
+        self.assertEqual(response.status_code, 400)
+        empty.refresh_from_db()
+        self.assertEqual(empty.status, 'pending')
+
+    def test_user_details_show_the_best_attempt(self):
+        Enrollment.objects.create(student=self.student, course=self.course)
+        quiz = self.course.lessons.first().quiz
+        quiz.attempts.create(student=self.student, score=2, total=2)
+        quiz.attempts.create(student=self.student, score=3, total=5)
+        self.login('boss')
+        best = self.client.get(f'/api/admin/users/{self.student.pk}/').data['enrollments'][0]['quizzes'][0]
+        self.assertEqual((best['best_score'], best['total'], best['attempts']), (2, 2, 2))
 
     def test_feature_a_course_shows_on_home_page(self):
         self.login('boss')

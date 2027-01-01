@@ -285,7 +285,7 @@ Who can use each endpoint, in the tables below:
 | GET | `courses/<id>/learn/` | Student (enrolled) | Units, and lessons with content and completion status |
 | POST / DELETE | `courses/<id>/lessons/<lesson_id>/complete/` | Student (enrolled) | Mark a lesson complete / not complete |
 | GET | `courses/<id>/lessons/<lesson_id>/quiz/` | Student (enrolled) | The quiz questions and choices (never the answers) |
-| POST | `courses/<id>/lessons/<lesson_id>/quiz/submit/` | Student (enrolled) | Send `{"answers": {"<question id>": <choice id>}}`; returns `{"score", "total"}` |
+| POST | `courses/<id>/lessons/<lesson_id>/quiz/submit/` | Student (enrolled) | Send `{"answers": {"<question id>": <choice id>}}`; returns `{"score", "total"}`. Answers `409` with `quiz_changed` if the instructor saved the quiz in the meantime; that try isn't counted. |
 | GET | `my-attempts/` | Student | All of the student's quiz results |
 
 ### Instructors
@@ -318,7 +318,7 @@ Every change here is written to the activity log.
 | GET / PATCH | `admin/users/<id>/` | User details (enrollments and progress, or courses taught). PATCH changes `role` or `is_active`. |
 | DELETE | `admin/enrollments/<id>/` | Remove a student from a course (their progress and quiz results are kept) |
 | GET | `admin/courses/` | All courses with counts. `?status=pending` gives the review queue, oldest first. |
-| PATCH | `admin/courses/<id>/` | Change `instructor`, `status` (`draft` or `published`) or `is_featured` |
+| PATCH | `admin/courses/<id>/` | Change `instructor`, `status` (`draft` or `published`) or `is_featured`. Publishing needs at least one lesson. |
 | POST | `admin/courses/<id>/review/` | `{"decision": "approve"}` or `{"decision": "reject", "note": "..."}` for a pending course |
 | GET / POST | `admin/categories/` | List or add categories |
 | PATCH / DELETE | `admin/categories/<id>/` | Rename or delete a category |
@@ -342,7 +342,7 @@ Errors come back as JSON with the usual status codes:
 | `401` | Not logged in, or the token expired |
 | `403` | Logged in, but not allowed |
 | `404` | Not found, or not yours to see |
-| `409` | Needs confirmation (see safety rule 4) |
+| `409` | Needs confirmation (see safety rule 4), or the quiz changed while it was being taken |
 | `429` | Too many tries; wait and try again |
 
 ---

@@ -105,6 +105,41 @@ def score_answers(quiz, answers):
     return score, len(questions)
 
 
+def best_attempts(attempts):
+    """
+    Each student's best try at each quiz, in lesson order:
+    {student_id: [{"quiz_id", "quiz_title", "lesson_title", "course_id", "best_score", "total", "attempts"}]}
+
+    "Best" is the highest percentage. The score and total come from that same
+    attempt, so they stay right when the quiz gets more or fewer questions later.
+    """
+    rows = attempts.order_by(
+        'quiz__lesson__unit__order', 'quiz__lesson__order', 'quiz_id', '-taken_at',
+    ).values(
+        'student_id', 'quiz_id', 'quiz__title', 'quiz__lesson__title', 'quiz__lesson__course', 'score', 'total',
+    )
+    best = {}
+    for row in rows:
+        entry = best.setdefault((row['student_id'], row['quiz_id']), {
+            'quiz_id': row['quiz_id'],
+            'quiz_title': row['quiz__title'],
+            'lesson_title': row['quiz__lesson__title'],
+            'course_id': row['quiz__lesson__course'],
+            'best_score': row['score'],
+            'total': row['total'],
+            'attempts': 0,
+        })
+        entry['attempts'] += 1
+        # score/total > best/best_total, written without dividing
+        if row['score'] * entry['total'] > entry['best_score'] * row['total']:
+            entry['best_score'], entry['total'] = row['score'], row['total']
+
+    by_student = {}
+    for (student_id, _), entry in best.items():
+        by_student.setdefault(student_id, []).append(entry)
+    return by_student
+
+
 # ---------- Accounts ----------
 # Login and register have an attempt limit (rates in settings.py): after too many
 # tries from one address, the server answers "429 Too many requests" for a while.
@@ -273,6 +308,16 @@ class LessonQuizSubmitView(APIView):
         answers = request.data.get('answers')
         if not isinstance(answers, dict):
             raise ValidationError({'answers': 'Send answers as {"questionId": choiceId}.'})
+
+        # Saving a quiz in the builder replaces its questions. If that happened while the
+        # student was answering, their question ids are gone: don't score that as 0.
+        current_ids = {str(pk) for pk in quiz.questions.values_list('id', flat=True)}
+        if any(question_id not in current_ids for question_id in answers):
+            return Response({
+                'detail': 'The instructor changed this quiz while you were taking it. '
+                          'Load the new questions and try again. This try was not counted.',
+                'quiz_changed': True,
+            }, status=status.HTTP_409_CONFLICT)
 
         score, total = score_answers(quiz, answers)
         if total == 0:
@@ -562,23 +607,7 @@ class InstructorStudentsView(InstructorCourseMixin, APIView):
             LessonProgress.objects.filter(lesson__course=course)
             .values_list('student_id').annotate(n=Count('id'))
         )
-        # Best score and number of tries, per student per quiz
-        quiz_rows = (
-            Attempt.objects.filter(quiz__lesson__course=course)
-            .values('student_id', 'quiz_id', 'quiz__title', 'quiz__lesson__title')
-            .annotate(best_score=Max('score'), total=Max('total'), attempts=Count('id'))
-            .order_by('quiz__lesson__unit__order', 'quiz__lesson__order')
-        )
-        quizzes_by_student = {}
-        for row in quiz_rows:
-            quizzes_by_student.setdefault(row['student_id'], []).append({
-                'quiz_id': row['quiz_id'],
-                'quiz_title': row['quiz__title'],
-                'lesson_title': row['quiz__lesson__title'],
-                'best_score': row['best_score'],
-                'total': row['total'],
-                'attempts': row['attempts'],
-            })
+        quizzes_by_student = best_attempts(Attempt.objects.filter(quiz__lesson__course=course))
 
         students = []
         for enrollment in enrollments:

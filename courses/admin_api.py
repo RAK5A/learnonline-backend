@@ -2,13 +2,12 @@
 The admin panel's API: everything under /api/admin/. Only the Admin (superuser)
 can use it, and every change is written to the activity log (AdminAction).
 
-The safety rules (see CLAUDE.md, "Admin panel") are checked here on the server,
-so they hold even if someone sends requests without using the website.
+The safety rules are checked here on the server, so they hold even if someone sends requests without using the website.
 """
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.db import transaction
-from django.db.models import Avg, Count, ExpressionWrapper, F, FloatField, Max, Q
+from django.db.models import Avg, Count, ExpressionWrapper, F, FloatField, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, serializers, status
 from rest_framework.exceptions import ValidationError
@@ -22,6 +21,7 @@ from .serializers import (
     AdminActionSerializer, AdminCategorySerializer, AdminCourseSerializer, AdminUserSerializer,
     CreateInstructorSerializer, display_name,
 )
+from .views import best_attempts
 
 User = get_user_model()
 
@@ -166,20 +166,9 @@ class AdminUserDetailView(AdminOnly, APIView):
             LessonProgress.objects.filter(student=user)
             .values_list('lesson__course').annotate(n=Count('id'))
         )
-        quizzes = {}
-        rows = (
-            Attempt.objects.filter(student=user)
-            .values('quiz__lesson__course', 'quiz__lesson__title')
-            .annotate(best_score=Max('score'), total=Max('total'), attempts=Count('id'))
-            .order_by('quiz__lesson__unit__order', 'quiz__lesson__order')
-        )
-        for row in rows:
-            quizzes.setdefault(row['quiz__lesson__course'], []).append({
-                'lesson_title': row['quiz__lesson__title'],
-                'best_score': row['best_score'],
-                'total': row['total'],
-                'attempts': row['attempts'],
-            })
+        quizzes = {}  # course id -> best score for each of its quizzes
+        for entry in best_attempts(Attempt.objects.filter(student=user)).get(user.id, []):
+            quizzes.setdefault(entry['course_id'], []).append(entry)
 
         enrollments = user.enrollments.select_related('course').annotate(
             lesson_count=Count('course__lessons', distinct=True)
@@ -206,7 +195,6 @@ class AdminUserDetailView(AdminOnly, APIView):
     @transaction.atomic
     def patch(self, request, pk):
         user = get_object_or_404(User, pk=pk)
-        # Safety rules 1 and 2
         if user == request.user:
             raise ValidationError({'detail': "You can't change your own account here."})
         if user.is_superuser:
@@ -217,7 +205,7 @@ class AdminUserDetailView(AdminOnly, APIView):
             if role not in ('student', 'instructor'):
                 raise ValidationError({'role': 'Choose "student" or "instructor".'})
             if role == 'student':
-                # Safety rule 3: their courses would have nobody to edit them
+                # Their courses would have nobody to edit them
                 teaching = user.courses_taught.count()
                 if teaching:
                     raise ValidationError({'detail': (
@@ -225,7 +213,7 @@ class AdminUserDetailView(AdminOnly, APIView):
                         'Give them to another instructor first.'
                     )})
             else:
-                # Safety rule 4: instructors can't open the course player
+                # Instructors can't open the course player, so ask for a confirmation
                 enrolled = user.enrollments.count()
                 if enrolled and not request.data.get('confirm'):
                     return Response({
@@ -243,7 +231,7 @@ class AdminUserDetailView(AdminOnly, APIView):
             log(request, f'changed role to {role.title()}', user.username)
 
         if 'is_active' in request.data:
-            # Safety rule 5: accounts are switched off, never deleted.
+            # Accounts are switched off, never deleted.
             # simplejwt refuses tokens of inactive users, so this works at once.
             is_active = serializers.BooleanField().to_internal_value(request.data['is_active'])
             if is_active != user.is_active:
@@ -271,6 +259,12 @@ def admin_courses():
         lesson_count=Count('lessons', distinct=True),
         student_count=Count('enrollments', distinct=True),
     )
+
+
+def check_has_lessons(course):
+    """An empty course must never reach the catalog."""
+    if not course.lessons.exists():
+        raise ValidationError({'detail': 'This course has no lessons yet. Add at least one before publishing it.'})
 
 
 class AdminCourseListView(AdminOnly, generics.ListAPIView):
@@ -306,6 +300,8 @@ class AdminCourseDetailView(AdminOnly, generics.RetrieveUpdateAPIView):
         if data.get('status') == Course.Status.DRAFT:
             data['is_featured'] = False  # a hidden course can't be featured
         new_status = data.get('status', old.status)
+        if new_status == Course.Status.PUBLISHED and old.status != Course.Status.PUBLISHED:
+            check_has_lessons(old)
         if data.get('is_featured') and new_status != Course.Status.PUBLISHED:
             raise ValidationError({'is_featured': 'Only published courses can be featured.'})
         if new_status == Course.Status.PUBLISHED:
@@ -334,6 +330,7 @@ class AdminCourseReviewView(AdminOnly, APIView):
 
         decision = request.data.get('decision')
         if decision == 'approve':
+            check_has_lessons(course)  # they may have been deleted since it was submitted
             course.status = Course.Status.PUBLISHED
             course.review_note = ''
             log(request, 'approved course', course.title)
@@ -384,7 +381,7 @@ class AdminCategoryDetailView(AdminOnly, generics.RetrieveUpdateDestroyAPIView):
             log(self.request, 'renamed category', f'{old_name} -> {category.name}')
 
     def perform_destroy(self, category):
-        # Safety rule 6: the model's PROTECT would refuse anyway; this gives a clear message
+        # The model's PROTECT would refuse anyway; this gives a clear message
         used_by = category.courses.count()
         if used_by:
             raise ValidationError({'detail': (
