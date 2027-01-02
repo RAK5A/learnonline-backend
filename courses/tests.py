@@ -67,6 +67,14 @@ class ApiTests(APITestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn('username', response.data)
 
+    def test_register_rejects_usernames_with_spaces_or_symbols(self):
+        for username in ('so kha', '<b>sokha</b>', 'sokha&co'):
+            response = self.client.post('/api/auth/register/', {
+                'username': username, 'email': 'x@example.com', 'password': 'a-Strong-pass-123',
+            })
+            self.assertEqual(response.status_code, 400)
+            self.assertIn('username', response.data)
+
     def test_me_shows_role(self):
         self.login('demo_instructor')
         self.assertEqual(self.client.get('/api/me/').data['role'], 'instructor')
@@ -436,6 +444,18 @@ class AdminPanelTests(APITestCase):
         self.assertEqual(response.status_code, 400)
         empty.refresh_from_db()
         self.assertEqual(empty.status, 'pending')
+
+    def test_publishing_from_the_course_editor_is_logged_for_the_admin_only(self):
+        status_url = f'/api/instructor/courses/{self.course.pk}/status/'
+        self.login('demo_instructor')
+        self.assertEqual(self.client.post(status_url, {'action': 'unpublish'}).status_code, 200)
+        self.assertEqual(AdminAction.objects.count(), 0)
+
+        self.login('boss')
+        self.client.post(status_url, {'action': 'submit'})
+        self.client.post(status_url, {'action': 'unpublish'})
+        actions = list(AdminAction.objects.order_by('id').values_list('action', 'target'))
+        self.assertEqual(actions, [('published course', 'Python Basics'), ('unpublished course', 'Python Basics')])
 
     def test_user_details_show_the_best_attempt(self):
         Enrollment.objects.create(student=self.student, course=self.course)

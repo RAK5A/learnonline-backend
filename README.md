@@ -263,7 +263,7 @@ Who can use each endpoint, in the tables below:
 
 | Method | Address | Who | What it does |
 |---|---|---|---|
-| POST | `auth/register/` | Anyone | Create a Student account: `username`, `email`, `password`, optional `first_name`, `last_name` |
+| POST | `auth/register/` | Anyone | Create a Student account: `username` (letters, numbers and `@ . + - _`), `email`, `password`, optional `first_name`, `last_name` |
 | POST | `auth/login/` | Anyone | Log in; returns `access` and `refresh` tokens |
 | POST | `auth/refresh/` | Anyone | Swap a refresh token for a new access token |
 | GET | `me/` | Logged in | The current user's id, username, name and role (`student`, `instructor` or `admin`) |
@@ -309,7 +309,7 @@ Each instructor only sees their own courses. Courses can't be deleted (that woul
 
 ### Admin
 
-Every change here is written to the activity log.
+Every change here is written to the activity log. So is publishing or unpublishing when the Admin does it in the course editor.
 
 | Method | Address | What it does |
 |---|---|---|

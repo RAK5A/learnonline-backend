@@ -2,7 +2,8 @@
 The admin panel's API: everything under /api/admin/. Only the Admin (superuser)
 can use it, and every change is written to the activity log (AdminAction).
 
-The safety rules are checked here on the server, so they hold even if someone sends requests without using the website.
+The safety rules are checked here on the server, so they hold even if someone
+sends requests without using the website.
 """
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -21,14 +22,9 @@ from .serializers import (
     AdminActionSerializer, AdminCategorySerializer, AdminCourseSerializer, AdminUserSerializer,
     CreateInstructorSerializer, display_name,
 )
-from .views import best_attempts
+from .views import best_attempts, log
 
 User = get_user_model()
-
-
-def log(request, action, target):
-    """Write one line to the activity log."""
-    AdminAction.objects.create(actor=request.user, action=action, target=str(target)[:200])
 
 
 class TwentyPerPage(PageNumberPagination):

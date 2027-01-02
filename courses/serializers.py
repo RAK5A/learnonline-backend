@@ -38,7 +38,8 @@ class ImageUrlField(serializers.ImageField):
 # ---------- Accounts ----------
 
 class RegisterSerializer(serializers.Serializer):
-    username = serializers.CharField(max_length=150)
+    # Django's own rule: letters, numbers and @ . + - _ only (no spaces or symbols like <b>)
+    username = serializers.CharField(max_length=150, validators=[User.username_validator])
     email = serializers.EmailField(max_length=254)
     password = serializers.CharField(write_only=True)
     first_name = serializers.CharField(max_length=150, required=False, allow_blank=True)

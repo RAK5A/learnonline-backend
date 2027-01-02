@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .models import (
-    Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage, LessonProgress, Question, Quiz,
+    AdminAction, Attempt, Category, Choice, Course, Enrollment, Lesson, LessonImage, LessonProgress, Question, Quiz,
 )
 from .permissions import IsInstructor, IsStudent
 from .serializers import (
@@ -22,6 +22,11 @@ from .serializers import (
 
 
 # ---------- Helpers ----------
+
+def log(request, action, target):
+    """Write one line to the Admin's activity log."""
+    AdminAction.objects.create(actor=request.user, action=action, target=str(target)[:200])
+
 
 def courses_with_counts():
     """Courses with their category and instructor loaded, plus a lesson_count."""
@@ -416,6 +421,12 @@ class InstructorCourseStatusView(InstructorCourseMixin, APIView):
         'withdraw': Course.Status.PENDING,
         'unpublish': Course.Status.PUBLISHED,
     }
+    # What the activity log says when the Admin does it
+    ADMIN_LOG = {
+        'submit': 'published course',
+        'withdraw': 'withdrew course from review',
+        'unpublish': 'unpublished course',
+    }
 
     def post(self, request, pk):
         course = self.get_course()
@@ -439,6 +450,8 @@ class InstructorCourseStatusView(InstructorCourseMixin, APIView):
             if action == 'unpublish':
                 course.is_featured = False  # a hidden course can't be featured on the home page
         course.save()
+        if request.user.is_superuser:
+            log(request, self.ADMIN_LOG[action], course.title)
 
         fresh = instructor_courses(request.user).get(pk=course.pk)  # reload to include the counts
         return Response(InstructorCourseSerializer(fresh).data)
